@@ -1,16 +1,52 @@
 import type { ThemeMode } from "@/types";
 
 const light = {
-  ink: "#202936", inkSoft: "#78818D", paper: "#F5F6F8", white: "#FFFFFF", orange: "#F36B32", navy: "#173B63", moss: "#269B68", clay: "#DC4C4C",
-  line: "#E6E9EE", muted: "#78818D", surface: "#FFFFFF", success: "#269B68", error: "#DC4C4C",
-  what: "#F36B32", why: "#173B63", when: "#269B68", where: "#667CC4", who: "#9B6BB2", how: "#D19A35",
+  ink: "#0A0F13",
+  inkSoft: "#4E575E",
+  paper: "#FBF9F9",
+  white: "#FFFFFF",
+  orange: "#FD2609",
+  navy: "#0A0F13",
+  moss: "#679D9E",
+  clay: "#DC4C4C",
+  line: "#E9E5E2",
+  muted: "#7B8388",
+  surface: "#FFFFFF",
+  peach: "#F9C9A4",
+  sand: "#C6A177",
+  taupe: "#C5AF94",
+  teal: "#679D9E",
+  success: "#388A6D",
+  error: "#DC4C4C",
+  what: "#FD2609",
+  why: "#679D9E",
+  when: "#C6A177",
+  where: "#4E7778",
+  who: "#C5AF94",
+  how: "#F09A72",
 };
 const dark = {
-  ...light, ink: "#F3F5F8", inkSoft: "#A9B3C0", paper: "#111A25", white: "#1A2735", line: "#2C3B4D", muted: "#A9B3C0", surface: "#1A2735",
-  orange: "#FF8958", navy: "#94B9E2", success: "#4BC28D", error: "#FF7777",
+  ...light,
+  ink: "#FBF9F9",
+  inkSoft: "#C3C8CA",
+  paper: "#101619",
+  white: "#1B2427",
+  navy: "#FBF9F9",
+  orange: "#FF553D",
+  line: "#303A3D",
+  muted: "#A5AFB1",
+  surface: "#1B2427",
+  peach: "#654738",
+  sand: "#67563F",
+  taupe: "#5E564B",
+  teal: "#83B8B8",
+  success: "#65B995",
+  error: "#FF8176",
 };
 let active: typeof light = light;
-export function setColorScheme(mode: ThemeMode, systemIsDark = false) { active = mode === "dark" || (mode === "system" && systemIsDark) ? dark : light; }
+export function setColorScheme(mode: ThemeMode, systemIsDark = false) {
+  active = mode === "dark" || (mode === "system" && systemIsDark) ? dark : light;
+}
 export const colors = new Proxy(light, { get: (_target, key: keyof typeof light) => active[key] });
 export const radius = { sm: 10, md: 16, lg: 22, pill: 999 };
 export const spacing = { xs: 4, sm: 8, md: 16, lg: 24, xl: 32 };

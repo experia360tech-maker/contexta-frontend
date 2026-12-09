@@ -17,7 +17,7 @@ export default function TabsLayout() {
   const bookmarks = useStore((s) => s.bookmarks.length + s.bookmarkedNews.length);
   const attempts = useStore((s) => s.quizAttempts);
   const badges = useMemo(() => ({ unread: knapps.filter((k) => !read.includes(k.id)).length, bookmarks, quiz: quizzes.filter((q) => !attempts.some((a) => a.quizId === q.id)).length }), [knapps, read, bookmarks, quizzes, attempts]);
-  return <Tabs screenOptions={({ route }) => ({ headerShown: false, tabBarActiveTintColor: colors.orange, tabBarInactiveTintColor: colors.inkSoft, tabBarStyle: { height: 72, paddingBottom: 10, paddingTop: 8, backgroundColor: colors.white, borderTopColor: colors.line }, tabBarIcon: ({ color, size }) => {
+  return <Tabs screenOptions={({ route }) => ({ headerShown: false, tabBarActiveTintColor: colors.orange, tabBarInactiveTintColor: colors.inkSoft, tabBarStyle: { height: 72, paddingBottom: 10, paddingTop: 8, backgroundColor: colors.white, borderTopColor: colors.line }, tabBarLabelStyle: { fontSize: 11, fontWeight: "600" }, tabBarIcon: ({ color, size }) => {
     const icons = { unread: "book-open-page-variant-outline", bookmarks: "bookmark-multiple-outline", quiz: "head-question-outline" } as const;
     return <MaterialCommunityIcons name={icons[route.name as keyof typeof icons] ?? "circle-outline"} color={String(color)} size={size} />;
   } })}>

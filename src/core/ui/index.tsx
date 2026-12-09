@@ -51,7 +51,7 @@ export function Button({
       style={{
         minHeight: 50,
         borderRadius: radius.pill,
-        backgroundColor: secondary ? colors.surface : colors.ink,
+        backgroundColor: secondary ? colors.surface : colors.orange,
         justifyContent: "center",
         alignItems: "center",
         paddingHorizontal: 18,
@@ -175,7 +175,7 @@ export function Progress({ value }: { value: number }) {
         style={{
           height: 5,
           width: `${value}%`,
-          backgroundColor: colors.moss,
+          backgroundColor: colors.orange,
           borderRadius: 9,
         }}
       />
@@ -213,7 +213,7 @@ export function Skeleton() {
         margin: 10,
       }}
     >
-      <ActivityIndicator color={colors.moss} />
+      <ActivityIndicator color={colors.orange} />
     </View>
   );
 }
