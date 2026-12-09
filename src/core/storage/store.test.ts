@@ -1,14 +1,21 @@
 import { useStore } from "./store";
-jest.mock("react-native-mmkv", () => ({
-  createMMKV: () => ({
-    getString: () => undefined,
-    set: () => {},
-    remove: () => {},
-  }),
-}));
-test("persists bookmark and preference state", () => {
-  useStore.getState().toggle("knapp-x");
-  expect(useStore.getState().bookmarks).toContain("knapp-x");
-  useStore.getState().update({ language: "hi" });
-  expect(useStore.getState().preferences.language).toBe("hi");
+
+jest.mock("@react-native-async-storage/async-storage", () => require("@react-native-async-storage/async-storage/jest/async-storage-mock"));
+
+test("tracks Knapp and news bookmarks independently", () => {
+  useStore.getState().toggleBookmark("k001");
+  useStore.getState().toggleNewsBookmark("n001");
+  expect(useStore.getState().bookmarks).toContain("k001");
+  expect(useStore.getState().bookmarkedNews).toContain("n001");
+  useStore.getState().toggleBookmark("k001");
+  expect(useStore.getState().bookmarks).not.toContain("k001");
+});
+
+test("tracks read state, quiz results, and appearance preferences", () => {
+  useStore.getState().markRead("k001");
+  useStore.getState().saveQuizAttempt({ quizId: "q001", score: 2, total: 3, answers: [0, 1, 2], completedAt: new Date().toISOString() });
+  useStore.getState().updatePreferences({ language: "hi", theme: "dark", fontSize: 20 });
+  expect(useStore.getState().readKnapps).toContain("k001");
+  expect(useStore.getState().quizAttempts[0].score).toBe(2);
+  expect(useStore.getState().preferences).toMatchObject({ language: "hi", theme: "dark", fontSize: 20 });
 });

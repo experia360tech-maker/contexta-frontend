@@ -1,70 +1,38 @@
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import { createMMKV } from "react-native-mmkv";
-import type { Preferences, ReadingDepth } from "@/types";
-type S = {
+import type { Preferences, QuizAttempt } from "@/types";
+
+type Store = {
   bookmarks: string[];
-  history: string[];
-  depth: ReadingDepth;
+  bookmarkedNews: string[];
+  readKnapps: string[];
+  quizAttempts: QuizAttempt[];
   preferences: Preferences;
-  onboarded: boolean;
-  toggle: (id: string) => void;
-  open: (id: string) => void;
-  setDepth: (d: ReadingDepth) => void;
-  update: (p: Partial<Preferences>) => void;
-  finishOnboarding: () => void;
+  hydrated: boolean;
+  toggleBookmark: (id: string) => void;
+  toggleNewsBookmark: (id: string) => void;
+  markRead: (id: string) => void;
+  saveQuizAttempt: (attempt: QuizAttempt) => void;
+  updatePreferences: (preferences: Partial<Preferences>) => void;
+  setHydrated: (hydrated: boolean) => void;
 };
-const mmkv = createMMKV({ id: "contexta-store" });
-const storage = createJSONStorage<
-  Pick<S, "bookmarks" | "history" | "depth" | "preferences" | "onboarded">
->(() => ({
-  getItem: (k) => mmkv.getString(k) ?? null,
-  setItem: (k, v) => mmkv.set(k, v),
-  removeItem: (k) => mmkv.remove(k),
+
+export const defaultPreferences: Preferences = {
+  interests: [], depth: "complete", language: "en", fontSize: 18, theme: "system", notifications: false,
+};
+
+export const useStore = create<Store>()(persist((set) => ({
+  bookmarks: [], bookmarkedNews: [], readKnapps: [], quizAttempts: [], preferences: defaultPreferences, hydrated: false,
+  toggleBookmark: (id) => set((state) => ({ bookmarks: state.bookmarks.includes(id) ? state.bookmarks.filter((item) => item !== id) : [...state.bookmarks, id] })),
+  toggleNewsBookmark: (id) => set((state) => ({ bookmarkedNews: state.bookmarkedNews.includes(id) ? state.bookmarkedNews.filter((item) => item !== id) : [...state.bookmarkedNews, id] })),
+  markRead: (id) => set((state) => ({ readKnapps: state.readKnapps.includes(id) ? state.readKnapps : [...state.readKnapps, id] })),
+  saveQuizAttempt: (attempt) => set((state) => ({ quizAttempts: [attempt, ...state.quizAttempts.filter((item) => item.quizId !== attempt.quizId)] })),
+  updatePreferences: (preferences) => set((state) => ({ preferences: { ...state.preferences, ...preferences } })),
+  setHydrated: (hydrated) => set({ hydrated }),
+}), {
+  name: "contexta-phase1",
+  storage: createJSONStorage(() => AsyncStorage),
+  partialize: (state) => ({ bookmarks: state.bookmarks, bookmarkedNews: state.bookmarkedNews, readKnapps: state.readKnapps, quizAttempts: state.quizAttempts, preferences: state.preferences }),
+  onRehydrateStorage: () => (state) => state?.setHydrated(true),
 }));
-export const useStore = create<S>()(
-  persist(
-    (set) => ({
-      bookmarks: ["knapp-1", "knapp-4"],
-      history: ["knapp-1"],
-      depth: "complete",
-      preferences: {
-        interests: ["economy", "science"],
-        depth: "complete",
-        language: "en",
-        fontSize: 17,
-        theme: "system",
-        aiConsent: true,
-        analyticsConsent: false,
-      },
-      onboarded: false,
-      toggle: (id) =>
-        set((s) => ({
-          bookmarks: s.bookmarks.includes(id)
-            ? s.bookmarks.filter((x) => x !== id)
-            : [...s.bookmarks, id],
-        })),
-      open: (id) =>
-        set((s) => ({ history: [id, ...s.history.filter((x) => x !== id)] })),
-      setDepth: (depth) =>
-        set((s) => ({ depth, preferences: { ...s.preferences, depth } })),
-      update: (p) =>
-        set((s) => ({
-          preferences: { ...s.preferences, ...p },
-          depth: p.depth ?? s.depth,
-        })),
-      finishOnboarding: () => set({ onboarded: true }),
-    }),
-    {
-      name: "contexta",
-      storage,
-      partialize: (s) => ({
-        bookmarks: s.bookmarks,
-        history: s.history,
-        depth: s.depth,
-        preferences: s.preferences,
-        onboarded: s.onboarded,
-      }),
-    },
-  ),
-);

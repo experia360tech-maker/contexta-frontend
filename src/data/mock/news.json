@@ -1,0 +1,222 @@
+[
+  {
+    "id": "n001",
+    "headline": "Central bank policy signals put price stability in focus",
+    "snippet": "Illustrative Phase 1 sample brief: central bank policy signals put price stability in focus. This item demonstrates how source-led news summaries will appear in the mobile app.",
+    "source": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/",
+    "imageUrl": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=900&q=80",
+    "categoryId": "economy",
+    "publishedAt": "2026-12-09T09:00:00.000Z",
+    "demo": true
+  },
+  {
+    "id": "n002",
+    "headline": "Food supply trends shape the inflation outlook",
+    "snippet": "Illustrative Phase 1 sample brief: food supply trends shape the inflation outlook. This item demonstrates how source-led news summaries will appear in the mobile app.",
+    "source": "Press Information Bureau",
+    "url": "https://www.pib.gov.in/",
+    "imageUrl": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=900&q=80",
+    "categoryId": "economy",
+    "publishedAt": "2026-12-09T08:03:00.000Z",
+    "demo": true
+  },
+  {
+    "id": "n003",
+    "headline": "Tax administrators outline filing guidance for businesses",
+    "snippet": "Illustrative Phase 1 sample brief: tax administrators outline filing guidance for businesses. This item demonstrates how source-led news summaries will appear in the mobile app.",
+    "source": "Ministry of Finance",
+    "url": "https://www.finmin.gov.in/",
+    "imageUrl": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=900&q=80",
+    "categoryId": "economy",
+    "publishedAt": "2026-12-09T07:06:00.000Z",
+    "demo": true
+  },
+  {
+    "id": "n004",
+    "headline": "Digital payments continue to reshape everyday commerce",
+    "snippet": "Illustrative Phase 1 sample brief: digital payments continue to reshape everyday commerce. This item demonstrates how source-led news summaries will appear in the mobile app.",
+    "source": "National Payments Corporation of India",
+    "url": "https://www.npci.org.in/",
+    "imageUrl": "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=80",
+    "categoryId": "business",
+    "publishedAt": "2026-12-09T06:09:00.000Z",
+    "demo": true
+  },
+  {
+    "id": "n005",
+    "headline": "Constitutional bench considers questions of public interest",
+    "snippet": "Illustrative Phase 1 sample brief: constitutional bench considers questions of public interest. This item demonstrates how source-led news summaries will appear in the mobile app.",
+    "source": "Supreme Court of India",
+    "url": "https://www.sci.gov.in/",
+    "imageUrl": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=900&q=80",
+    "categoryId": "law",
+    "publishedAt": "2026-12-09T05:12:00.000Z",
+    "demo": true
+  },
+  {
+    "id": "n006",
+    "headline": "Researchers map practical uses and limits of language models",
+    "snippet": "Illustrative Phase 1 sample brief: researchers map practical uses and limits of language models. This item demonstrates how source-led news summaries will appear in the mobile app.",
+    "source": "Public research brief",
+    "url": "https://www.nist.gov/",
+    "imageUrl": "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=80",
+    "categoryId": "science",
+    "publishedAt": "2026-12-09T04:15:00.000Z",
+    "demo": true
+  },
+  {
+    "id": "n007",
+    "headline": "Parliamentary committees review public service priorities",
+    "snippet": "Illustrative Phase 1 sample brief: parliamentary committees review public service priorities. This item demonstrates how source-led news summaries will appear in the mobile app.",
+    "source": "Parliament of India",
+    "url": "https://sansad.in/",
+    "imageUrl": "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=900&q=80",
+    "categoryId": "politics",
+    "publishedAt": "2026-12-09T03:18:00.000Z",
+    "demo": true
+  },
+  {
+    "id": "n008",
+    "headline": "Borrowing costs remain central to household decisions",
+    "snippet": "Illustrative Phase 1 sample brief: borrowing costs remain central to household decisions. This item demonstrates how source-led news summaries will appear in the mobile app.",
+    "source": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/",
+    "imageUrl": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=900&q=80",
+    "categoryId": "economy",
+    "publishedAt": "2026-12-09T02:21:00.000Z",
+    "demo": true
+  },
+  {
+    "id": "n009",
+    "headline": "Small businesses explore new routes to early-stage capital",
+    "snippet": "Illustrative Phase 1 sample brief: small businesses explore new routes to early-stage capital. This item demonstrates how source-led news summaries will appear in the mobile app.",
+    "source": "Startup India",
+    "url": "https://www.startupindia.gov.in/",
+    "imageUrl": "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=80",
+    "categoryId": "business",
+    "publishedAt": "2026-12-09T01:24:00.000Z",
+    "demo": true
+  },
+  {
+    "id": "n010",
+    "headline": "Clean energy planning balances supply and grid needs",
+    "snippet": "Illustrative Phase 1 sample brief: clean energy planning balances supply and grid needs. This item demonstrates how source-led news summaries will appear in the mobile app.",
+    "source": "Ministry of New and Renewable Energy",
+    "url": "https://mnre.gov.in/",
+    "imageUrl": "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=80",
+    "categoryId": "science",
+    "publishedAt": "2026-12-09T09:27:00.000Z",
+    "demo": true
+  },
+  {
+    "id": "n011",
+    "headline": "Regional talks focus on trade and cross-border connections",
+    "snippet": "Illustrative Phase 1 sample brief: regional talks focus on trade and cross-border connections. This item demonstrates how source-led news summaries will appear in the mobile app.",
+    "source": "Ministry of External Affairs",
+    "url": "https://www.mea.gov.in/",
+    "imageUrl": "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=900&q=80",
+    "categoryId": "international",
+    "publishedAt": "2026-12-09T08:30:00.000Z",
+    "demo": true
+  },
+  {
+    "id": "n012",
+    "headline": "New archive materials add context to a key historical debate",
+    "snippet": "Illustrative Phase 1 sample brief: new archive materials add context to a key historical debate. This item demonstrates how source-led news summaries will appear in the mobile app.",
+    "source": "National Archives of India",
+    "url": "https://nationalarchives.nic.in/",
+    "imageUrl": "https://images.unsplash.com/photo-1461360228754-6e81c478b882?auto=format&fit=crop&w=900&q=80",
+    "categoryId": "history",
+    "publishedAt": "2026-12-09T07:33:00.000Z",
+    "demo": true
+  },
+  {
+    "id": "n013",
+    "headline": "Budget estimates highlight competing development priorities",
+    "snippet": "Illustrative Phase 1 sample brief: budget estimates highlight competing development priorities. This item demonstrates how source-led news summaries will appear in the mobile app.",
+    "source": "Ministry of Finance",
+    "url": "https://www.finmin.gov.in/",
+    "imageUrl": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=900&q=80",
+    "categoryId": "economy",
+    "publishedAt": "2026-12-09T06:36:00.000Z",
+    "demo": true
+  },
+  {
+    "id": "n014",
+    "headline": "Monetary policy discussion weighs growth and inflation",
+    "snippet": "Illustrative Phase 1 sample brief: monetary policy discussion weighs growth and inflation. This item demonstrates how source-led news summaries will appear in the mobile app.",
+    "source": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/",
+    "imageUrl": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=900&q=80",
+    "categoryId": "economy",
+    "publishedAt": "2026-12-09T05:39:00.000Z",
+    "demo": true
+  },
+  {
+    "id": "n015",
+    "headline": "Court proceedings clarify a constitutional interpretation",
+    "snippet": "Illustrative Phase 1 sample brief: court proceedings clarify a constitutional interpretation. This item demonstrates how source-led news summaries will appear in the mobile app.",
+    "source": "Supreme Court of India",
+    "url": "https://www.sci.gov.in/",
+    "imageUrl": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=900&q=80",
+    "categoryId": "law",
+    "publishedAt": "2026-12-09T04:42:00.000Z",
+    "demo": true
+  },
+  {
+    "id": "n016",
+    "headline": "Election officials publish voter participation information",
+    "snippet": "Illustrative Phase 1 sample brief: election officials publish voter participation information. This item demonstrates how source-led news summaries will appear in the mobile app.",
+    "source": "Election Commission of India",
+    "url": "https://www.eci.gov.in/",
+    "imageUrl": "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=900&q=80",
+    "categoryId": "politics",
+    "publishedAt": "2026-12-09T03:45:00.000Z",
+    "demo": true
+  },
+  {
+    "id": "n017",
+    "headline": "Founders reassess early fundraising strategies",
+    "snippet": "Illustrative Phase 1 sample brief: founders reassess early fundraising strategies. This item demonstrates how source-led news summaries will appear in the mobile app.",
+    "source": "Startup India",
+    "url": "https://www.startupindia.gov.in/",
+    "imageUrl": "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=80",
+    "categoryId": "business",
+    "publishedAt": "2026-12-09T02:48:00.000Z",
+    "demo": true
+  },
+  {
+    "id": "n018",
+    "headline": "Privacy rules put data handling practices under review",
+    "snippet": "Illustrative Phase 1 sample brief: privacy rules put data handling practices under review. This item demonstrates how source-led news summaries will appear in the mobile app.",
+    "source": "Ministry of Electronics and IT",
+    "url": "https://www.meity.gov.in/",
+    "imageUrl": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=900&q=80",
+    "categoryId": "law",
+    "publishedAt": "2026-12-09T01:51:00.000Z",
+    "demo": true
+  },
+  {
+    "id": "n019",
+    "headline": "Grid operators plan for changing renewable supply",
+    "snippet": "Illustrative Phase 1 sample brief: grid operators plan for changing renewable supply. This item demonstrates how source-led news summaries will appear in the mobile app.",
+    "source": "Ministry of Power",
+    "url": "https://powermin.gov.in/",
+    "imageUrl": "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=80",
+    "categoryId": "science",
+    "publishedAt": "2026-12-09T09:54:00.000Z",
+    "demo": true
+  },
+  {
+    "id": "n020",
+    "headline": "Regional cooperation agenda includes disaster preparedness",
+    "snippet": "Illustrative Phase 1 sample brief: regional cooperation agenda includes disaster preparedness. This item demonstrates how source-led news summaries will appear in the mobile app.",
+    "source": "Ministry of External Affairs",
+    "url": "https://www.mea.gov.in/",
+    "imageUrl": "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=900&q=80",
+    "categoryId": "international",
+    "publishedAt": "2026-12-09T08:57:00.000Z",
+    "demo": true
+  }
+]

@@ -1,90 +1,39 @@
 import React from "react";
-import { ScrollView, View } from "react-native";
+import { Pressable, ScrollView, View } from "react-native";
 import { useRouter } from "expo-router";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useQuery } from "@tanstack/react-query";
-import { repositories } from "@/data/repositories";
-import {
-  Button,
-  Card,
-  KnappCard,
-  Row,
-  Screen,
-  Skeleton,
-  Text,
-} from "@/core/ui";
-import { colors } from "@/core/theme/tokens";
+import { getCategories, getKnapps } from "@/data/repositories";
+import { Button, Card, Screen, Skeleton, Text } from "@/core/ui";
+import { colors, radius } from "@/core/theme/tokens";
+
 export default function Home() {
-  const r = useRouter();
-  const { data = [], isLoading } = useQuery({
-    queryKey: ["knapps"],
-    queryFn: () => repositories.knapps.list(),
-  });
-  const open = (id: string) => r.push(`/knapp/${id}`);
-  return (
-    <Screen>
-      <ScrollView contentContainerStyle={{ paddingTop: 56, paddingBottom: 30 }}>
-        <Text
-          style={{
-            marginHorizontal: 22,
-            color: colors.moss,
-            fontWeight: "700",
-            letterSpacing: 2,
-          }}
-        >
-          KNOW MORE. UNDERSTAND BETTER.
-        </Text>
-        <Text style={{ fontSize: 30, fontWeight: "700", margin: 22 }}>
-          Good morning, reader.
-        </Text>
-        <View style={{ paddingHorizontal: 18 }}>
-          <Card style={{ backgroundColor: "#E9EFE8" }}>
-            <Text style={{ color: colors.moss, fontWeight: "700" }}>
-              TODAY’S KNOWLEDGE
-            </Text>
-            <Text style={{ fontSize: 25, fontWeight: "700", marginTop: 10 }}>
-              How does the repo rate shape your day?
-            </Text>
-            <Text style={{ color: colors.inkSoft, marginVertical: 8 }}>
-              One policy choice can influence loans, savings and the wider
-              economy.
-            </Text>
-            <Button
-              title="Explore today’s Knapp"
-              onPress={() => open("knapp-1")}
-            />
-          </Card>
-        </View>
-        {[
-          "Continue reading",
-          "Trending subjects",
-          "Recommended for you",
-          "Recently published",
-        ].map((heading, i) => (
-          <View key={heading}>
-            <Text
-              style={{
-                fontSize: 21,
-                fontWeight: "700",
-                marginHorizontal: 22,
-                marginVertical: 12,
-              }}
-            >
-              {heading}
-            </Text>
-            <Row>
-              {isLoading ? (
-                <Skeleton />
-              ) : (
-                data
-                  .slice(i === 0 ? 0 : i + 1, i === 0 ? 3 : i + 6)
-                  .map((k) => (
-                    <KnappCard key={k.id} k={k} onPress={() => open(k.id)} />
-                  ))
-              )}
-            </Row>
-          </View>
-        ))}
-      </ScrollView>
-    </Screen>
-  );
+  const router = useRouter();
+  const { data: categories = [], isLoading: loadingCats } = useQuery({ queryKey: ["categories"], queryFn: getCategories });
+  const { data: knapps = [] } = useQuery({ queryKey: ["knapps"], queryFn: () => getKnapps() });
+  const icons: Record<string, string> = { politics: "landmark", economy: "chart-line", business: "briefcase-outline", science: "flask-outline", international: "earth", law: "scale-balance", history: "book-open-page-variant-outline" };
+  return <Screen><ScrollView contentContainerStyle={{ padding: 20, paddingTop: 58, paddingBottom: 28 }}>
+    <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
+      <View><Text style={{ color: colors.orange, fontSize: 12, letterSpacing: 1.5, fontWeight: "700" }}>KNOW MORE. UNDERSTAND BETTER.</Text><Text style={{ color: colors.navy, fontSize: 30, fontWeight: "700", marginTop: 10 }}>Explore knowledge</Text></View>
+      <Pressable accessibilityRole="button" accessibilityLabel="Settings" onPress={() => router.push("/settings")} style={{ width: 48, height: 48, alignItems: "center", justifyContent: "center" }}><MaterialCommunityIcons name="cog-outline" size={25} color={colors.navy} /></Pressable>
+    </View>
+    <Card style={{ marginTop: 22, backgroundColor: colors.navy, borderColor: colors.navy }}>
+      <Text style={{ color: "#FFFFFF", fontSize: 12, fontWeight: "700", letterSpacing: 1 }}>A GOOD PLACE TO START</Text>
+      <Text style={{ color: "#FFFFFF", fontSize: 24, lineHeight: 30, fontWeight: "700", marginTop: 8 }}>Understand a subject from every angle.</Text>
+      <Text style={{ color: "#E3EAF2", marginTop: 7, lineHeight: 21 }}>Six clear questions. Useful context. Sources you can follow.</Text>
+      <Button title="Browse all Knapps" onPress={() => router.push("/feed/all")} />
+    </Card>
+    <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginTop: 10 }}><Text style={{ color: colors.navy, fontSize: 21, fontWeight: "700" }}>Explore by category</Text><Text style={{ color: colors.inkSoft, fontSize: 13 }}>{knapps.length} Knapps</Text></View>
+    {loadingCats ? <View style={{ marginTop: 12 }}><Skeleton /></View> : <View style={{ flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", marginTop: 8 }}>
+      <CategoryTile title="All" icon="view-grid-outline" count={knapps.length} onPress={() => router.push("/feed/all")} />
+      {categories.map((category) => <CategoryTile key={category.id} title={category.name} icon={icons[category.id] ?? category.icon} count={knapps.filter((k) => k.categoryId === category.id).length} onPress={() => router.push(`/feed/${category.id}`)} />)}
+    </View>}
+    <View style={{ marginTop: 8 }}><Button title="Latest news briefs" secondary onPress={() => router.push("/news")} /></View>
+  </ScrollView></Screen>;
+}
+function CategoryTile({ title, icon, count, onPress }: { title: string; icon: string; count: number; onPress: () => void }) {
+  return <Pressable accessibilityRole="button" accessibilityLabel={`${title}, ${count} Knapps`} onPress={onPress} style={{ width: "48%", minHeight: 124, padding: 15, marginVertical: 6, borderRadius: radius.lg, backgroundColor: colors.white, borderWidth: 1, borderColor: colors.line, justifyContent: "space-between" }}>
+    <View style={{ width: 38, height: 38, borderRadius: 12, backgroundColor: "#FFF0E9", alignItems: "center", justifyContent: "center" }}><MaterialCommunityIcons name={icon as never} size={21} color={colors.orange} /></View>
+    <Text style={{ fontSize: 14, lineHeight: 19, fontWeight: "700", marginTop: 9 }}>{title}</Text><Text style={{ color: colors.inkSoft, fontSize: 12, marginTop: 2 }}>{count} Knapps</Text>
+  </Pressable>;
 }

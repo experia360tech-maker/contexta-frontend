@@ -1,0 +1,370 @@
+[
+  {
+    "id": "q001",
+    "knappId": "k001",
+    "title": "Repo Rate Quiz",
+    "questions": [
+      {
+        "id": "k001-q1",
+        "text": "Which approach best explains Repo Rate?",
+        "options": [
+          "Connect its purpose, rules and effects",
+          "Focus on one headline",
+          "Assume it never changes",
+          "Ignore who is involved"
+        ],
+        "correctIndex": 0,
+        "explanation": "Understanding Repo Rate means connecting its core idea to its context and effects.",
+        "sectionKey": "what"
+      },
+      {
+        "id": "k001-q2",
+        "text": "Why look at who is involved?",
+        "options": [
+          "It makes the topic shorter",
+          "Institutions and people shape outcomes",
+          "It replaces evidence",
+          "It removes uncertainty"
+        ],
+        "correctIndex": 1,
+        "explanation": "The people and institutions involved help explain decisions and outcomes.",
+        "sectionKey": "who"
+      },
+      {
+        "id": "k001-q3",
+        "text": "Which statement best describes Repo Rate?",
+        "options": [
+          "Its context and rules shape how it works",
+          "It is unrelated to public life",
+          "It has no institutions involved",
+          "It never changes"
+        ],
+        "correctIndex": 0,
+        "explanation": "The policy repo rate is the rate at which the Reserve Bank of India lends short-term funds to eligible banks against government securities.",
+        "sectionKey": "how"
+      }
+    ]
+  },
+  {
+    "id": "q002",
+    "knappId": "k002",
+    "title": "Inflation Quiz",
+    "questions": [
+      {
+        "id": "k002-q1",
+        "text": "Which approach best explains Inflation?",
+        "options": [
+          "Connect its purpose, rules and effects",
+          "Focus on one headline",
+          "Assume it never changes",
+          "Ignore who is involved"
+        ],
+        "correctIndex": 0,
+        "explanation": "Understanding Inflation means connecting its core idea to its context and effects.",
+        "sectionKey": "what"
+      },
+      {
+        "id": "k002-q2",
+        "text": "Why look at who is involved?",
+        "options": [
+          "It makes the topic shorter",
+          "Institutions and people shape outcomes",
+          "It replaces evidence",
+          "It removes uncertainty"
+        ],
+        "correctIndex": 1,
+        "explanation": "The people and institutions involved help explain decisions and outcomes.",
+        "sectionKey": "who"
+      },
+      {
+        "id": "k002-q3",
+        "text": "Which statement best describes Inflation?",
+        "options": [
+          "Its context and rules shape how it works",
+          "It is unrelated to public life",
+          "It has no institutions involved",
+          "It never changes"
+        ],
+        "correctIndex": 0,
+        "explanation": "Inflation is a sustained rise in the overall price level, reducing what money can buy. India’s headline target uses the Consumer Price Index.",
+        "sectionKey": "how"
+      }
+    ]
+  },
+  {
+    "id": "q003",
+    "knappId": "k003",
+    "title": "Goods and Services Tax Quiz",
+    "questions": [
+      {
+        "id": "k003-q1",
+        "text": "Which approach best explains Goods and Services Tax?",
+        "options": [
+          "Connect its purpose, rules and effects",
+          "Focus on one headline",
+          "Assume it never changes",
+          "Ignore who is involved"
+        ],
+        "correctIndex": 0,
+        "explanation": "Understanding Goods and Services Tax means connecting its core idea to its context and effects.",
+        "sectionKey": "what"
+      },
+      {
+        "id": "k003-q2",
+        "text": "Why look at who is involved?",
+        "options": [
+          "It makes the topic shorter",
+          "Institutions and people shape outcomes",
+          "It replaces evidence",
+          "It removes uncertainty"
+        ],
+        "correctIndex": 1,
+        "explanation": "The people and institutions involved help explain decisions and outcomes.",
+        "sectionKey": "who"
+      },
+      {
+        "id": "k003-q3",
+        "text": "Which statement best describes Goods and Services Tax?",
+        "options": [
+          "Its context and rules shape how it works",
+          "It is unrelated to public life",
+          "It has no institutions involved",
+          "It never changes"
+        ],
+        "correctIndex": 0,
+        "explanation": "GST is a destination-based indirect tax on most supplies of goods and services in India; it began on 1 July 2017.",
+        "sectionKey": "how"
+      }
+    ]
+  },
+  {
+    "id": "q004",
+    "knappId": "k004",
+    "title": "How UPI Works Quiz",
+    "questions": [
+      {
+        "id": "k004-q1",
+        "text": "Which approach best explains How UPI Works?",
+        "options": [
+          "Connect its purpose, rules and effects",
+          "Focus on one headline",
+          "Assume it never changes",
+          "Ignore who is involved"
+        ],
+        "correctIndex": 0,
+        "explanation": "Understanding How UPI Works means connecting its core idea to its context and effects.",
+        "sectionKey": "what"
+      },
+      {
+        "id": "k004-q2",
+        "text": "Why look at who is involved?",
+        "options": [
+          "It makes the topic shorter",
+          "Institutions and people shape outcomes",
+          "It replaces evidence",
+          "It removes uncertainty"
+        ],
+        "correctIndex": 1,
+        "explanation": "The people and institutions involved help explain decisions and outcomes.",
+        "sectionKey": "who"
+      },
+      {
+        "id": "k004-q3",
+        "text": "Which statement best describes How UPI Works?",
+        "options": [
+          "Its context and rules shape how it works",
+          "It is unrelated to public life",
+          "It has no institutions involved",
+          "It never changes"
+        ],
+        "correctIndex": 0,
+        "explanation": "UPI is an instant payment system operated by NPCI that routes bank-to-bank payments through supported apps.",
+        "sectionKey": "how"
+      }
+    ]
+  },
+  {
+    "id": "q005",
+    "knappId": "k005",
+    "title": "Fundamental Rights Quiz",
+    "questions": [
+      {
+        "id": "k005-q1",
+        "text": "Which approach best explains Fundamental Rights?",
+        "options": [
+          "Connect its purpose, rules and effects",
+          "Focus on one headline",
+          "Assume it never changes",
+          "Ignore who is involved"
+        ],
+        "correctIndex": 0,
+        "explanation": "Understanding Fundamental Rights means connecting its core idea to its context and effects.",
+        "sectionKey": "what"
+      },
+      {
+        "id": "k005-q2",
+        "text": "Why look at who is involved?",
+        "options": [
+          "It makes the topic shorter",
+          "Institutions and people shape outcomes",
+          "It replaces evidence",
+          "It removes uncertainty"
+        ],
+        "correctIndex": 1,
+        "explanation": "The people and institutions involved help explain decisions and outcomes.",
+        "sectionKey": "who"
+      },
+      {
+        "id": "k005-q3",
+        "text": "Which statement best describes Fundamental Rights?",
+        "options": [
+          "Its context and rules shape how it works",
+          "It is unrelated to public life",
+          "It has no institutions involved",
+          "It never changes"
+        ],
+        "correctIndex": 0,
+        "explanation": "Fundamental Rights are enforceable rights in Part III, Articles 12–35, of the Constitution of India.",
+        "sectionKey": "how"
+      }
+    ]
+  },
+  {
+    "id": "q006",
+    "knappId": "k006",
+    "title": "Large Language Models Quiz",
+    "questions": [
+      {
+        "id": "k006-q1",
+        "text": "Which approach best explains Large Language Models?",
+        "options": [
+          "Connect its purpose, rules and effects",
+          "Focus on one headline",
+          "Assume it never changes",
+          "Ignore who is involved"
+        ],
+        "correctIndex": 0,
+        "explanation": "Understanding Large Language Models means connecting its core idea to its context and effects.",
+        "sectionKey": "what"
+      },
+      {
+        "id": "k006-q2",
+        "text": "Why look at who is involved?",
+        "options": [
+          "It makes the topic shorter",
+          "Institutions and people shape outcomes",
+          "It replaces evidence",
+          "It removes uncertainty"
+        ],
+        "correctIndex": 1,
+        "explanation": "The people and institutions involved help explain decisions and outcomes.",
+        "sectionKey": "who"
+      },
+      {
+        "id": "k006-q3",
+        "text": "Which statement best describes Large Language Models?",
+        "options": [
+          "Its context and rules shape how it works",
+          "It is unrelated to public life",
+          "It has no institutions involved",
+          "It never changes"
+        ],
+        "correctIndex": 0,
+        "explanation": "A large language model learns patterns from data to predict and generate sequences of tokens; many use Transformer architectures.",
+        "sectionKey": "how"
+      }
+    ]
+  },
+  {
+    "id": "q007",
+    "knappId": "k007",
+    "title": "Parliamentary Democracy Quiz",
+    "questions": [
+      {
+        "id": "k007-q1",
+        "text": "Which approach best explains Parliamentary Democracy?",
+        "options": [
+          "Connect its purpose, rules and effects",
+          "Focus on one headline",
+          "Assume it never changes",
+          "Ignore who is involved"
+        ],
+        "correctIndex": 0,
+        "explanation": "Understanding Parliamentary Democracy means connecting its core idea to its context and effects.",
+        "sectionKey": "what"
+      },
+      {
+        "id": "k007-q2",
+        "text": "Why look at who is involved?",
+        "options": [
+          "It makes the topic shorter",
+          "Institutions and people shape outcomes",
+          "It replaces evidence",
+          "It removes uncertainty"
+        ],
+        "correctIndex": 1,
+        "explanation": "The people and institutions involved help explain decisions and outcomes.",
+        "sectionKey": "who"
+      },
+      {
+        "id": "k007-q3",
+        "text": "Which statement best describes Parliamentary Democracy?",
+        "options": [
+          "Its context and rules shape how it works",
+          "It is unrelated to public life",
+          "It has no institutions involved",
+          "It never changes"
+        ],
+        "correctIndex": 0,
+        "explanation": "Parliamentary Democracy is shaped by institutions, people and rules in politics & governance. Understanding its purpose and context helps explain how it affects everyday decisions.",
+        "sectionKey": "how"
+      }
+    ]
+  },
+  {
+    "id": "q008",
+    "knappId": "k008",
+    "title": "Fiscal Deficit Quiz",
+    "questions": [
+      {
+        "id": "k008-q1",
+        "text": "Which approach best explains Fiscal Deficit?",
+        "options": [
+          "Connect its purpose, rules and effects",
+          "Focus on one headline",
+          "Assume it never changes",
+          "Ignore who is involved"
+        ],
+        "correctIndex": 0,
+        "explanation": "Understanding Fiscal Deficit means connecting its core idea to its context and effects.",
+        "sectionKey": "what"
+      },
+      {
+        "id": "k008-q2",
+        "text": "Why look at who is involved?",
+        "options": [
+          "It makes the topic shorter",
+          "Institutions and people shape outcomes",
+          "It replaces evidence",
+          "It removes uncertainty"
+        ],
+        "correctIndex": 1,
+        "explanation": "The people and institutions involved help explain decisions and outcomes.",
+        "sectionKey": "who"
+      },
+      {
+        "id": "k008-q3",
+        "text": "Which statement best describes Fiscal Deficit?",
+        "options": [
+          "Its context and rules shape how it works",
+          "It is unrelated to public life",
+          "It has no institutions involved",
+          "It never changes"
+        ],
+        "correctIndex": 0,
+        "explanation": "Fiscal Deficit is shaped by institutions, people and rules in economy & finance. Understanding its purpose and context helps explain how it affects everyday decisions.",
+        "sectionKey": "how"
+      }
+    ]
+  }
+]

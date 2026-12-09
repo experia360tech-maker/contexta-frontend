@@ -1,213 +1,66 @@
-import { categories, knapps } from "@/data/mock";
-import type {
-  Category,
-  Knapp,
-  Preferences,
-  SearchFilters,
-  User,
-} from "@/types";
-export interface KnappRepository {
-  list(): Promise<Knapp[]>;
-  getById(id: string): Promise<Knapp | null>;
-}
-export interface CategoryRepository {
-  list(): Promise<Category[]>;
-}
-export interface SearchRepository {
-  search(q: string, f?: SearchFilters): Promise<Knapp[]>;
-}
-export interface UserRepository {
-  getProfile(): Promise<User>;
-  updatePreferences(p: Partial<Preferences>): Promise<User>;
-}
-export interface BookmarkRepository {
-  list(): Promise<string[]>;
-  toggle(id: string): Promise<void>;
-}
-export interface AiAssistantRepository {
-  ask(
-    id: string,
-    q: string,
-  ): Promise<{
-    answer: string;
-    citations: string[];
-    enoughInformation: boolean;
-  }>;
-}
-export interface QuizRepository {
-  getQuestions(id: string): Promise<Knapp["quiz"]>;
-}
-const delay = <T>(x: T) => new Promise<T>((r) => setTimeout(() => r(x), 120));
-let prefs: Preferences = {
-  interests: ["economy", "science"],
-  depth: "complete",
-  language: "en",
-  fontSize: 17,
-  theme: "system",
-  aiConsent: true,
-  analyticsConsent: false,
-};
-const saved = new Set(["knapp-1", "knapp-4"]);
+import { categories, knapps, news, quizzes } from "@/data/mock";
+import type { Category, Knapp, NewsItem, Preferences, Quiz, SearchFilters, User } from "@/types";
+
+export interface CategoryRepository { list(): Promise<Category[]> }
+export interface KnappRepository { list(categoryId?: string, page?: number, pageSize?: number): Promise<Knapp[]>; getById(id: string): Promise<Knapp | null> }
+export interface NewsRepository { list(categoryId?: string, page?: number, pageSize?: number): Promise<NewsItem[]> }
+export interface SearchRepository { search(query: string, filters?: SearchFilters): Promise<Knapp[]> }
+export interface UserRepository { getProfile(): Promise<User>; updatePreferences(p: Partial<Preferences>): Promise<User> }
+export interface QuizRepository { list(knappId?: string): Promise<Quiz[]>; getById(id: string): Promise<Quiz | null>; getDailyQuiz(): Promise<Quiz> }
+export interface ContentServices { categories: CategoryRepository; knapps: KnappRepository; news: NewsRepository; search: SearchRepository; user: UserRepository; quizzes: QuizRepository }
+
+const delay = <T,>(value: T) => new Promise<T>((resolve) => setTimeout(() => resolve(value), 90));
+const newestFirst = <T extends { publishedAt: string }>(items: T[]) => [...items].sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
+let preferences: Preferences = { interests: ["economy", "science"], depth: "complete", language: "en", fontSize: 18, theme: "system", notifications: false };
+
+export class MockCategoryRepository implements CategoryRepository { list() { return delay(categories); } }
 export class MockKnappRepository implements KnappRepository {
-  list() {
-    return delay(knapps);
-  }
-  getById(id: string) {
-    return delay(knapps.find((k) => k.id === id) ?? null);
-  }
+  list(categoryId?: string, page = 1, pageSize = 20) { const selected = newestFirst(categoryId ? knapps.filter((k) => k.categoryId === categoryId) : knapps); return delay(selected.slice((page - 1) * pageSize, page * pageSize)); }
+  getById(id: string) { return delay(knapps.find((k) => k.id === id) ?? null); }
 }
-export class MockCategoryRepository implements CategoryRepository {
-  list() {
-    return delay(categories);
-  }
+export class MockNewsRepository implements NewsRepository {
+  list(categoryId?: string, page = 1, pageSize = 10) { const selected = newestFirst(categoryId ? news.filter((n) => n.categoryId === categoryId) : news); return delay(selected.slice((page - 1) * pageSize, page * pageSize)); }
 }
 export class MockSearchRepository implements SearchRepository {
-  search(q: string, f: SearchFilters = {}) {
-    const t = q.toLowerCase();
-    return delay(
-      knapps.filter(
-        (k) =>
-          (!t ||
-            `${k.title} ${k.intro} ${k.category}`.toLowerCase().includes(t)) &&
-          (!f.categoryId || k.categoryId === f.categoryId) &&
-          (!f.depth || k.depth === f.depth),
-      ),
-    );
-  }
+  search(query: string, filters: SearchFilters = {}) { const q = query.trim().toLowerCase(); return delay(knapps.filter((k) => (!q || `${k.title} ${k.summary} ${k.category}`.toLowerCase().includes(q)) && (!filters.categoryId || k.categoryId === filters.categoryId))); }
 }
 export class MockUserRepository implements UserRepository {
-  getProfile() {
-    return delay({
-      id: "local",
-      name: "A curious mind",
-      email: "reader@example.com",
-      preferences: prefs,
-    });
-  }
-  async updatePreferences(p: Partial<Preferences>) {
-    prefs = { ...prefs, ...p };
-    return this.getProfile();
-  }
-}
-export class MockBookmarkRepository implements BookmarkRepository {
-  list() {
-    return delay([...saved]);
-  }
-  async toggle(id: string) {
-    if (saved.has(id)) saved.delete(id);
-    else saved.add(id);
-  }
-}
-export class MockAiAssistantRepository implements AiAssistantRepository {
-  async ask(id: string, q: string) {
-    const k = knapps.find((x) => x.id === id);
-    return delay(
-      q.toLowerCase().includes("unrelated")
-        ? {
-            answer:
-              "There is not enough information in approved sources to answer that confidently.",
-            citations: [],
-            enoughInformation: false,
-          }
-        : {
-            answer: `To understand ${k?.title ?? "this topic"}, connect its central idea to the people and choices involved. Then compare its stated purpose with the outcomes described in the Knapp.`,
-            citations: k?.references.slice(0, 2).map((r) => r.id) ?? [],
-            enoughInformation: true,
-          },
-    );
-  }
+  getProfile() { return delay({ id: "local-reader", name: "Curious reader", email: "reader@example.com", preferences }); }
+  async updatePreferences(p: Partial<Preferences>) { preferences = { ...preferences, ...p }; return this.getProfile(); }
 }
 export class MockQuizRepository implements QuizRepository {
-  getQuestions(id: string) {
-    return delay(knapps.find((k) => k.id === id)?.quiz ?? []);
-  }
+  list(knappId?: string) { return delay(knappId ? quizzes.filter((q) => q.knappId === knappId) : quizzes); }
+  getById(id: string) { return delay(quizzes.find((q) => q.id === id) ?? null); }
+  async getDailyQuiz(): Promise<Quiz> { const mixed = knapps.slice(0, 5).map((k, index) => { const q = k.quiz?.[index % (k.quiz?.length ?? 1)]; return { id: `daily-${index + 1}`, text: q?.question ?? `What is a key idea in ${k.title}?`, options: q?.options ?? [k.title, "A different subject", "None", "All options"], correctIndex: q?.correctIndex ?? 0, explanation: q?.explanation ?? k.summary, sectionKey: q?.sectionKey ?? "what" as const }; }); return delay({ id: "daily", title: "Daily Quiz", daily: true, questions: mixed }); }
 }
-const base = process.env.EXPO_PUBLIC_API_URL ?? "https://api.example.com";
-const get = async <T>(path: string): Promise<T> => {
-  const r = await fetch(base + path);
-  if (!r.ok) throw Error(`Request failed: ${r.status}`);
-  return r.json() as Promise<T>;
-};
+
+const apiBase = process.env.EXPO_PUBLIC_API_BASE_URL ?? "https://api.example.com";
+async function apiGet<T>(path: string): Promise<T> { const response = await fetch(`${apiBase}${path}`); if (!response.ok) throw new Error(`Request failed: ${response.status}`); return response.json() as Promise<T>; }
+export class ApiCategoryRepository implements CategoryRepository { list() { return apiGet<Category[]>("/categories"); } }
 export class ApiKnappRepository implements KnappRepository {
-  list() {
-    return get<Knapp[]>("/knapps");
-  }
-  getById(id: string) {
-    return get<Knapp>(`/knapps/${id}`);
-  }
+  async list(categoryId?: string, page = 1, pageSize = 20) { const params = new URLSearchParams({ page: String(page), pageSize: String(pageSize), ...(categoryId ? { categoryId } : {}) }); return apiGet<Knapp[]>(`/knapps?${params}`); }
+  getById(id: string) { return apiGet<Knapp>(`/knapps/${id}`); }
 }
-export class ApiCategoryRepository implements CategoryRepository {
-  list() {
-    return get<Category[]>("/categories");
-  }
-}
-export class ApiSearchRepository implements SearchRepository {
-  search(q: string, f: SearchFilters = {}) {
-    const p = new URLSearchParams({
-      q,
-      ...(f.categoryId ? { category: f.categoryId } : {}),
-      ...(f.depth ? { depth: f.depth } : {}),
-    });
-    return get<Knapp[]>(`/search?${p}`);
-  }
-}
+export class ApiNewsRepository implements NewsRepository { list(categoryId?: string, page = 1, pageSize = 10) { const params = new URLSearchParams({ page: String(page), pageSize: String(pageSize), ...(categoryId ? { categoryId } : {}) }); return apiGet<NewsItem[]>(`/news?${params}`); } }
+export class ApiSearchRepository implements SearchRepository { search(q: string, f: SearchFilters = {}) { const params = new URLSearchParams({ q, ...(f.categoryId ? { categoryId: f.categoryId } : {}) }); return apiGet<Knapp[]>(`/search?${params}`); } }
 export class ApiUserRepository implements UserRepository {
-  getProfile() {
-    return get<User>("/me");
-  }
-  async updatePreferences(p: Partial<Preferences>) {
-    const r = await fetch(base + "/me/preferences", {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(p),
-    });
-    if (!r.ok) throw Error("Could not save preferences");
-    return r.json() as Promise<User>;
-  }
-}
-export class ApiBookmarkRepository implements BookmarkRepository {
-  list() {
-    return get<string[]>("/bookmarks");
-  }
-  async toggle(id: string) {
-    await fetch(base + "/bookmarks", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ knappId: id }),
-    });
-  }
-}
-export class ApiAiAssistantRepository implements AiAssistantRepository {
-  ask(id: string, q: string) {
-    return fetch(base + "/ai/ask", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ knappId: id, question: q }),
-    }).then((r) => r.json());
-  }
+  getProfile() { return apiGet<User>("/me"); }
+  async updatePreferences(p: Partial<Preferences>) { const r = await fetch(`${apiBase}/me/preferences`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(p) }); if (!r.ok) throw new Error(`Request failed: ${r.status}`); return r.json() as Promise<User>; }
 }
 export class ApiQuizRepository implements QuizRepository {
-  getQuestions(id: string) {
-    return get<Knapp["quiz"]>(`/knapps/${id}/quiz`);
-  }
+  list(knappId?: string) { return apiGet<Quiz[]>(knappId ? `/quizzes?knappId=${encodeURIComponent(knappId)}` : "/quizzes"); }
+  getById(id: string) { return apiGet<Quiz>(`/quizzes/${id}`); }
+  getDailyQuiz() { return apiGet<Quiz>("/quizzes/daily"); }
 }
-const mock = process.env.EXPO_PUBLIC_USE_MOCK !== "false";
-export const repositories = mock
-  ? {
-      knapps: new MockKnappRepository(),
-      categories: new MockCategoryRepository(),
-      search: new MockSearchRepository(),
-      user: new MockUserRepository(),
-      bookmarks: new MockBookmarkRepository(),
-      assistant: new MockAiAssistantRepository(),
-      quiz: new MockQuizRepository(),
-    }
-  : {
-      knapps: new ApiKnappRepository(),
-      categories: new ApiCategoryRepository(),
-      search: new ApiSearchRepository(),
-      user: new ApiUserRepository(),
-      bookmarks: new ApiBookmarkRepository(),
-      assistant: new ApiAiAssistantRepository(),
-      quiz: new ApiQuizRepository(),
-    };
+
+const mock = (process.env.EXPO_PUBLIC_API_MODE ?? "mock") === "mock";
+export const repositories: ContentServices = mock
+  ? { categories: new MockCategoryRepository(), knapps: new MockKnappRepository(), news: new MockNewsRepository(), search: new MockSearchRepository(), user: new MockUserRepository(), quizzes: new MockQuizRepository() }
+  : { categories: new ApiCategoryRepository(), knapps: new ApiKnappRepository(), news: new ApiNewsRepository(), search: new ApiSearchRepository(), user: new ApiUserRepository(), quizzes: new ApiQuizRepository() };
+
+export const getCategories = () => repositories.categories.list();
+export const getKnapps = (categoryId?: string, page = 1) => repositories.knapps.list(categoryId, page);
+export const getKnapp = (id: string) => repositories.knapps.getById(id);
+export const getNews = (categoryId?: string, page = 1) => repositories.news.list(categoryId, page);
+export const getQuizzes = (knappId?: string) => repositories.quizzes.list(knappId);
+export const getDailyQuiz = () => repositories.quizzes.getDailyQuiz();

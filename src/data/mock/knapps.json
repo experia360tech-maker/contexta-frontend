@@ -1,15 +1,16 @@
 [
   {
-    "id": "knapp-1",
+    "id": "k001",
     "title": "Repo Rate",
-    "intro": "The RBI policy rate that influences the cost of short-term bank funding.",
     "categoryId": "economy",
     "category": "Economy & Finance",
-    "depth": "complete",
-    "minutes": "2–3 min",
-    "publishedAt": "Updated recently",
+    "publishedAt": "2026-12-09T10:00:00.000Z",
     "isPremium": false,
-    "keyConcepts": ["Repo", "How it works", "Key institutions"],
+    "keyConcepts": [
+      "Repo",
+      "How it works",
+      "Key institutions"
+    ],
     "sections": [
       {
         "key": "what",
@@ -57,8 +58,14 @@
           },
           {
             "type": "causeEffect",
-            "causes": ["Needs change", "Choices are made"],
-            "effects": ["New outcomes", "Further questions"]
+            "causes": [
+              "Needs change",
+              "Choices are made"
+            ],
+            "effects": [
+              "New outcomes",
+              "Further questions"
+            ]
           }
         ]
       },
@@ -198,22 +205,23 @@
     ],
     "references": [
       {
-        "id": "ref-0-1",
         "title": "Repo Rate: official overview",
-        "organization": "Reserve Bank of India",
+        "url": "https://www.rbi.org.in/",
         "type": "Official source"
       },
       {
-        "id": "ref-0-2",
         "title": "Background and key concepts",
-        "organization": "Public records and research",
+        "url": "https://www.india.gov.in/",
         "type": "Research"
       }
     ],
-    "relatedIds": ["knapp-2", "knapp-6"],
+    "relatedIds": [
+      "k002",
+      "k006"
+    ],
     "quiz": [
       {
-        "id": "q-0-1",
+        "id": "k001-q1",
         "question": "Which approach best explains Repo Rate?",
         "options": [
           "Connect its purpose, rules and effects",
@@ -226,7 +234,7 @@
         "sectionKey": "what"
       },
       {
-        "id": "q-0-2",
+        "id": "k001-q2",
         "question": "Why look at who is involved?",
         "options": [
           "It makes the topic shorter",
@@ -237,10 +245,85 @@
         "correctIndex": 1,
         "explanation": "The people and institutions involved help explain decisions and outcomes.",
         "sectionKey": "who"
+      },
+      {
+        "id": "k001-q3",
+        "question": "Which statement best describes Repo Rate?",
+        "options": [
+          "Its context and rules shape how it works",
+          "It is unrelated to public life",
+          "It has no institutions involved",
+          "It never changes"
+        ],
+        "correctIndex": 0,
+        "explanation": "The policy repo rate is the rate at which the Reserve Bank of India lends short-term funds to eligible banks against government securities.",
+        "sectionKey": "how"
       }
     ],
     "variants": {
       "quick": [
+        {
+          "key": "what",
+          "title": "What is it?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The policy repo rate is the rate at which the Reserve Bank of India lends short-term funds to eligible banks against government securities."
+            }
+          ]
+        },
+        {
+          "key": "why",
+          "title": "Why does it matter?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "A change can influence money-market rates and, over time, bank loan and deposit rates. Pass-through depends on funding and reset terms."
+            }
+          ]
+        },
+        {
+          "key": "when",
+          "title": "When does it happen?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The six-member Monetary Policy Committee meets on a published schedule, generally every two months."
+            }
+          ]
+        },
+        {
+          "key": "where",
+          "title": "Where does it apply?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The rate shapes conditions in India’s banking and money markets; borrowers feel its effects through lenders over time."
+            }
+          ]
+        },
+        {
+          "key": "who",
+          "title": "Who is involved?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The Monetary Policy Committee includes the RBI Governor, two RBI officials and three government-appointed external members."
+            }
+          ]
+        },
+        {
+          "key": "how",
+          "title": "How does it work?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The RBI adjusts the price and terms of liquidity. Market rates tend to respond first; retail rates may move later."
+            }
+          ]
+        }
+      ],
+      "complete": [
         {
           "key": "what",
           "title": "What is it?",
@@ -253,6 +336,14 @@
               "type": "callout",
               "label": "fact",
               "text": "A useful way to understand Repo Rate is to connect its purpose with its real-world effects."
+            },
+            {
+              "type": "bulletList",
+              "items": [
+                "The essential terms and context around Repo Rate",
+                "Institutions and people involved",
+                "What to watch for as this subject changes"
+              ]
             }
           ]
         },
@@ -268,6 +359,25 @@
               "type": "callout",
               "label": "fact",
               "text": "A useful way to understand Repo Rate is to connect its purpose with its real-world effects."
+            },
+            {
+              "type": "bulletList",
+              "items": [
+                "The essential terms and context around Repo Rate",
+                "Institutions and people involved",
+                "What to watch for as this subject changes"
+              ]
+            },
+            {
+              "type": "causeEffect",
+              "causes": [
+                "Needs change",
+                "Choices are made"
+              ],
+              "effects": [
+                "New outcomes",
+                "Further questions"
+              ]
             }
           ]
         },
@@ -283,6 +393,27 @@
               "type": "callout",
               "label": "fact",
               "text": "A useful way to understand Repo Rate is to connect its purpose with its real-world effects."
+            },
+            {
+              "type": "bulletList",
+              "items": [
+                "The essential terms and context around Repo Rate",
+                "Institutions and people involved",
+                "What to watch for as this subject changes"
+              ]
+            },
+            {
+              "type": "timeline",
+              "events": [
+                {
+                  "date": "Background",
+                  "text": "The context for Repo Rate develops."
+                },
+                {
+                  "date": "Today",
+                  "text": "Current practice and debate continue."
+                }
+              ]
             }
           ]
         },
@@ -298,6 +429,18 @@
               "type": "callout",
               "label": "fact",
               "text": "A useful way to understand Repo Rate is to connect its purpose with its real-world effects."
+            },
+            {
+              "type": "bulletList",
+              "items": [
+                "The essential terms and context around Repo Rate",
+                "Institutions and people involved",
+                "What to watch for as this subject changes"
+              ]
+            },
+            {
+              "type": "map",
+              "label": "Where Repo Rate applies"
             }
           ]
         },
@@ -313,6 +456,29 @@
               "type": "callout",
               "label": "fact",
               "text": "A useful way to understand Repo Rate is to connect its purpose with its real-world effects."
+            },
+            {
+              "type": "bulletList",
+              "items": [
+                "The essential terms and context around Repo Rate",
+                "Institutions and people involved",
+                "What to watch for as this subject changes"
+              ]
+            },
+            {
+              "type": "stakeholders",
+              "people": [
+                {
+                  "name": "Public institutions",
+                  "role": "Decision makers",
+                  "description": "Set rules and coordinate implementation."
+                },
+                {
+                  "name": "People and communities",
+                  "role": "Participants",
+                  "description": "Experience outcomes and shape debate."
+                }
+              ]
             }
           ]
         },
@@ -328,6 +494,23 @@
               "type": "callout",
               "label": "fact",
               "text": "A useful way to understand Repo Rate is to connect its purpose with its real-world effects."
+            },
+            {
+              "type": "bulletList",
+              "items": [
+                "The essential terms and context around Repo Rate",
+                "Institutions and people involved",
+                "What to watch for as this subject changes"
+              ]
+            },
+            {
+              "type": "process",
+              "steps": [
+                "Set the rules",
+                "Make a decision",
+                "Put it into practice",
+                "Review the result"
+              ]
             }
           ]
         }
@@ -357,11 +540,6 @@
             {
               "type": "paragraph",
               "text": "The policy repo rate is the rate at which the Reserve Bank of India lends short-term funds to eligible banks against government securities."
-            },
-            {
-              "type": "callout",
-              "label": "fact",
-              "text": "A useful way to understand Repo Rate is to connect its purpose with its real-world effects."
             }
           ]
         },
@@ -388,17 +566,18 @@
             },
             {
               "type": "causeEffect",
-              "causes": ["Needs change", "Choices are made"],
-              "effects": ["New outcomes", "Further questions"]
+              "causes": [
+                "Needs change",
+                "Choices are made"
+              ],
+              "effects": [
+                "New outcomes",
+                "Further questions"
+              ]
             },
             {
               "type": "paragraph",
               "text": "A change can influence money-market rates and, over time, bank loan and deposit rates. Pass-through depends on funding and reset terms."
-            },
-            {
-              "type": "callout",
-              "label": "fact",
-              "text": "A useful way to understand Repo Rate is to connect its purpose with its real-world effects."
             }
           ]
         },
@@ -439,11 +618,6 @@
             {
               "type": "paragraph",
               "text": "The six-member Monetary Policy Committee meets on a published schedule, generally every two months."
-            },
-            {
-              "type": "callout",
-              "label": "fact",
-              "text": "A useful way to understand Repo Rate is to connect its purpose with its real-world effects."
             }
           ]
         },
@@ -475,11 +649,6 @@
             {
               "type": "paragraph",
               "text": "The rate shapes conditions in India’s banking and money markets; borrowers feel its effects through lenders over time."
-            },
-            {
-              "type": "callout",
-              "label": "fact",
-              "text": "A useful way to understand Repo Rate is to connect its purpose with its real-world effects."
             }
           ]
         },
@@ -522,11 +691,6 @@
             {
               "type": "paragraph",
               "text": "The Monetary Policy Committee includes the RBI Governor, two RBI officials and three government-appointed external members."
-            },
-            {
-              "type": "callout",
-              "label": "fact",
-              "text": "A useful way to understand Repo Rate is to connect its purpose with its real-world effects."
             }
           ]
         },
@@ -563,28 +727,33 @@
             {
               "type": "paragraph",
               "text": "The RBI adjusts the price and terms of liquidity. Market rates tend to respond first; retail rates may move later."
-            },
-            {
-              "type": "callout",
-              "label": "fact",
-              "text": "A useful way to understand Repo Rate is to connect its purpose with its real-world effects."
             }
           ]
         }
       ]
-    }
+    },
+    "imageUrl": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=900&q=80",
+    "summary": "The RBI policy rate that influences the cost of short-term bank funding.",
+    "readTimeMin": 3,
+    "what": "The policy repo rate is the rate at which the Reserve Bank of India lends short-term funds to eligible banks against government securities.",
+    "why": "A change can influence money-market rates and, over time, bank loan and deposit rates. Pass-through depends on funding and reset terms.",
+    "when": "The six-member Monetary Policy Committee meets on a published schedule, generally every two months.",
+    "where": "The rate shapes conditions in India’s banking and money markets; borrowers feel its effects through lenders over time.",
+    "who": "The Monetary Policy Committee includes the RBI Governor, two RBI officials and three government-appointed external members.",
+    "how": "The RBI adjusts the price and terms of liquidity. Market rates tend to respond first; retail rates may move later."
   },
   {
-    "id": "knapp-2",
+    "id": "k002",
     "title": "Inflation",
-    "intro": "How price changes affect household purchasing power and the wider economy.",
     "categoryId": "economy",
     "category": "Economy & Finance",
-    "depth": "complete",
-    "minutes": "5–8 min",
-    "publishedAt": "Updated recently",
+    "publishedAt": "2026-12-08T10:00:00.000Z",
     "isPremium": false,
-    "keyConcepts": ["Inflation", "How it works", "Key institutions"],
+    "keyConcepts": [
+      "Inflation",
+      "How it works",
+      "Key institutions"
+    ],
     "sections": [
       {
         "key": "what",
@@ -632,8 +801,14 @@
           },
           {
             "type": "causeEffect",
-            "causes": ["Needs change", "Choices are made"],
-            "effects": ["New outcomes", "Further questions"]
+            "causes": [
+              "Needs change",
+              "Choices are made"
+            ],
+            "effects": [
+              "New outcomes",
+              "Further questions"
+            ]
           }
         ]
       },
@@ -773,22 +948,23 @@
     ],
     "references": [
       {
-        "id": "ref-1-1",
         "title": "Inflation: official overview",
-        "organization": "Reserve Bank of India",
+        "url": "https://www.rbi.org.in/",
         "type": "Official source"
       },
       {
-        "id": "ref-1-2",
         "title": "Background and key concepts",
-        "organization": "Public records and research",
+        "url": "https://www.india.gov.in/",
         "type": "Research"
       }
     ],
-    "relatedIds": ["knapp-3", "knapp-7"],
+    "relatedIds": [
+      "k003",
+      "k007"
+    ],
     "quiz": [
       {
-        "id": "q-1-1",
+        "id": "k002-q1",
         "question": "Which approach best explains Inflation?",
         "options": [
           "Connect its purpose, rules and effects",
@@ -801,7 +977,7 @@
         "sectionKey": "what"
       },
       {
-        "id": "q-1-2",
+        "id": "k002-q2",
         "question": "Why look at who is involved?",
         "options": [
           "It makes the topic shorter",
@@ -812,10 +988,85 @@
         "correctIndex": 1,
         "explanation": "The people and institutions involved help explain decisions and outcomes.",
         "sectionKey": "who"
+      },
+      {
+        "id": "k002-q3",
+        "question": "Which statement best describes Inflation?",
+        "options": [
+          "Its context and rules shape how it works",
+          "It is unrelated to public life",
+          "It has no institutions involved",
+          "It never changes"
+        ],
+        "correctIndex": 0,
+        "explanation": "Inflation is a sustained rise in the overall price level, reducing what money can buy. India’s headline target uses the Consumer Price Index.",
+        "sectionKey": "how"
       }
     ],
     "variants": {
       "quick": [
+        {
+          "key": "what",
+          "title": "What is it?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Inflation is a sustained rise in the overall price level, reducing what money can buy. India’s headline target uses the Consumer Price Index."
+            }
+          ]
+        },
+        {
+          "key": "why",
+          "title": "Why does it matter?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "It affects purchasing power, budgets, business costs and savings; different households experience it differently."
+            }
+          ]
+        },
+        {
+          "key": "when",
+          "title": "When does it happen?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The National Statistical Office releases CPI inflation monthly. Food and fuel can move sharply."
+            }
+          ]
+        },
+        {
+          "key": "where",
+          "title": "Where does it apply?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "India’s CPI combines rural and urban prices, while wholesale indices measure a different stage of the supply chain."
+            }
+          ]
+        },
+        {
+          "key": "who",
+          "title": "Who is involved?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The NSO compiles price data; the RBI uses CPI inflation in monetary policy; households and firms respond to price changes."
+            }
+          ]
+        },
+        {
+          "key": "how",
+          "title": "How does it work?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Statisticians track a weighted basket of goods and services and compare the index over time."
+            }
+          ]
+        }
+      ],
+      "complete": [
         {
           "key": "what",
           "title": "What is it?",
@@ -828,6 +1079,14 @@
               "type": "callout",
               "label": "fact",
               "text": "A useful way to understand Inflation is to connect its purpose with its real-world effects."
+            },
+            {
+              "type": "bulletList",
+              "items": [
+                "The essential terms and context around Inflation",
+                "Institutions and people involved",
+                "What to watch for as this subject changes"
+              ]
             }
           ]
         },
@@ -843,6 +1102,25 @@
               "type": "callout",
               "label": "fact",
               "text": "A useful way to understand Inflation is to connect its purpose with its real-world effects."
+            },
+            {
+              "type": "bulletList",
+              "items": [
+                "The essential terms and context around Inflation",
+                "Institutions and people involved",
+                "What to watch for as this subject changes"
+              ]
+            },
+            {
+              "type": "causeEffect",
+              "causes": [
+                "Needs change",
+                "Choices are made"
+              ],
+              "effects": [
+                "New outcomes",
+                "Further questions"
+              ]
             }
           ]
         },
@@ -858,6 +1136,27 @@
               "type": "callout",
               "label": "fact",
               "text": "A useful way to understand Inflation is to connect its purpose with its real-world effects."
+            },
+            {
+              "type": "bulletList",
+              "items": [
+                "The essential terms and context around Inflation",
+                "Institutions and people involved",
+                "What to watch for as this subject changes"
+              ]
+            },
+            {
+              "type": "timeline",
+              "events": [
+                {
+                  "date": "Background",
+                  "text": "The context for Inflation develops."
+                },
+                {
+                  "date": "Today",
+                  "text": "Current practice and debate continue."
+                }
+              ]
             }
           ]
         },
@@ -873,6 +1172,18 @@
               "type": "callout",
               "label": "fact",
               "text": "A useful way to understand Inflation is to connect its purpose with its real-world effects."
+            },
+            {
+              "type": "bulletList",
+              "items": [
+                "The essential terms and context around Inflation",
+                "Institutions and people involved",
+                "What to watch for as this subject changes"
+              ]
+            },
+            {
+              "type": "map",
+              "label": "Where Inflation applies"
             }
           ]
         },
@@ -888,6 +1199,29 @@
               "type": "callout",
               "label": "fact",
               "text": "A useful way to understand Inflation is to connect its purpose with its real-world effects."
+            },
+            {
+              "type": "bulletList",
+              "items": [
+                "The essential terms and context around Inflation",
+                "Institutions and people involved",
+                "What to watch for as this subject changes"
+              ]
+            },
+            {
+              "type": "stakeholders",
+              "people": [
+                {
+                  "name": "Public institutions",
+                  "role": "Decision makers",
+                  "description": "Set rules and coordinate implementation."
+                },
+                {
+                  "name": "People and communities",
+                  "role": "Participants",
+                  "description": "Experience outcomes and shape debate."
+                }
+              ]
             }
           ]
         },
@@ -903,6 +1237,23 @@
               "type": "callout",
               "label": "fact",
               "text": "A useful way to understand Inflation is to connect its purpose with its real-world effects."
+            },
+            {
+              "type": "bulletList",
+              "items": [
+                "The essential terms and context around Inflation",
+                "Institutions and people involved",
+                "What to watch for as this subject changes"
+              ]
+            },
+            {
+              "type": "process",
+              "steps": [
+                "Set the rules",
+                "Make a decision",
+                "Put it into practice",
+                "Review the result"
+              ]
             }
           ]
         }
@@ -932,11 +1283,6 @@
             {
               "type": "paragraph",
               "text": "Inflation is a sustained rise in the overall price level, reducing what money can buy. India’s headline target uses the Consumer Price Index."
-            },
-            {
-              "type": "callout",
-              "label": "fact",
-              "text": "A useful way to understand Inflation is to connect its purpose with its real-world effects."
             }
           ]
         },
@@ -963,17 +1309,18 @@
             },
             {
               "type": "causeEffect",
-              "causes": ["Needs change", "Choices are made"],
-              "effects": ["New outcomes", "Further questions"]
+              "causes": [
+                "Needs change",
+                "Choices are made"
+              ],
+              "effects": [
+                "New outcomes",
+                "Further questions"
+              ]
             },
             {
               "type": "paragraph",
               "text": "It affects purchasing power, budgets, business costs and savings; different households experience it differently."
-            },
-            {
-              "type": "callout",
-              "label": "fact",
-              "text": "A useful way to understand Inflation is to connect its purpose with its real-world effects."
             }
           ]
         },
@@ -1014,11 +1361,6 @@
             {
               "type": "paragraph",
               "text": "The National Statistical Office releases CPI inflation monthly. Food and fuel can move sharply."
-            },
-            {
-              "type": "callout",
-              "label": "fact",
-              "text": "A useful way to understand Inflation is to connect its purpose with its real-world effects."
             }
           ]
         },
@@ -1050,11 +1392,6 @@
             {
               "type": "paragraph",
               "text": "India’s CPI combines rural and urban prices, while wholesale indices measure a different stage of the supply chain."
-            },
-            {
-              "type": "callout",
-              "label": "fact",
-              "text": "A useful way to understand Inflation is to connect its purpose with its real-world effects."
             }
           ]
         },
@@ -1097,11 +1434,6 @@
             {
               "type": "paragraph",
               "text": "The NSO compiles price data; the RBI uses CPI inflation in monetary policy; households and firms respond to price changes."
-            },
-            {
-              "type": "callout",
-              "label": "fact",
-              "text": "A useful way to understand Inflation is to connect its purpose with its real-world effects."
             }
           ]
         },
@@ -1138,28 +1470,33 @@
             {
               "type": "paragraph",
               "text": "Statisticians track a weighted basket of goods and services and compare the index over time."
-            },
-            {
-              "type": "callout",
-              "label": "fact",
-              "text": "A useful way to understand Inflation is to connect its purpose with its real-world effects."
             }
           ]
         }
       ]
-    }
+    },
+    "imageUrl": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=900&q=80",
+    "summary": "How price changes affect household purchasing power and the wider economy.",
+    "readTimeMin": 6,
+    "what": "Inflation is a sustained rise in the overall price level, reducing what money can buy. India’s headline target uses the Consumer Price Index.",
+    "why": "It affects purchasing power, budgets, business costs and savings; different households experience it differently.",
+    "when": "The National Statistical Office releases CPI inflation monthly. Food and fuel can move sharply.",
+    "where": "India’s CPI combines rural and urban prices, while wholesale indices measure a different stage of the supply chain.",
+    "who": "The NSO compiles price data; the RBI uses CPI inflation in monetary policy; households and firms respond to price changes.",
+    "how": "Statisticians track a weighted basket of goods and services and compare the index over time."
   },
   {
-    "id": "knapp-3",
+    "id": "k003",
     "title": "Goods and Services Tax",
-    "intro": "A guide to India’s destination-based indirect tax on goods and services.",
     "categoryId": "economy",
     "category": "Economy & Finance",
-    "depth": "complete",
-    "minutes": "2–3 min",
-    "publishedAt": "Updated recently",
+    "publishedAt": "2026-12-07T10:00:00.000Z",
     "isPremium": false,
-    "keyConcepts": ["Goods", "How it works", "Key institutions"],
+    "keyConcepts": [
+      "Goods",
+      "How it works",
+      "Key institutions"
+    ],
     "sections": [
       {
         "key": "what",
@@ -1207,8 +1544,14 @@
           },
           {
             "type": "causeEffect",
-            "causes": ["Needs change", "Choices are made"],
-            "effects": ["New outcomes", "Further questions"]
+            "causes": [
+              "Needs change",
+              "Choices are made"
+            ],
+            "effects": [
+              "New outcomes",
+              "Further questions"
+            ]
           }
         ]
       },
@@ -1348,22 +1691,23 @@
     ],
     "references": [
       {
-        "id": "ref-2-1",
         "title": "Goods and Services Tax: official overview",
-        "organization": "Reserve Bank of India",
+        "url": "https://www.rbi.org.in/",
         "type": "Official source"
       },
       {
-        "id": "ref-2-2",
         "title": "Background and key concepts",
-        "organization": "Public records and research",
+        "url": "https://www.india.gov.in/",
         "type": "Research"
       }
     ],
-    "relatedIds": ["knapp-4", "knapp-8"],
+    "relatedIds": [
+      "k004",
+      "k008"
+    ],
     "quiz": [
       {
-        "id": "q-2-1",
+        "id": "k003-q1",
         "question": "Which approach best explains Goods and Services Tax?",
         "options": [
           "Connect its purpose, rules and effects",
@@ -1376,7 +1720,7 @@
         "sectionKey": "what"
       },
       {
-        "id": "q-2-2",
+        "id": "k003-q2",
         "question": "Why look at who is involved?",
         "options": [
           "It makes the topic shorter",
@@ -1387,10 +1731,85 @@
         "correctIndex": 1,
         "explanation": "The people and institutions involved help explain decisions and outcomes.",
         "sectionKey": "who"
+      },
+      {
+        "id": "k003-q3",
+        "question": "Which statement best describes Goods and Services Tax?",
+        "options": [
+          "Its context and rules shape how it works",
+          "It is unrelated to public life",
+          "It has no institutions involved",
+          "It never changes"
+        ],
+        "correctIndex": 0,
+        "explanation": "GST is a destination-based indirect tax on most supplies of goods and services in India; it began on 1 July 2017.",
+        "sectionKey": "how"
       }
     ],
     "variants": {
       "quick": [
+        {
+          "key": "what",
+          "title": "What is it?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "GST is a destination-based indirect tax on most supplies of goods and services in India; it began on 1 July 2017."
+            }
+          ]
+        },
+        {
+          "key": "why",
+          "title": "Why does it matter?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Input tax credit is intended to reduce tax-on-tax, though exemptions and multiple rates remain."
+            }
+          ]
+        },
+        {
+          "key": "when",
+          "title": "When does it happen?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Liability generally arises at the time of supply, with returns and payments due on statutory schedules."
+            }
+          ]
+        },
+        {
+          "key": "where",
+          "title": "Where does it apply?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "CGST and SGST or UTGST generally apply within a state; IGST generally applies between states."
+            }
+          ]
+        },
+        {
+          "key": "who",
+          "title": "Who is involved?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The GST Council recommends measures; central and state tax authorities administer the law."
+            }
+          ]
+        },
+        {
+          "key": "how",
+          "title": "How does it work?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Businesses charge tax on sales and may claim eligible credit for tax paid on inputs, subject to conditions."
+            }
+          ]
+        }
+      ],
+      "complete": [
         {
           "key": "what",
           "title": "What is it?",
@@ -1403,6 +1822,14 @@
               "type": "callout",
               "label": "fact",
               "text": "A useful way to understand Goods and Services Tax is to connect its purpose with its real-world effects."
+            },
+            {
+              "type": "bulletList",
+              "items": [
+                "The essential terms and context around Goods and Services Tax",
+                "Institutions and people involved",
+                "What to watch for as this subject changes"
+              ]
             }
           ]
         },
@@ -1418,6 +1845,25 @@
               "type": "callout",
               "label": "fact",
               "text": "A useful way to understand Goods and Services Tax is to connect its purpose with its real-world effects."
+            },
+            {
+              "type": "bulletList",
+              "items": [
+                "The essential terms and context around Goods and Services Tax",
+                "Institutions and people involved",
+                "What to watch for as this subject changes"
+              ]
+            },
+            {
+              "type": "causeEffect",
+              "causes": [
+                "Needs change",
+                "Choices are made"
+              ],
+              "effects": [
+                "New outcomes",
+                "Further questions"
+              ]
             }
           ]
         },
@@ -1433,6 +1879,27 @@
               "type": "callout",
               "label": "fact",
               "text": "A useful way to understand Goods and Services Tax is to connect its purpose with its real-world effects."
+            },
+            {
+              "type": "bulletList",
+              "items": [
+                "The essential terms and context around Goods and Services Tax",
+                "Institutions and people involved",
+                "What to watch for as this subject changes"
+              ]
+            },
+            {
+              "type": "timeline",
+              "events": [
+                {
+                  "date": "Background",
+                  "text": "The context for Goods and Services Tax develops."
+                },
+                {
+                  "date": "Today",
+                  "text": "Current practice and debate continue."
+                }
+              ]
             }
           ]
         },
@@ -1448,6 +1915,18 @@
               "type": "callout",
               "label": "fact",
               "text": "A useful way to understand Goods and Services Tax is to connect its purpose with its real-world effects."
+            },
+            {
+              "type": "bulletList",
+              "items": [
+                "The essential terms and context around Goods and Services Tax",
+                "Institutions and people involved",
+                "What to watch for as this subject changes"
+              ]
+            },
+            {
+              "type": "map",
+              "label": "Where Goods and Services Tax applies"
             }
           ]
         },
@@ -1463,6 +1942,29 @@
               "type": "callout",
               "label": "fact",
               "text": "A useful way to understand Goods and Services Tax is to connect its purpose with its real-world effects."
+            },
+            {
+              "type": "bulletList",
+              "items": [
+                "The essential terms and context around Goods and Services Tax",
+                "Institutions and people involved",
+                "What to watch for as this subject changes"
+              ]
+            },
+            {
+              "type": "stakeholders",
+              "people": [
+                {
+                  "name": "Public institutions",
+                  "role": "Decision makers",
+                  "description": "Set rules and coordinate implementation."
+                },
+                {
+                  "name": "People and communities",
+                  "role": "Participants",
+                  "description": "Experience outcomes and shape debate."
+                }
+              ]
             }
           ]
         },
@@ -1478,6 +1980,23 @@
               "type": "callout",
               "label": "fact",
               "text": "A useful way to understand Goods and Services Tax is to connect its purpose with its real-world effects."
+            },
+            {
+              "type": "bulletList",
+              "items": [
+                "The essential terms and context around Goods and Services Tax",
+                "Institutions and people involved",
+                "What to watch for as this subject changes"
+              ]
+            },
+            {
+              "type": "process",
+              "steps": [
+                "Set the rules",
+                "Make a decision",
+                "Put it into practice",
+                "Review the result"
+              ]
             }
           ]
         }
@@ -1507,11 +2026,6 @@
             {
               "type": "paragraph",
               "text": "GST is a destination-based indirect tax on most supplies of goods and services in India; it began on 1 July 2017."
-            },
-            {
-              "type": "callout",
-              "label": "fact",
-              "text": "A useful way to understand Goods and Services Tax is to connect its purpose with its real-world effects."
             }
           ]
         },
@@ -1538,17 +2052,18 @@
             },
             {
               "type": "causeEffect",
-              "causes": ["Needs change", "Choices are made"],
-              "effects": ["New outcomes", "Further questions"]
+              "causes": [
+                "Needs change",
+                "Choices are made"
+              ],
+              "effects": [
+                "New outcomes",
+                "Further questions"
+              ]
             },
             {
               "type": "paragraph",
               "text": "Input tax credit is intended to reduce tax-on-tax, though exemptions and multiple rates remain."
-            },
-            {
-              "type": "callout",
-              "label": "fact",
-              "text": "A useful way to understand Goods and Services Tax is to connect its purpose with its real-world effects."
             }
           ]
         },
@@ -1589,11 +2104,6 @@
             {
               "type": "paragraph",
               "text": "Liability generally arises at the time of supply, with returns and payments due on statutory schedules."
-            },
-            {
-              "type": "callout",
-              "label": "fact",
-              "text": "A useful way to understand Goods and Services Tax is to connect its purpose with its real-world effects."
             }
           ]
         },
@@ -1625,11 +2135,6 @@
             {
               "type": "paragraph",
               "text": "CGST and SGST or UTGST generally apply within a state; IGST generally applies between states."
-            },
-            {
-              "type": "callout",
-              "label": "fact",
-              "text": "A useful way to understand Goods and Services Tax is to connect its purpose with its real-world effects."
             }
           ]
         },
@@ -1672,11 +2177,6 @@
             {
               "type": "paragraph",
               "text": "The GST Council recommends measures; central and state tax authorities administer the law."
-            },
-            {
-              "type": "callout",
-              "label": "fact",
-              "text": "A useful way to understand Goods and Services Tax is to connect its purpose with its real-world effects."
             }
           ]
         },
@@ -1713,28 +2213,33 @@
             {
               "type": "paragraph",
               "text": "Businesses charge tax on sales and may claim eligible credit for tax paid on inputs, subject to conditions."
-            },
-            {
-              "type": "callout",
-              "label": "fact",
-              "text": "A useful way to understand Goods and Services Tax is to connect its purpose with its real-world effects."
             }
           ]
         }
       ]
-    }
+    },
+    "imageUrl": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=900&q=80",
+    "summary": "A guide to India’s destination-based indirect tax on goods and services.",
+    "readTimeMin": 3,
+    "what": "GST is a destination-based indirect tax on most supplies of goods and services in India; it began on 1 July 2017.",
+    "why": "Input tax credit is intended to reduce tax-on-tax, though exemptions and multiple rates remain.",
+    "when": "Liability generally arises at the time of supply, with returns and payments due on statutory schedules.",
+    "where": "CGST and SGST or UTGST generally apply within a state; IGST generally applies between states.",
+    "who": "The GST Council recommends measures; central and state tax authorities administer the law.",
+    "how": "Businesses charge tax on sales and may claim eligible credit for tax paid on inputs, subject to conditions."
   },
   {
-    "id": "knapp-4",
+    "id": "k004",
     "title": "How UPI Works",
-    "intro": "How India’s instant bank-to-bank payment system moves money.",
     "categoryId": "business",
     "category": "Business & Entrepreneurship",
-    "depth": "complete",
-    "minutes": "5–8 min",
-    "publishedAt": "Updated recently",
+    "publishedAt": "2026-12-06T10:00:00.000Z",
     "isPremium": false,
-    "keyConcepts": ["How", "How it works", "Key institutions"],
+    "keyConcepts": [
+      "How",
+      "How it works",
+      "Key institutions"
+    ],
     "sections": [
       {
         "key": "what",
@@ -1782,8 +2287,14 @@
           },
           {
             "type": "causeEffect",
-            "causes": ["Needs change", "Choices are made"],
-            "effects": ["New outcomes", "Further questions"]
+            "causes": [
+              "Needs change",
+              "Choices are made"
+            ],
+            "effects": [
+              "New outcomes",
+              "Further questions"
+            ]
           }
         ]
       },
@@ -1923,22 +2434,23 @@
     ],
     "references": [
       {
-        "id": "ref-3-1",
         "title": "How UPI Works: official overview",
-        "organization": "Government of India",
+        "url": "https://www.rbi.org.in/",
         "type": "Official source"
       },
       {
-        "id": "ref-3-2",
         "title": "Background and key concepts",
-        "organization": "Public records and research",
+        "url": "https://www.india.gov.in/",
         "type": "Research"
       }
     ],
-    "relatedIds": ["knapp-5", "knapp-9"],
+    "relatedIds": [
+      "k005",
+      "k009"
+    ],
     "quiz": [
       {
-        "id": "q-3-1",
+        "id": "k004-q1",
         "question": "Which approach best explains How UPI Works?",
         "options": [
           "Connect its purpose, rules and effects",
@@ -1951,7 +2463,7 @@
         "sectionKey": "what"
       },
       {
-        "id": "q-3-2",
+        "id": "k004-q2",
         "question": "Why look at who is involved?",
         "options": [
           "It makes the topic shorter",
@@ -1962,20 +2474,43 @@
         "correctIndex": 1,
         "explanation": "The people and institutions involved help explain decisions and outcomes.",
         "sectionKey": "who"
+      },
+      {
+        "id": "k004-q3",
+        "question": "Which statement best describes How UPI Works?",
+        "options": [
+          "Its context and rules shape how it works",
+          "It is unrelated to public life",
+          "It has no institutions involved",
+          "It never changes"
+        ],
+        "correctIndex": 0,
+        "explanation": "UPI is an instant payment system operated by NPCI that routes bank-to-bank payments through supported apps.",
+        "sectionKey": "how"
       }
-    ]
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=80",
+    "summary": "How India’s instant bank-to-bank payment system moves money.",
+    "readTimeMin": 6,
+    "what": "UPI is an instant payment system operated by NPCI that routes bank-to-bank payments through supported apps.",
+    "why": "Interoperability lets people pay across apps without entering bank details for every recipient.",
+    "when": "A transfer starts when the payer checks the details and confirms it. Bank or network availability can affect status.",
+    "where": "UPI connects participating Indian bank accounts and supported payment apps.",
+    "who": "The payer, payee, their banks, payment providers and NPCI each handle part of the transaction.",
+    "how": "The payer authorizes a debit with their UPI PIN; banks route the request and return its status. Never share the PIN to receive money."
   },
   {
-    "id": "knapp-5",
+    "id": "k005",
     "title": "Fundamental Rights",
-    "intro": "The enforceable rights in Part III of the Indian Constitution.",
     "categoryId": "law",
     "category": "Law & Constitution",
-    "depth": "complete",
-    "minutes": "2–3 min",
-    "publishedAt": "Updated recently",
+    "publishedAt": "2026-12-05T10:00:00.000Z",
     "isPremium": false,
-    "keyConcepts": ["Fundamental", "How it works", "Key institutions"],
+    "keyConcepts": [
+      "Fundamental",
+      "How it works",
+      "Key institutions"
+    ],
     "sections": [
       {
         "key": "what",
@@ -2023,8 +2558,14 @@
           },
           {
             "type": "causeEffect",
-            "causes": ["Needs change", "Choices are made"],
-            "effects": ["New outcomes", "Further questions"]
+            "causes": [
+              "Needs change",
+              "Choices are made"
+            ],
+            "effects": [
+              "New outcomes",
+              "Further questions"
+            ]
           }
         ]
       },
@@ -2164,22 +2705,23 @@
     ],
     "references": [
       {
-        "id": "ref-4-1",
         "title": "Fundamental Rights: official overview",
-        "organization": "Government of India",
+        "url": "https://www.rbi.org.in/",
         "type": "Official source"
       },
       {
-        "id": "ref-4-2",
         "title": "Background and key concepts",
-        "organization": "Public records and research",
+        "url": "https://www.india.gov.in/",
         "type": "Research"
       }
     ],
-    "relatedIds": ["knapp-6", "knapp-10"],
+    "relatedIds": [
+      "k006",
+      "k010"
+    ],
     "quiz": [
       {
-        "id": "q-4-1",
+        "id": "k005-q1",
         "question": "Which approach best explains Fundamental Rights?",
         "options": [
           "Connect its purpose, rules and effects",
@@ -2192,7 +2734,7 @@
         "sectionKey": "what"
       },
       {
-        "id": "q-4-2",
+        "id": "k005-q2",
         "question": "Why look at who is involved?",
         "options": [
           "It makes the topic shorter",
@@ -2203,20 +2745,43 @@
         "correctIndex": 1,
         "explanation": "The people and institutions involved help explain decisions and outcomes.",
         "sectionKey": "who"
+      },
+      {
+        "id": "k005-q3",
+        "question": "Which statement best describes Fundamental Rights?",
+        "options": [
+          "Its context and rules shape how it works",
+          "It is unrelated to public life",
+          "It has no institutions involved",
+          "It never changes"
+        ],
+        "correctIndex": 0,
+        "explanation": "Fundamental Rights are enforceable rights in Part III, Articles 12–35, of the Constitution of India.",
+        "sectionKey": "how"
       }
-    ]
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=900&q=80",
+    "summary": "The enforceable rights in Part III of the Indian Constitution.",
+    "readTimeMin": 3,
+    "what": "Fundamental Rights are enforceable rights in Part III, Articles 12–35, of the Constitution of India.",
+    "why": "They constrain public power and protect liberty, equality and dignity, subject to article-specific limits.",
+    "when": "Part III has applied since the Constitution came into force on 26 January 1950.",
+    "where": "Article 32 allows petitions to the Supreme Court; High Courts may issue writs under Article 226.",
+    "who": "Article 12 defines the State for Part III. Some rights protect all persons; others are limited to citizens.",
+    "how": "A court assesses the right, public action, evidence, jurisdiction and any permitted restrictions."
   },
   {
-    "id": "knapp-6",
+    "id": "k006",
     "title": "Large Language Models",
-    "intro": "How language models learn patterns and generate text.",
     "categoryId": "science",
     "category": "Science & Technology",
-    "depth": "complete",
-    "minutes": "5–8 min",
-    "publishedAt": "Updated recently",
+    "publishedAt": "2026-12-04T10:00:00.000Z",
     "isPremium": true,
-    "keyConcepts": ["Large", "How it works", "Key institutions"],
+    "keyConcepts": [
+      "Large",
+      "How it works",
+      "Key institutions"
+    ],
     "sections": [
       {
         "key": "what",
@@ -2264,8 +2829,14 @@
           },
           {
             "type": "causeEffect",
-            "causes": ["Needs change", "Choices are made"],
-            "effects": ["New outcomes", "Further questions"]
+            "causes": [
+              "Needs change",
+              "Choices are made"
+            ],
+            "effects": [
+              "New outcomes",
+              "Further questions"
+            ]
           }
         ]
       },
@@ -2405,22 +2976,23 @@
     ],
     "references": [
       {
-        "id": "ref-5-1",
         "title": "Large Language Models: official overview",
-        "organization": "Government of India",
+        "url": "https://www.rbi.org.in/",
         "type": "Official source"
       },
       {
-        "id": "ref-5-2",
         "title": "Background and key concepts",
-        "organization": "Public records and research",
+        "url": "https://www.india.gov.in/",
         "type": "Research"
       }
     ],
-    "relatedIds": ["knapp-7", "knapp-11"],
+    "relatedIds": [
+      "k007",
+      "k011"
+    ],
     "quiz": [
       {
-        "id": "q-5-1",
+        "id": "k006-q1",
         "question": "Which approach best explains Large Language Models?",
         "options": [
           "Connect its purpose, rules and effects",
@@ -2433,7 +3005,7 @@
         "sectionKey": "what"
       },
       {
-        "id": "q-5-2",
+        "id": "k006-q2",
         "question": "Why look at who is involved?",
         "options": [
           "It makes the topic shorter",
@@ -2444,20 +3016,43 @@
         "correctIndex": 1,
         "explanation": "The people and institutions involved help explain decisions and outcomes.",
         "sectionKey": "who"
+      },
+      {
+        "id": "k006-q3",
+        "question": "Which statement best describes Large Language Models?",
+        "options": [
+          "Its context and rules shape how it works",
+          "It is unrelated to public life",
+          "It has no institutions involved",
+          "It never changes"
+        ],
+        "correctIndex": 0,
+        "explanation": "A large language model learns patterns from data to predict and generate sequences of tokens; many use Transformer architectures.",
+        "sectionKey": "how"
       }
-    ]
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=80",
+    "summary": "How language models learn patterns and generate text.",
+    "readTimeMin": 6,
+    "what": "A large language model learns patterns from data to predict and generate sequences of tokens; many use Transformer architectures.",
+    "why": "Models can help with drafting and summarisation but can produce plausible errors and reflect data gaps.",
+    "when": "A model generates a response when an application sends a prompt and context; outputs vary by model and settings.",
+    "where": "Models run in data centres, on devices or through hosted APIs; applications may add retrieval and safety checks.",
+    "who": "Developers train models, product teams set behavior, and users and organizations decide how outputs are used.",
+    "how": "Training adjusts parameters to predict tokens; at use time, the model generates a response token by token."
   },
   {
-    "id": "knapp-7",
+    "id": "k007",
     "title": "Parliamentary Democracy",
-    "intro": "How elected representatives make laws and hold government accountable.",
     "categoryId": "politics",
     "category": "Politics & Governance",
-    "depth": "complete",
-    "minutes": "2–3 min",
-    "publishedAt": "Updated recently",
+    "publishedAt": "2026-12-03T10:00:00.000Z",
     "isPremium": false,
-    "keyConcepts": ["Parliamentary", "How it works", "Key institutions"],
+    "keyConcepts": [
+      "Parliamentary",
+      "How it works",
+      "Key institutions"
+    ],
     "sections": [
       {
         "key": "what",
@@ -2505,8 +3100,14 @@
           },
           {
             "type": "causeEffect",
-            "causes": ["Needs change", "Choices are made"],
-            "effects": ["New outcomes", "Further questions"]
+            "causes": [
+              "Needs change",
+              "Choices are made"
+            ],
+            "effects": [
+              "New outcomes",
+              "Further questions"
+            ]
           }
         ]
       },
@@ -2646,22 +3247,23 @@
     ],
     "references": [
       {
-        "id": "ref-6-1",
         "title": "Parliamentary Democracy: official overview",
-        "organization": "Government of India",
+        "url": "https://www.rbi.org.in/",
         "type": "Official source"
       },
       {
-        "id": "ref-6-2",
         "title": "Background and key concepts",
-        "organization": "Public records and research",
+        "url": "https://www.india.gov.in/",
         "type": "Research"
       }
     ],
-    "relatedIds": ["knapp-8", "knapp-12"],
+    "relatedIds": [
+      "k008",
+      "k012"
+    ],
     "quiz": [
       {
-        "id": "q-6-1",
+        "id": "k007-q1",
         "question": "Which approach best explains Parliamentary Democracy?",
         "options": [
           "Connect its purpose, rules and effects",
@@ -2674,7 +3276,7 @@
         "sectionKey": "what"
       },
       {
-        "id": "q-6-2",
+        "id": "k007-q2",
         "question": "Why look at who is involved?",
         "options": [
           "It makes the topic shorter",
@@ -2685,20 +3287,43 @@
         "correctIndex": 1,
         "explanation": "The people and institutions involved help explain decisions and outcomes.",
         "sectionKey": "who"
+      },
+      {
+        "id": "k007-q3",
+        "question": "Which statement best describes Parliamentary Democracy?",
+        "options": [
+          "Its context and rules shape how it works",
+          "It is unrelated to public life",
+          "It has no institutions involved",
+          "It never changes"
+        ],
+        "correctIndex": 0,
+        "explanation": "Parliamentary Democracy is shaped by institutions, people and rules in politics & governance. Understanding its purpose and context helps explain how it affects everyday decisions.",
+        "sectionKey": "how"
       }
-    ]
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=900&q=80",
+    "summary": "How elected representatives make laws and hold government accountable.",
+    "readTimeMin": 3,
+    "what": "Parliamentary Democracy is shaped by institutions, people and rules in politics & governance. Understanding its purpose and context helps explain how it affects everyday decisions.",
+    "why": "Parliamentary Democracy is shaped by institutions, people and rules in politics & governance. Understanding its purpose and context helps explain how it affects everyday decisions.",
+    "when": "Parliamentary Democracy is shaped by institutions, people and rules in politics & governance. Understanding its purpose and context helps explain how it affects everyday decisions.",
+    "where": "Parliamentary Democracy is shaped by institutions, people and rules in politics & governance. Understanding its purpose and context helps explain how it affects everyday decisions.",
+    "who": "Parliamentary Democracy is shaped by institutions, people and rules in politics & governance. Understanding its purpose and context helps explain how it affects everyday decisions.",
+    "how": "Parliamentary Democracy is shaped by institutions, people and rules in politics & governance. Understanding its purpose and context helps explain how it affects everyday decisions."
   },
   {
-    "id": "knapp-8",
+    "id": "k008",
     "title": "Fiscal Deficit",
-    "intro": "What it means when government spending exceeds its receipts.",
     "categoryId": "economy",
     "category": "Economy & Finance",
-    "depth": "complete",
-    "minutes": "5–8 min",
-    "publishedAt": "Updated recently",
+    "publishedAt": "2026-12-02T10:00:00.000Z",
     "isPremium": false,
-    "keyConcepts": ["Fiscal", "How it works", "Key institutions"],
+    "keyConcepts": [
+      "Fiscal",
+      "How it works",
+      "Key institutions"
+    ],
     "sections": [
       {
         "key": "what",
@@ -2746,8 +3371,14 @@
           },
           {
             "type": "causeEffect",
-            "causes": ["Needs change", "Choices are made"],
-            "effects": ["New outcomes", "Further questions"]
+            "causes": [
+              "Needs change",
+              "Choices are made"
+            ],
+            "effects": [
+              "New outcomes",
+              "Further questions"
+            ]
           }
         ]
       },
@@ -2887,22 +3518,23 @@
     ],
     "references": [
       {
-        "id": "ref-7-1",
         "title": "Fiscal Deficit: official overview",
-        "organization": "Reserve Bank of India",
+        "url": "https://www.rbi.org.in/",
         "type": "Official source"
       },
       {
-        "id": "ref-7-2",
         "title": "Background and key concepts",
-        "organization": "Public records and research",
+        "url": "https://www.india.gov.in/",
         "type": "Research"
       }
     ],
-    "relatedIds": ["knapp-9", "knapp-1"],
+    "relatedIds": [
+      "k009",
+      "k001"
+    ],
     "quiz": [
       {
-        "id": "q-7-1",
+        "id": "k008-q1",
         "question": "Which approach best explains Fiscal Deficit?",
         "options": [
           "Connect its purpose, rules and effects",
@@ -2915,7 +3547,7 @@
         "sectionKey": "what"
       },
       {
-        "id": "q-7-2",
+        "id": "k008-q2",
         "question": "Why look at who is involved?",
         "options": [
           "It makes the topic shorter",
@@ -2926,20 +3558,43 @@
         "correctIndex": 1,
         "explanation": "The people and institutions involved help explain decisions and outcomes.",
         "sectionKey": "who"
+      },
+      {
+        "id": "k008-q3",
+        "question": "Which statement best describes Fiscal Deficit?",
+        "options": [
+          "Its context and rules shape how it works",
+          "It is unrelated to public life",
+          "It has no institutions involved",
+          "It never changes"
+        ],
+        "correctIndex": 0,
+        "explanation": "Fiscal Deficit is shaped by institutions, people and rules in economy & finance. Understanding its purpose and context helps explain how it affects everyday decisions.",
+        "sectionKey": "how"
       }
-    ]
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=900&q=80",
+    "summary": "What it means when government spending exceeds its receipts.",
+    "readTimeMin": 6,
+    "what": "Fiscal Deficit is shaped by institutions, people and rules in economy & finance. Understanding its purpose and context helps explain how it affects everyday decisions.",
+    "why": "Fiscal Deficit is shaped by institutions, people and rules in economy & finance. Understanding its purpose and context helps explain how it affects everyday decisions.",
+    "when": "Fiscal Deficit is shaped by institutions, people and rules in economy & finance. Understanding its purpose and context helps explain how it affects everyday decisions.",
+    "where": "Fiscal Deficit is shaped by institutions, people and rules in economy & finance. Understanding its purpose and context helps explain how it affects everyday decisions.",
+    "who": "Fiscal Deficit is shaped by institutions, people and rules in economy & finance. Understanding its purpose and context helps explain how it affects everyday decisions.",
+    "how": "Fiscal Deficit is shaped by institutions, people and rules in economy & finance. Understanding its purpose and context helps explain how it affects everyday decisions."
   },
   {
-    "id": "knapp-9",
+    "id": "k009",
     "title": "Starting a Business",
-    "intro": "The steps involved in turning an idea into an operating venture.",
     "categoryId": "business",
     "category": "Business & Entrepreneurship",
-    "depth": "complete",
-    "minutes": "2–3 min",
-    "publishedAt": "Updated recently",
+    "publishedAt": "2026-12-01T10:00:00.000Z",
     "isPremium": false,
-    "keyConcepts": ["Starting", "How it works", "Key institutions"],
+    "keyConcepts": [
+      "Starting",
+      "How it works",
+      "Key institutions"
+    ],
     "sections": [
       {
         "key": "what",
@@ -2987,8 +3642,14 @@
           },
           {
             "type": "causeEffect",
-            "causes": ["Needs change", "Choices are made"],
-            "effects": ["New outcomes", "Further questions"]
+            "causes": [
+              "Needs change",
+              "Choices are made"
+            ],
+            "effects": [
+              "New outcomes",
+              "Further questions"
+            ]
           }
         ]
       },
@@ -3128,22 +3789,23 @@
     ],
     "references": [
       {
-        "id": "ref-8-1",
         "title": "Starting a Business: official overview",
-        "organization": "Government of India",
+        "url": "https://www.rbi.org.in/",
         "type": "Official source"
       },
       {
-        "id": "ref-8-2",
         "title": "Background and key concepts",
-        "organization": "Public records and research",
+        "url": "https://www.india.gov.in/",
         "type": "Research"
       }
     ],
-    "relatedIds": ["knapp-10", "knapp-2"],
+    "relatedIds": [
+      "k010",
+      "k002"
+    ],
     "quiz": [
       {
-        "id": "q-8-1",
+        "id": "k009-q1",
         "question": "Which approach best explains Starting a Business?",
         "options": [
           "Connect its purpose, rules and effects",
@@ -3156,7 +3818,7 @@
         "sectionKey": "what"
       },
       {
-        "id": "q-8-2",
+        "id": "k009-q2",
         "question": "Why look at who is involved?",
         "options": [
           "It makes the topic shorter",
@@ -3167,20 +3829,43 @@
         "correctIndex": 1,
         "explanation": "The people and institutions involved help explain decisions and outcomes.",
         "sectionKey": "who"
+      },
+      {
+        "id": "k009-q3",
+        "question": "Which statement best describes Starting a Business?",
+        "options": [
+          "Its context and rules shape how it works",
+          "It is unrelated to public life",
+          "It has no institutions involved",
+          "It never changes"
+        ],
+        "correctIndex": 0,
+        "explanation": "Starting a Business is shaped by institutions, people and rules in business & entrepreneurship. Understanding its purpose and context helps explain how it affects everyday decisions.",
+        "sectionKey": "how"
       }
-    ]
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=80",
+    "summary": "The steps involved in turning an idea into an operating venture.",
+    "readTimeMin": 3,
+    "what": "Starting a Business is shaped by institutions, people and rules in business & entrepreneurship. Understanding its purpose and context helps explain how it affects everyday decisions.",
+    "why": "Starting a Business is shaped by institutions, people and rules in business & entrepreneurship. Understanding its purpose and context helps explain how it affects everyday decisions.",
+    "when": "Starting a Business is shaped by institutions, people and rules in business & entrepreneurship. Understanding its purpose and context helps explain how it affects everyday decisions.",
+    "where": "Starting a Business is shaped by institutions, people and rules in business & entrepreneurship. Understanding its purpose and context helps explain how it affects everyday decisions.",
+    "who": "Starting a Business is shaped by institutions, people and rules in business & entrepreneurship. Understanding its purpose and context helps explain how it affects everyday decisions.",
+    "how": "Starting a Business is shaped by institutions, people and rules in business & entrepreneurship. Understanding its purpose and context helps explain how it affects everyday decisions."
   },
   {
-    "id": "knapp-10",
+    "id": "k010",
     "title": "Climate Change",
-    "intro": "The causes and effects of long-term shifts in global temperatures.",
     "categoryId": "science",
     "category": "Science & Technology",
-    "depth": "complete",
-    "minutes": "5–8 min",
-    "publishedAt": "Updated recently",
+    "publishedAt": "2026-11-30T10:00:00.000Z",
     "isPremium": false,
-    "keyConcepts": ["Climate", "How it works", "Key institutions"],
+    "keyConcepts": [
+      "Climate",
+      "How it works",
+      "Key institutions"
+    ],
     "sections": [
       {
         "key": "what",
@@ -3228,8 +3913,14 @@
           },
           {
             "type": "causeEffect",
-            "causes": ["Needs change", "Choices are made"],
-            "effects": ["New outcomes", "Further questions"]
+            "causes": [
+              "Needs change",
+              "Choices are made"
+            ],
+            "effects": [
+              "New outcomes",
+              "Further questions"
+            ]
           }
         ]
       },
@@ -3369,22 +4060,23 @@
     ],
     "references": [
       {
-        "id": "ref-9-1",
         "title": "Climate Change: official overview",
-        "organization": "Government of India",
+        "url": "https://www.rbi.org.in/",
         "type": "Official source"
       },
       {
-        "id": "ref-9-2",
         "title": "Background and key concepts",
-        "organization": "Public records and research",
+        "url": "https://www.india.gov.in/",
         "type": "Research"
       }
     ],
-    "relatedIds": ["knapp-11", "knapp-3"],
+    "relatedIds": [
+      "k011",
+      "k003"
+    ],
     "quiz": [
       {
-        "id": "q-9-1",
+        "id": "k010-q1",
         "question": "Which approach best explains Climate Change?",
         "options": [
           "Connect its purpose, rules and effects",
@@ -3397,7 +4089,7 @@
         "sectionKey": "what"
       },
       {
-        "id": "q-9-2",
+        "id": "k010-q2",
         "question": "Why look at who is involved?",
         "options": [
           "It makes the topic shorter",
@@ -3408,20 +4100,43 @@
         "correctIndex": 1,
         "explanation": "The people and institutions involved help explain decisions and outcomes.",
         "sectionKey": "who"
+      },
+      {
+        "id": "k010-q3",
+        "question": "Which statement best describes Climate Change?",
+        "options": [
+          "Its context and rules shape how it works",
+          "It is unrelated to public life",
+          "It has no institutions involved",
+          "It never changes"
+        ],
+        "correctIndex": 0,
+        "explanation": "Climate Change is shaped by institutions, people and rules in science & technology. Understanding its purpose and context helps explain how it affects everyday decisions.",
+        "sectionKey": "how"
       }
-    ]
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=80",
+    "summary": "The causes and effects of long-term shifts in global temperatures.",
+    "readTimeMin": 6,
+    "what": "Climate Change is shaped by institutions, people and rules in science & technology. Understanding its purpose and context helps explain how it affects everyday decisions.",
+    "why": "Climate Change is shaped by institutions, people and rules in science & technology. Understanding its purpose and context helps explain how it affects everyday decisions.",
+    "when": "Climate Change is shaped by institutions, people and rules in science & technology. Understanding its purpose and context helps explain how it affects everyday decisions.",
+    "where": "Climate Change is shaped by institutions, people and rules in science & technology. Understanding its purpose and context helps explain how it affects everyday decisions.",
+    "who": "Climate Change is shaped by institutions, people and rules in science & technology. Understanding its purpose and context helps explain how it affects everyday decisions.",
+    "how": "Climate Change is shaped by institutions, people and rules in science & technology. Understanding its purpose and context helps explain how it affects everyday decisions."
   },
   {
-    "id": "knapp-11",
+    "id": "k011",
     "title": "The United Nations",
-    "intro": "How countries cooperate on peace, rights and shared challenges.",
     "categoryId": "international",
     "category": "International Affairs",
-    "depth": "complete",
-    "minutes": "2–3 min",
-    "publishedAt": "Updated recently",
+    "publishedAt": "2026-11-29T10:00:00.000Z",
     "isPremium": false,
-    "keyConcepts": ["The", "How it works", "Key institutions"],
+    "keyConcepts": [
+      "The",
+      "How it works",
+      "Key institutions"
+    ],
     "sections": [
       {
         "key": "what",
@@ -3469,8 +4184,14 @@
           },
           {
             "type": "causeEffect",
-            "causes": ["Needs change", "Choices are made"],
-            "effects": ["New outcomes", "Further questions"]
+            "causes": [
+              "Needs change",
+              "Choices are made"
+            ],
+            "effects": [
+              "New outcomes",
+              "Further questions"
+            ]
           }
         ]
       },
@@ -3610,22 +4331,23 @@
     ],
     "references": [
       {
-        "id": "ref-10-1",
         "title": "The United Nations: official overview",
-        "organization": "Government of India",
+        "url": "https://www.rbi.org.in/",
         "type": "Official source"
       },
       {
-        "id": "ref-10-2",
         "title": "Background and key concepts",
-        "organization": "Public records and research",
+        "url": "https://www.india.gov.in/",
         "type": "Research"
       }
     ],
-    "relatedIds": ["knapp-12", "knapp-4"],
+    "relatedIds": [
+      "k012",
+      "k004"
+    ],
     "quiz": [
       {
-        "id": "q-10-1",
+        "id": "k011-q1",
         "question": "Which approach best explains The United Nations?",
         "options": [
           "Connect its purpose, rules and effects",
@@ -3638,7 +4360,7 @@
         "sectionKey": "what"
       },
       {
-        "id": "q-10-2",
+        "id": "k011-q2",
         "question": "Why look at who is involved?",
         "options": [
           "It makes the topic shorter",
@@ -3649,20 +4371,43 @@
         "correctIndex": 1,
         "explanation": "The people and institutions involved help explain decisions and outcomes.",
         "sectionKey": "who"
+      },
+      {
+        "id": "k011-q3",
+        "question": "Which statement best describes The United Nations?",
+        "options": [
+          "Its context and rules shape how it works",
+          "It is unrelated to public life",
+          "It has no institutions involved",
+          "It never changes"
+        ],
+        "correctIndex": 0,
+        "explanation": "The United Nations is shaped by institutions, people and rules in international affairs. Understanding its purpose and context helps explain how it affects everyday decisions.",
+        "sectionKey": "how"
       }
-    ]
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=900&q=80",
+    "summary": "How countries cooperate on peace, rights and shared challenges.",
+    "readTimeMin": 3,
+    "what": "The United Nations is shaped by institutions, people and rules in international affairs. Understanding its purpose and context helps explain how it affects everyday decisions.",
+    "why": "The United Nations is shaped by institutions, people and rules in international affairs. Understanding its purpose and context helps explain how it affects everyday decisions.",
+    "when": "The United Nations is shaped by institutions, people and rules in international affairs. Understanding its purpose and context helps explain how it affects everyday decisions.",
+    "where": "The United Nations is shaped by institutions, people and rules in international affairs. Understanding its purpose and context helps explain how it affects everyday decisions.",
+    "who": "The United Nations is shaped by institutions, people and rules in international affairs. Understanding its purpose and context helps explain how it affects everyday decisions.",
+    "how": "The United Nations is shaped by institutions, people and rules in international affairs. Understanding its purpose and context helps explain how it affects everyday decisions."
   },
   {
-    "id": "knapp-12",
+    "id": "k012",
     "title": "Indian Independence Movement",
-    "intro": "The people, ideas and events behind India’s freedom struggle.",
     "categoryId": "history",
     "category": "History & Society",
-    "depth": "complete",
-    "minutes": "5–8 min",
-    "publishedAt": "Updated recently",
+    "publishedAt": "2026-11-28T10:00:00.000Z",
     "isPremium": false,
-    "keyConcepts": ["Indian", "How it works", "Key institutions"],
+    "keyConcepts": [
+      "Indian",
+      "How it works",
+      "Key institutions"
+    ],
     "sections": [
       {
         "key": "what",
@@ -3710,8 +4455,14 @@
           },
           {
             "type": "causeEffect",
-            "causes": ["Needs change", "Choices are made"],
-            "effects": ["New outcomes", "Further questions"]
+            "causes": [
+              "Needs change",
+              "Choices are made"
+            ],
+            "effects": [
+              "New outcomes",
+              "Further questions"
+            ]
           }
         ]
       },
@@ -3851,22 +4602,23 @@
     ],
     "references": [
       {
-        "id": "ref-11-1",
         "title": "Indian Independence Movement: official overview",
-        "organization": "Government of India",
+        "url": "https://www.rbi.org.in/",
         "type": "Official source"
       },
       {
-        "id": "ref-11-2",
         "title": "Background and key concepts",
-        "organization": "Public records and research",
+        "url": "https://www.india.gov.in/",
         "type": "Research"
       }
     ],
-    "relatedIds": ["knapp-1", "knapp-5"],
+    "relatedIds": [
+      "k001",
+      "k005"
+    ],
     "quiz": [
       {
-        "id": "q-11-1",
+        "id": "k012-q1",
         "question": "Which approach best explains Indian Independence Movement?",
         "options": [
           "Connect its purpose, rules and effects",
@@ -3879,7 +4631,7 @@
         "sectionKey": "what"
       },
       {
-        "id": "q-11-2",
+        "id": "k012-q2",
         "question": "Why look at who is involved?",
         "options": [
           "It makes the topic shorter",
@@ -3890,7 +4642,1189 @@
         "correctIndex": 1,
         "explanation": "The people and institutions involved help explain decisions and outcomes.",
         "sectionKey": "who"
+      },
+      {
+        "id": "k012-q3",
+        "question": "Which statement best describes Indian Independence Movement?",
+        "options": [
+          "Its context and rules shape how it works",
+          "It is unrelated to public life",
+          "It has no institutions involved",
+          "It never changes"
+        ],
+        "correctIndex": 0,
+        "explanation": "Indian Independence Movement is shaped by institutions, people and rules in history & society. Understanding its purpose and context helps explain how it affects everyday decisions.",
+        "sectionKey": "how"
       }
-    ]
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1461360228754-6e81c478b882?auto=format&fit=crop&w=900&q=80",
+    "summary": "The people, ideas and events behind India’s freedom struggle.",
+    "readTimeMin": 6,
+    "what": "Indian Independence Movement is shaped by institutions, people and rules in history & society. Understanding its purpose and context helps explain how it affects everyday decisions.",
+    "why": "Indian Independence Movement is shaped by institutions, people and rules in history & society. Understanding its purpose and context helps explain how it affects everyday decisions.",
+    "when": "Indian Independence Movement is shaped by institutions, people and rules in history & society. Understanding its purpose and context helps explain how it affects everyday decisions.",
+    "where": "Indian Independence Movement is shaped by institutions, people and rules in history & society. Understanding its purpose and context helps explain how it affects everyday decisions.",
+    "who": "Indian Independence Movement is shaped by institutions, people and rules in history & society. Understanding its purpose and context helps explain how it affects everyday decisions.",
+    "how": "Indian Independence Movement is shaped by institutions, people and rules in history & society. Understanding its purpose and context helps explain how it affects everyday decisions."
+  },
+  {
+    "id": "k013",
+    "title": "Union Budget",
+    "categoryId": "economy",
+    "category": "Economy & Finance",
+    "publishedAt": "2026-12-09T10:00:00Z",
+    "isPremium": false,
+    "keyConcepts": [
+      "Union",
+      "Key institutions",
+      "How it works"
+    ],
+    "sections": [
+      {
+        "key": "what",
+        "title": "What is it?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "The Union Budget is the central government’s annual financial statement, presented under Article 112 of the Constitution."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "The Union Budget is the central government’s annual financial statement, presented under Article 112 of the Constitution."
+          }
+        ]
+      },
+      {
+        "key": "why",
+        "title": "Why does it matter?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "It affects public services, taxes, borrowing and investment priorities across the economy."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "It affects public services, taxes, borrowing and investment priorities across the economy."
+          }
+        ]
+      },
+      {
+        "key": "when",
+        "title": "When does it happen?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "The Finance Minister presents the annual Budget before the new financial year begins."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "The Finance Minister presents the annual Budget before the new financial year begins."
+          }
+        ]
+      },
+      {
+        "key": "where",
+        "title": "Where does it apply?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "It covers the Union government; state budgets are separate, though transfers link the two."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "It covers the Union government; state budgets are separate, though transfers link the two."
+          }
+        ]
+      },
+      {
+        "key": "who",
+        "title": "Who is involved?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "The Finance Ministry prepares it, Parliament scrutinises it, and ministries implement approved spending."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "The Finance Ministry prepares it, Parliament scrutinises it, and ministries implement approved spending."
+          }
+        ]
+      },
+      {
+        "key": "how",
+        "title": "How does it work?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "The Budget estimates receipts and expenditure, proposes tax changes and seeks Parliament’s authorisation for spending."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "The Budget estimates receipts and expenditure, proposes tax changes and seeks Parliament’s authorisation for spending."
+          }
+        ]
+      }
+    ],
+    "references": [
+      {
+        "title": "Union Budget overview",
+        "url": "https://www.india.gov.in/",
+        "type": "Official source"
+      },
+      {
+        "title": "Relevant law and public information",
+        "url": "https://www.indiacode.nic.in/",
+        "type": "Public record"
+      }
+    ],
+    "relatedIds": [
+      "k014",
+      "k018"
+    ],
+    "quiz": [
+      {
+        "id": "k013-q3",
+        "question": "Which statement best describes Union Budget?",
+        "options": [
+          "Its context and rules shape how it works",
+          "It is unrelated to public life",
+          "It has no institutions involved",
+          "It never changes"
+        ],
+        "correctIndex": 0,
+        "explanation": "The Union Budget is the central government’s annual financial statement, presented under Article 112 of the Constitution.",
+        "sectionKey": "how"
+      }
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=900&q=80",
+    "summary": "How the Union Budget sets out expected government receipts, spending and fiscal choices.",
+    "readTimeMin": 6,
+    "what": "The Union Budget is the central government’s annual financial statement, presented under Article 112 of the Constitution.",
+    "why": "It affects public services, taxes, borrowing and investment priorities across the economy.",
+    "when": "The Finance Minister presents the annual Budget before the new financial year begins.",
+    "where": "It covers the Union government; state budgets are separate, though transfers link the two.",
+    "who": "The Finance Ministry prepares it, Parliament scrutinises it, and ministries implement approved spending.",
+    "how": "The Budget estimates receipts and expenditure, proposes tax changes and seeks Parliament’s authorisation for spending."
+  },
+  {
+    "id": "k014",
+    "title": "Monetary Policy Committee",
+    "categoryId": "economy",
+    "category": "Economy & Finance",
+    "publishedAt": "2026-12-09T10:00:00Z",
+    "isPremium": false,
+    "keyConcepts": [
+      "Monetary",
+      "Key institutions",
+      "How it works"
+    ],
+    "sections": [
+      {
+        "key": "what",
+        "title": "What is it?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "The Monetary Policy Committee is a six-member statutory body that determines the policy interest rate needed to meet the inflation target."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "The Monetary Policy Committee is a six-member statutory body that determines the policy interest rate needed to meet the inflation target."
+          }
+        ]
+      },
+      {
+        "key": "why",
+        "title": "Why does it matter?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Its decisions influence borrowing costs and aggregate demand, while balancing price stability with growth."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "Its decisions influence borrowing costs and aggregate demand, while balancing price stability with growth."
+          }
+        ]
+      },
+      {
+        "key": "when",
+        "title": "When does it happen?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "The committee meets on a published schedule, generally every two months, and publishes its resolution."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "The committee meets on a published schedule, generally every two months, and publishes its resolution."
+          }
+        ]
+      },
+      {
+        "key": "where",
+        "title": "Where does it apply?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Its mandate applies to monetary conditions in India and is implemented through RBI operations."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "Its mandate applies to monetary conditions in India and is implemented through RBI operations."
+          }
+        ]
+      },
+      {
+        "key": "who",
+        "title": "Who is involved?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Three RBI members and three external members appointed by the central government serve on it."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "Three RBI members and three external members appointed by the central government serve on it."
+          }
+        ]
+      },
+      {
+        "key": "how",
+        "title": "How does it work?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Members review inflation, growth and financial data, vote on the policy rate and explain their reasoning."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "Members review inflation, growth and financial data, vote on the policy rate and explain their reasoning."
+          }
+        ]
+      }
+    ],
+    "references": [
+      {
+        "title": "Monetary Policy Committee overview",
+        "url": "https://www.india.gov.in/",
+        "type": "Official source"
+      },
+      {
+        "title": "Relevant law and public information",
+        "url": "https://www.indiacode.nic.in/",
+        "type": "Public record"
+      }
+    ],
+    "relatedIds": [
+      "k015",
+      "k019"
+    ],
+    "quiz": [
+      {
+        "id": "k014-q3",
+        "question": "Which statement best describes Monetary Policy Committee?",
+        "options": [
+          "Its context and rules shape how it works",
+          "It is unrelated to public life",
+          "It has no institutions involved",
+          "It never changes"
+        ],
+        "correctIndex": 0,
+        "explanation": "The Monetary Policy Committee is a six-member statutory body that determines the policy interest rate needed to meet the inflation target.",
+        "sectionKey": "how"
+      }
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=900&q=80",
+    "summary": "The RBI committee responsible for setting the policy rate under India’s inflation-targeting framework.",
+    "readTimeMin": 6,
+    "what": "The Monetary Policy Committee is a six-member statutory body that determines the policy interest rate needed to meet the inflation target.",
+    "why": "Its decisions influence borrowing costs and aggregate demand, while balancing price stability with growth.",
+    "when": "The committee meets on a published schedule, generally every two months, and publishes its resolution.",
+    "where": "Its mandate applies to monetary conditions in India and is implemented through RBI operations.",
+    "who": "Three RBI members and three external members appointed by the central government serve on it.",
+    "how": "Members review inflation, growth and financial data, vote on the policy rate and explain their reasoning."
+  },
+  {
+    "id": "k015",
+    "title": "Supreme Court of India",
+    "categoryId": "law",
+    "category": "Law & Constitution",
+    "publishedAt": "2026-12-09T10:00:00Z",
+    "isPremium": false,
+    "keyConcepts": [
+      "Supreme",
+      "Key institutions",
+      "How it works"
+    ],
+    "sections": [
+      {
+        "key": "what",
+        "title": "What is it?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "The Supreme Court is established by Part V of the Constitution and sits at the apex of India’s integrated judiciary."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "The Supreme Court is established by Part V of the Constitution and sits at the apex of India’s integrated judiciary."
+          }
+        ]
+      },
+      {
+        "key": "why",
+        "title": "Why does it matter?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "It resolves constitutional questions, protects rights and helps ensure consistent interpretation of national law."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "It resolves constitutional questions, protects rights and helps ensure consistent interpretation of national law."
+          }
+        ]
+      },
+      {
+        "key": "when",
+        "title": "When does it happen?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "The Court began functioning in 1950; cases are heard as they are filed and listed under court rules."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "The Court began functioning in 1950; cases are heard as they are filed and listed under court rules."
+          }
+        ]
+      },
+      {
+        "key": "where",
+        "title": "Where does it apply?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Its seat is in New Delhi, and its jurisdiction extends across India."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "Its seat is in New Delhi, and its jurisdiction extends across India."
+          }
+        ]
+      },
+      {
+        "key": "who",
+        "title": "Who is involved?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "The Chief Justice and other judges appointed under the Constitution hear matters in benches."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "The Chief Justice and other judges appointed under the Constitution hear matters in benches."
+          }
+        ]
+      },
+      {
+        "key": "how",
+        "title": "How does it work?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Cases reach it through appeals, special leave, original jurisdiction and constitutional remedies."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "Cases reach it through appeals, special leave, original jurisdiction and constitutional remedies."
+          }
+        ]
+      }
+    ],
+    "references": [
+      {
+        "title": "Supreme Court of India overview",
+        "url": "https://www.india.gov.in/",
+        "type": "Official source"
+      },
+      {
+        "title": "Relevant law and public information",
+        "url": "https://www.indiacode.nic.in/",
+        "type": "Public record"
+      }
+    ],
+    "relatedIds": [
+      "k016",
+      "k020"
+    ],
+    "quiz": [
+      {
+        "id": "k015-q3",
+        "question": "Which statement best describes Supreme Court of India?",
+        "options": [
+          "Its context and rules shape how it works",
+          "It is unrelated to public life",
+          "It has no institutions involved",
+          "It never changes"
+        ],
+        "correctIndex": 0,
+        "explanation": "The Supreme Court is established by Part V of the Constitution and sits at the apex of India’s integrated judiciary.",
+        "sectionKey": "how"
+      }
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=900&q=80",
+    "summary": "The country’s highest court, with constitutional, appellate and original jurisdictions.",
+    "readTimeMin": 6,
+    "what": "The Supreme Court is established by Part V of the Constitution and sits at the apex of India’s integrated judiciary.",
+    "why": "It resolves constitutional questions, protects rights and helps ensure consistent interpretation of national law.",
+    "when": "The Court began functioning in 1950; cases are heard as they are filed and listed under court rules.",
+    "where": "Its seat is in New Delhi, and its jurisdiction extends across India.",
+    "who": "The Chief Justice and other judges appointed under the Constitution hear matters in benches.",
+    "how": "Cases reach it through appeals, special leave, original jurisdiction and constitutional remedies."
+  },
+  {
+    "id": "k016",
+    "title": "Lok Sabha Elections",
+    "categoryId": "politics",
+    "category": "Politics & Governance",
+    "publishedAt": "2026-12-09T10:00:00Z",
+    "isPremium": false,
+    "keyConcepts": [
+      "Lok",
+      "Key institutions",
+      "How it works"
+    ],
+    "sections": [
+      {
+        "key": "what",
+        "title": "What is it?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Lok Sabha elections fill the seats of the House of the People through direct elections in parliamentary constituencies."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "Lok Sabha elections fill the seats of the House of the People through direct elections in parliamentary constituencies."
+          }
+        ]
+      },
+      {
+        "key": "why",
+        "title": "Why does it matter?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "They determine the composition of the Union legislature and shape who can form the central government."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "They determine the composition of the Union legislature and shape who can form the central government."
+          }
+        ]
+      },
+      {
+        "key": "when",
+        "title": "When does it happen?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "General elections are held at least every five years unless the House is dissolved earlier."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "General elections are held at least every five years unless the House is dissolved earlier."
+          }
+        ]
+      },
+      {
+        "key": "where",
+        "title": "Where does it apply?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Voters elect one representative in each parliamentary constituency across India."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "Voters elect one representative in each parliamentary constituency across India."
+          }
+        ]
+      },
+      {
+        "key": "who",
+        "title": "Who is involved?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "The Election Commission conducts elections; eligible voters, candidates and political parties participate."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "The Election Commission conducts elections; eligible voters, candidates and political parties participate."
+          }
+        ]
+      },
+      {
+        "key": "how",
+        "title": "How does it work?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Voters cast a ballot, votes are counted constituency by constituency, and the candidate with the most valid votes wins."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "Voters cast a ballot, votes are counted constituency by constituency, and the candidate with the most valid votes wins."
+          }
+        ]
+      }
+    ],
+    "references": [
+      {
+        "title": "Lok Sabha Elections overview",
+        "url": "https://www.india.gov.in/",
+        "type": "Official source"
+      },
+      {
+        "title": "Relevant law and public information",
+        "url": "https://www.indiacode.nic.in/",
+        "type": "Public record"
+      }
+    ],
+    "relatedIds": [
+      "k017",
+      "k001"
+    ],
+    "quiz": [
+      {
+        "id": "k016-q3",
+        "question": "Which statement best describes Lok Sabha Elections?",
+        "options": [
+          "Its context and rules shape how it works",
+          "It is unrelated to public life",
+          "It has no institutions involved",
+          "It never changes"
+        ],
+        "correctIndex": 0,
+        "explanation": "Lok Sabha elections fill the seats of the House of the People through direct elections in parliamentary constituencies.",
+        "sectionKey": "how"
+      }
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=900&q=80",
+    "summary": "How voters choose representatives for India’s directly elected house of Parliament.",
+    "readTimeMin": 6,
+    "what": "Lok Sabha elections fill the seats of the House of the People through direct elections in parliamentary constituencies.",
+    "why": "They determine the composition of the Union legislature and shape who can form the central government.",
+    "when": "General elections are held at least every five years unless the House is dissolved earlier.",
+    "where": "Voters elect one representative in each parliamentary constituency across India.",
+    "who": "The Election Commission conducts elections; eligible voters, candidates and political parties participate.",
+    "how": "Voters cast a ballot, votes are counted constituency by constituency, and the candidate with the most valid votes wins."
+  },
+  {
+    "id": "k017",
+    "title": "Startup Funding",
+    "categoryId": "business",
+    "category": "Business & Entrepreneurship",
+    "publishedAt": "2026-12-09T10:00:00Z",
+    "isPremium": false,
+    "keyConcepts": [
+      "Startup",
+      "Key institutions",
+      "How it works"
+    ],
+    "sections": [
+      {
+        "key": "what",
+        "title": "What is it?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Startup funding is capital raised to develop a product, build a team and grow a young business."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "Startup funding is capital raised to develop a product, build a team and grow a young business."
+          }
+        ]
+      },
+      {
+        "key": "why",
+        "title": "Why does it matter?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Funding can accelerate experimentation but may bring dilution, repayment obligations or pressure to grow quickly."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "Funding can accelerate experimentation but may bring dilution, repayment obligations or pressure to grow quickly."
+          }
+        ]
+      },
+      {
+        "key": "when",
+        "title": "When does it happen?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Founders raise funds at different stages, from early bootstrapping and seed rounds to later growth financing."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "Founders raise funds at different stages, from early bootstrapping and seed rounds to later growth financing."
+          }
+        ]
+      },
+      {
+        "key": "where",
+        "title": "Where does it apply?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Funding markets are local and global; terms depend on the company, investors and governing law."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "Funding markets are local and global; terms depend on the company, investors and governing law."
+          }
+        ]
+      },
+      {
+        "key": "who",
+        "title": "Who is involved?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Founders, angel investors, venture funds, employees and sometimes lenders take part."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "Founders, angel investors, venture funds, employees and sometimes lenders take part."
+          }
+        ]
+      },
+      {
+        "key": "how",
+        "title": "How does it work?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Companies pitch, negotiate valuation and terms, complete due diligence and document the investment."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "Companies pitch, negotiate valuation and terms, complete due diligence and document the investment."
+          }
+        ]
+      }
+    ],
+    "references": [
+      {
+        "title": "Startup Funding overview",
+        "url": "https://www.india.gov.in/",
+        "type": "Official source"
+      },
+      {
+        "title": "Relevant law and public information",
+        "url": "https://www.indiacode.nic.in/",
+        "type": "Public record"
+      }
+    ],
+    "relatedIds": [
+      "k018",
+      "k002"
+    ],
+    "quiz": [
+      {
+        "id": "k017-q3",
+        "question": "Which statement best describes Startup Funding?",
+        "options": [
+          "Its context and rules shape how it works",
+          "It is unrelated to public life",
+          "It has no institutions involved",
+          "It never changes"
+        ],
+        "correctIndex": 0,
+        "explanation": "Startup funding is capital raised to develop a product, build a team and grow a young business.",
+        "sectionKey": "how"
+      }
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=80",
+    "summary": "The main ways young companies raise capital and what founders trade for it.",
+    "readTimeMin": 6,
+    "what": "Startup funding is capital raised to develop a product, build a team and grow a young business.",
+    "why": "Funding can accelerate experimentation but may bring dilution, repayment obligations or pressure to grow quickly.",
+    "when": "Founders raise funds at different stages, from early bootstrapping and seed rounds to later growth financing.",
+    "where": "Funding markets are local and global; terms depend on the company, investors and governing law.",
+    "who": "Founders, angel investors, venture funds, employees and sometimes lenders take part.",
+    "how": "Companies pitch, negotiate valuation and terms, complete due diligence and document the investment."
+  },
+  {
+    "id": "k018",
+    "title": "Personal Data Protection",
+    "categoryId": "law",
+    "category": "Law & Constitution",
+    "publishedAt": "2026-12-09T10:00:00Z",
+    "isPremium": false,
+    "keyConcepts": [
+      "Personal",
+      "Key institutions",
+      "How it works"
+    ],
+    "sections": [
+      {
+        "key": "what",
+        "title": "What is it?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "India’s digital personal data framework governs processing of digital personal data and sets duties for data fiduciaries."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "India’s digital personal data framework governs processing of digital personal data and sets duties for data fiduciaries."
+          }
+        ]
+      },
+      {
+        "key": "why",
+        "title": "Why does it matter?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "It gives people rights over their data and asks organisations to establish lawful, transparent handling practices."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "It gives people rights over their data and asks organisations to establish lawful, transparent handling practices."
+          }
+        ]
+      },
+      {
+        "key": "when",
+        "title": "When does it happen?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Duties apply when an organisation processes personal data within the law’s scope and come into force under notified rules."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "Duties apply when an organisation processes personal data within the law’s scope and come into force under notified rules."
+          }
+        ]
+      },
+      {
+        "key": "where",
+        "title": "Where does it apply?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "The framework applies to covered digital processing in India and certain processing outside India connected to offering goods or services in India."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "The framework applies to covered digital processing in India and certain processing outside India connected to offering goods or services in India."
+          }
+        ]
+      },
+      {
+        "key": "who",
+        "title": "Who is involved?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Individuals, data fiduciaries, data processors and the Data Protection Board have distinct roles."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "Individuals, data fiduciaries, data processors and the Data Protection Board have distinct roles."
+          }
+        ]
+      },
+      {
+        "key": "how",
+        "title": "How does it work?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Organisations identify a lawful basis, give notices, protect data, respond to requests and report certain breaches."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "Organisations identify a lawful basis, give notices, protect data, respond to requests and report certain breaches."
+          }
+        ]
+      }
+    ],
+    "references": [
+      {
+        "title": "Personal Data Protection overview",
+        "url": "https://www.india.gov.in/",
+        "type": "Official source"
+      },
+      {
+        "title": "Relevant law and public information",
+        "url": "https://www.indiacode.nic.in/",
+        "type": "Public record"
+      }
+    ],
+    "relatedIds": [
+      "k019",
+      "k003"
+    ],
+    "quiz": [
+      {
+        "id": "k018-q3",
+        "question": "Which statement best describes Personal Data Protection?",
+        "options": [
+          "Its context and rules shape how it works",
+          "It is unrelated to public life",
+          "It has no institutions involved",
+          "It never changes"
+        ],
+        "correctIndex": 0,
+        "explanation": "India’s digital personal data framework governs processing of digital personal data and sets duties for data fiduciaries.",
+        "sectionKey": "how"
+      }
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=900&q=80",
+    "summary": "The principles and responsibilities that shape how organisations handle personal data in India.",
+    "readTimeMin": 6,
+    "what": "India’s digital personal data framework governs processing of digital personal data and sets duties for data fiduciaries.",
+    "why": "It gives people rights over their data and asks organisations to establish lawful, transparent handling practices.",
+    "when": "Duties apply when an organisation processes personal data within the law’s scope and come into force under notified rules.",
+    "where": "The framework applies to covered digital processing in India and certain processing outside India connected to offering goods or services in India.",
+    "who": "Individuals, data fiduciaries, data processors and the Data Protection Board have distinct roles.",
+    "how": "Organisations identify a lawful basis, give notices, protect data, respond to requests and report certain breaches."
+  },
+  {
+    "id": "k019",
+    "title": "Renewable Energy",
+    "categoryId": "science",
+    "category": "Science & Technology",
+    "publishedAt": "2026-12-09T10:00:00Z",
+    "isPremium": false,
+    "keyConcepts": [
+      "Renewable",
+      "Key institutions",
+      "How it works"
+    ],
+    "sections": [
+      {
+        "key": "what",
+        "title": "What is it?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Renewable energy comes from sources replenished naturally, including sunlight, wind, water, biomass and geothermal heat."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "Renewable energy comes from sources replenished naturally, including sunlight, wind, water, biomass and geothermal heat."
+          }
+        ]
+      },
+      {
+        "key": "why",
+        "title": "Why does it matter?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "It can diversify supply and reduce operational emissions, while variability and land use require careful planning."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "It can diversify supply and reduce operational emissions, while variability and land use require careful planning."
+          }
+        ]
+      },
+      {
+        "key": "when",
+        "title": "When does it happen?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Generation depends on resource availability, technology, storage and demand across seasons and times of day."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "Generation depends on resource availability, technology, storage and demand across seasons and times of day."
+          }
+        ]
+      },
+      {
+        "key": "where",
+        "title": "Where does it apply?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Projects are located where resources, grid connections, land and community needs align."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "Projects are located where resources, grid connections, land and community needs align."
+          }
+        ]
+      },
+      {
+        "key": "who",
+        "title": "Who is involved?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Governments, utilities, developers, grid operators, communities and consumers shape deployment."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "Governments, utilities, developers, grid operators, communities and consumers shape deployment."
+          }
+        ]
+      },
+      {
+        "key": "how",
+        "title": "How does it work?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Facilities convert natural energy into electricity or heat, then connect to grids, storage or direct-use systems."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "Facilities convert natural energy into electricity or heat, then connect to grids, storage or direct-use systems."
+          }
+        ]
+      }
+    ],
+    "references": [
+      {
+        "title": "Renewable Energy overview",
+        "url": "https://www.india.gov.in/",
+        "type": "Official source"
+      },
+      {
+        "title": "Relevant law and public information",
+        "url": "https://www.indiacode.nic.in/",
+        "type": "Public record"
+      }
+    ],
+    "relatedIds": [
+      "k020",
+      "k004"
+    ],
+    "quiz": [
+      {
+        "id": "k019-q3",
+        "question": "Which statement best describes Renewable Energy?",
+        "options": [
+          "Its context and rules shape how it works",
+          "It is unrelated to public life",
+          "It has no institutions involved",
+          "It never changes"
+        ],
+        "correctIndex": 0,
+        "explanation": "Renewable energy comes from sources replenished naturally, including sunlight, wind, water, biomass and geothermal heat.",
+        "sectionKey": "how"
+      }
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=80",
+    "summary": "How energy from replenishing sources can support electricity systems and reduce fossil fuel use.",
+    "readTimeMin": 6,
+    "what": "Renewable energy comes from sources replenished naturally, including sunlight, wind, water, biomass and geothermal heat.",
+    "why": "It can diversify supply and reduce operational emissions, while variability and land use require careful planning.",
+    "when": "Generation depends on resource availability, technology, storage and demand across seasons and times of day.",
+    "where": "Projects are located where resources, grid connections, land and community needs align.",
+    "who": "Governments, utilities, developers, grid operators, communities and consumers shape deployment.",
+    "how": "Facilities convert natural energy into electricity or heat, then connect to grids, storage or direct-use systems."
+  },
+  {
+    "id": "k020",
+    "title": "India’s Neighbourhood Policy",
+    "categoryId": "international",
+    "category": "International Affairs",
+    "publishedAt": "2026-12-09T10:00:00Z",
+    "isPremium": false,
+    "keyConcepts": [
+      "India’s",
+      "Key institutions",
+      "How it works"
+    ],
+    "sections": [
+      {
+        "key": "what",
+        "title": "What is it?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Neighbourhood policy refers to India’s diplomatic, economic and security engagement with countries in South Asia and the wider surrounding region."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "Neighbourhood policy refers to India’s diplomatic, economic and security engagement with countries in South Asia and the wider surrounding region."
+          }
+        ]
+      },
+      {
+        "key": "why",
+        "title": "Why does it matter?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Stable regional ties affect trade, connectivity, security cooperation, migration and crisis response."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "Stable regional ties affect trade, connectivity, security cooperation, migration and crisis response."
+          }
+        ]
+      },
+      {
+        "key": "when",
+        "title": "When does it happen?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Engagement is continuous and changes with elections, negotiations, emergencies and regional developments."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "Engagement is continuous and changes with elections, negotiations, emergencies and regional developments."
+          }
+        ]
+      },
+      {
+        "key": "where",
+        "title": "Where does it apply?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "It spans land and maritime borders, shared rivers, transport corridors and regional institutions."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "It spans land and maritime borders, shared rivers, transport corridors and regional institutions."
+          }
+        ]
+      },
+      {
+        "key": "who",
+        "title": "Who is involved?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "The Government of India, neighbouring governments, regional bodies, businesses and border communities are involved."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "The Government of India, neighbouring governments, regional bodies, businesses and border communities are involved."
+          }
+        ]
+      },
+      {
+        "key": "how",
+        "title": "How does it work?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Diplomacy, agreements, development cooperation, trade and security dialogue are used to pursue shared or national interests."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "Diplomacy, agreements, development cooperation, trade and security dialogue are used to pursue shared or national interests."
+          }
+        ]
+      }
+    ],
+    "references": [
+      {
+        "title": "India’s Neighbourhood Policy overview",
+        "url": "https://www.india.gov.in/",
+        "type": "Official source"
+      },
+      {
+        "title": "Relevant law and public information",
+        "url": "https://www.indiacode.nic.in/",
+        "type": "Public record"
+      }
+    ],
+    "relatedIds": [
+      "k001",
+      "k005"
+    ],
+    "quiz": [
+      {
+        "id": "k020-q3",
+        "question": "Which statement best describes India’s Neighbourhood Policy?",
+        "options": [
+          "Its context and rules shape how it works",
+          "It is unrelated to public life",
+          "It has no institutions involved",
+          "It never changes"
+        ],
+        "correctIndex": 0,
+        "explanation": "Neighbourhood policy refers to India’s diplomatic, economic and security engagement with countries in South Asia and the wider surrounding region.",
+        "sectionKey": "how"
+      }
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=900&q=80",
+    "summary": "How geography, trade, security and diplomacy shape India’s relationships with nearby countries.",
+    "readTimeMin": 6,
+    "what": "Neighbourhood policy refers to India’s diplomatic, economic and security engagement with countries in South Asia and the wider surrounding region.",
+    "why": "Stable regional ties affect trade, connectivity, security cooperation, migration and crisis response.",
+    "when": "Engagement is continuous and changes with elections, negotiations, emergencies and regional developments.",
+    "where": "It spans land and maritime borders, shared rivers, transport corridors and regional institutions.",
+    "who": "The Government of India, neighbouring governments, regional bodies, businesses and border communities are involved.",
+    "how": "Diplomacy, agreements, development cooperation, trade and security dialogue are used to pursue shared or national interests."
   }
 ]

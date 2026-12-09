@@ -1,32 +1,17 @@
-export const colors = {
-  ink: "#21332E",
-  inkSoft: "#52645C",
-  paper: "#F7F6F1",
-  white: "#FFFFFF",
-  moss: "#607A63",
-  clay: "#D97757",
-  line: "#E5E2D8",
-  muted: "#8B958D",
-  surface: "#EFEDE5",
-  what: "#4F8B78",
-  why: "#D98768",
-  when: "#6888B8",
-  where: "#9C80B8",
-  who: "#C17A9A",
-  how: "#C99A48",
+import type { ThemeMode } from "@/types";
+
+const light = {
+  ink: "#202936", inkSoft: "#78818D", paper: "#F5F6F8", white: "#FFFFFF", orange: "#F36B32", navy: "#173B63", moss: "#269B68", clay: "#DC4C4C",
+  line: "#E6E9EE", muted: "#78818D", surface: "#FFFFFF", success: "#269B68", error: "#DC4C4C",
+  what: "#F36B32", why: "#173B63", when: "#269B68", where: "#667CC4", who: "#9B6BB2", how: "#D19A35",
 };
+const dark = {
+  ...light, ink: "#F3F5F8", inkSoft: "#A9B3C0", paper: "#111A25", white: "#1A2735", line: "#2C3B4D", muted: "#A9B3C0", surface: "#1A2735",
+  orange: "#FF8958", navy: "#94B9E2", success: "#4BC28D", error: "#FF7777",
+};
+let active: typeof light = light;
+export function setColorScheme(mode: ThemeMode, systemIsDark = false) { active = mode === "dark" || (mode === "system" && systemIsDark) ? dark : light; }
+export const colors = new Proxy(light, { get: (_target, key: keyof typeof light) => active[key] });
 export const radius = { sm: 10, md: 16, lg: 22, pill: 999 };
-export const dims: Record<string, string> = {
-  what: colors.what,
-  why: colors.why,
-  when: colors.when,
-  where: colors.where,
-  who: colors.who,
-  how: colors.how,
-  which: colors.moss,
-  whom: colors.who,
-  howMuch: colors.how,
-  whatIf: colors.why,
-  whatNext: colors.when,
-  soWhat: colors.what,
-};
+export const spacing = { xs: 4, sm: 8, md: 16, lg: 24, xl: 32 };
+export const dims: Record<string, string> = { what: colors.what, why: colors.why, when: colors.when, where: colors.where, who: colors.who, how: colors.how };

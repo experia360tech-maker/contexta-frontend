@@ -139,7 +139,7 @@ export function KnappCard({ k, onPress }: { k: Knapp; onPress: () => void }) {
         borderColor: colors.line,
       }}
     >
-      <Text style={{ fontSize: 11, fontWeight: "700", color: colors.moss }}>
+      <Text style={{ fontSize: 11, fontWeight: "700", color: colors.orange }}>
         {k.category.toUpperCase()}
       </Text>
       <Text style={{ fontSize: 20, fontWeight: "700", marginTop: 8 }}>
@@ -149,10 +149,10 @@ export function KnappCard({ k, onPress }: { k: Knapp; onPress: () => void }) {
         numberOfLines={2}
         style={{ color: colors.inkSoft, lineHeight: 22, marginTop: 5 }}
       >
-        {k.intro}
+        {k.summary}
       </Text>
       <Text style={{ fontSize: 12, color: colors.muted, marginTop: 12 }}>
-        {k.minutes} · {k.depth}
+        {k.readTimeMin} min read
       </Text>
     </Pressable>
   );
