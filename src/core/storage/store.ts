@@ -19,7 +19,7 @@ type Store = {
 };
 
 export const defaultPreferences: Preferences = {
-  interests: [], depth: "complete", language: "en", fontSize: 18, theme: "system", notifications: false,
+  interests: [], depth: "complete", language: "en", fontSize: 18, theme: "light", notifications: false,
 };
 
 export const useStore = create<Store>()(persist((set) => ({
@@ -34,5 +34,13 @@ export const useStore = create<Store>()(persist((set) => ({
   name: "contexta-phase1",
   storage: createJSONStorage(() => AsyncStorage),
   partialize: (state) => ({ bookmarks: state.bookmarks, bookmarkedNews: state.bookmarkedNews, readKnapps: state.readKnapps, quizAttempts: state.quizAttempts, preferences: state.preferences }),
+  version: 1,
+  migrate: (persistedState, version) => {
+    const state = persistedState as Partial<Store>;
+    if (version === 0 && state.preferences?.theme === "system") {
+      return { ...state, preferences: { ...defaultPreferences, ...state.preferences, theme: "light" } };
+    }
+    return state;
+  },
   onRehydrateStorage: () => (state) => state?.setHydrated(true),
 }));

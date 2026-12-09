@@ -2,11 +2,13 @@ import React from "react";
 import { FlatList, View, Pressable } from "react-native";
 import { useRouter } from "expo-router";
 import { useQuery } from "@tanstack/react-query";
+import { Image } from "expo-image";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { getKnapps } from "@/data/repositories";
 import { useStore } from "@/core/storage/store";
-import { Empty, KnappCard, Screen, Skeleton, Text } from "@/core/ui";
-import { MaterialCommunityIcons } from "@expo/vector-icons";
+import { Card, Empty, Screen, Skeleton, Text } from "@/core/ui";
 import { colors } from "@/core/theme/tokens";
+import { HOME_ROUTE } from "@/core/navigation/routes";
 
 export default function Unread() {
   const router = useRouter();
@@ -20,9 +22,9 @@ export default function Unread() {
         data={items}
         keyExtractor={(item) => item.id}
         contentContainerStyle={{ padding: 20, paddingTop: 55 }}
-        ListHeaderComponent={<View style={{ marginBottom: 16 }}><Pressable accessibilityRole="button" accessibilityLabel="Go to Home dashboard" onPress={() => router.replace("/(tabs)")} style={{ minHeight: 48, flexDirection: "row", alignItems: "center" }}><MaterialCommunityIcons name="book-open-page-variant" size={23} color={colors.orange} /><Text style={{ marginLeft: 8, fontWeight: "700", color: colors.ink }}>KNOWLEDGE PLATFORM</Text></Pressable><Text style={{ fontSize: 29, fontWeight: "700" }}>Unread</Text><Text style={{ color: "#78818D", marginTop: 5 }}>{items.length} Knapps waiting for you</Text></View>}
+        ListHeaderComponent={<View style={{ marginBottom: 16 }}><Pressable accessibilityRole="button" accessibilityLabel="Go to Home dashboard" onPress={() => router.replace(HOME_ROUTE)} style={{ minHeight: 48, flexDirection: "row", alignItems: "center" }}><MaterialCommunityIcons name="book-open-page-variant" size={23} color={colors.orange} /><Text style={{ marginLeft: 8, fontWeight: "700", color: colors.ink }}>KNOWLEDGE PLATFORM</Text></Pressable><Text style={{ fontSize: 29, fontWeight: "700" }}>Unread</Text><Text style={{ color: "#78818D", marginTop: 5 }}>{items.length} Knapps waiting for you</Text></View>}
         ListEmptyComponent={<Empty title="You’re all caught up" body="New Knapps will appear here when they’re added to your library." />}
-        renderItem={({ item }) => <KnappCard k={item} onPress={() => router.push(`/knapp/${item.id}`)} />}
+        renderItem={({ item }) => <Pressable accessibilityRole="button" accessibilityLabel={`Open ${item.title}`} onPress={() => router.push(`/knapp/${item.id}`)}><Card style={{ padding: 10, borderRadius: 18 }}><View style={{ flexDirection: "row", alignItems: "center" }}><Image source={{ uri: item.imageUrl }} contentFit="cover" style={{ width: 94, height: 94, borderRadius: 13, backgroundColor: colors.line }} /><View style={{ flex: 1, marginLeft: 13 }}><Text numberOfLines={1} style={{ color: colors.orange, fontSize: 11, fontWeight: "700" }}>{item.category.toUpperCase()}</Text><Text numberOfLines={2} style={{ fontSize: 18, lineHeight: 22, fontWeight: "700", marginTop: 5 }}>{item.title}</Text><Text numberOfLines={2} style={{ color: colors.inkSoft, fontSize: 13, lineHeight: 18, marginTop: 4 }}>{item.summary}</Text><Text style={{ color: colors.inkSoft, fontSize: 12, marginTop: 7 }}>{item.readTimeMin} min read</Text></View><MaterialCommunityIcons name="chevron-right" size={21} color={colors.muted} /></View></Card></Pressable>}
       />
     </Screen>
   );

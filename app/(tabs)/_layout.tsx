@@ -25,10 +25,10 @@ export default function TabsLayout() {
     const icons = { unread: "book-open-page-variant-outline", bookmarks: "bookmark-multiple-outline", quiz: "head-question-outline" } as const;
     return <MaterialCommunityIcons name={icons[route.name as keyof typeof icons] ?? "circle-outline"} color={String(color)} size={size} />;
   } })}>
+    <Tabs.Screen name="index" options={{ href: null, title: "Home" }} />
     <Tabs.Screen name="unread" options={{ title: "Unread", tabBarBadge: badges.unread || undefined }} />
     <Tabs.Screen name="bookmarks" options={{ title: "Bookmarks", tabBarBadge: badges.bookmarks || undefined }} />
     <Tabs.Screen name="quiz" options={{ title: "Quiz", tabBarBadge: badges.quiz || undefined }} />
-    <Tabs.Screen name="index" options={{ href: null, title: "Home" }} />
     <Tabs.Screen name="feed/[categoryId]" options={{ href: null }} />
     <Tabs.Screen name="knapp/[id]" options={{ href: null }} />
     <Tabs.Screen name="reader/[id]" options={{ href: null }} />

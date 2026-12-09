@@ -11,7 +11,7 @@ export interface ContentServices { categories: CategoryRepository; knapps: Knapp
 
 const delay = <T,>(value: T) => new Promise<T>((resolve) => setTimeout(() => resolve(value), 90));
 const newestFirst = <T extends { publishedAt: string }>(items: T[]) => [...items].sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
-let preferences: Preferences = { interests: ["economy", "science"], depth: "complete", language: "en", fontSize: 18, theme: "system", notifications: false };
+let preferences: Preferences = { interests: ["economy", "science"], depth: "complete", language: "en", fontSize: 18, theme: "light", notifications: false };
 
 export class MockCategoryRepository implements CategoryRepository { list() { return delay(categories); } }
 export class MockKnappRepository implements KnappRepository {
