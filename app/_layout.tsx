@@ -9,12 +9,11 @@ import { Inter_400Regular, Inter_700Bold } from "@expo-google-fonts/inter";
 import { SourceSerif4_400Regular } from "@expo-google-fonts/source-serif-4";
 const client = new QueryClient();
 export default function Layout() {
-  const [ready] = useFonts({
+  useFonts({
     Inter_400Regular,
     Inter_700Bold,
     SourceSerif4_400Regular,
   });
-  if (!ready) return null;
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <QueryClientProvider client={client}>
