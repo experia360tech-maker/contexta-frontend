@@ -8,7 +8,7 @@ import { getKnapps, getQuizzes } from "@/data/repositories";
 import { useColorScheme } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-export const unstable_settings = { initialRouteName: "index" };
+export const unstable_settings = { initialRouteName: "home" };
 
 export default function TabsLayout() {
   const insets = useSafeAreaInsets();
@@ -25,7 +25,7 @@ export default function TabsLayout() {
     const icons = { unread: "book-open-page-variant-outline", bookmarks: "bookmark-multiple-outline", quiz: "head-question-outline" } as const;
     return <MaterialCommunityIcons name={icons[route.name as keyof typeof icons] ?? "circle-outline"} color={String(color)} size={size} />;
   } })}>
-    <Tabs.Screen name="index" options={{ href: null, title: "Home" }} />
+    <Tabs.Screen name="home" options={{ href: null, title: "Home" }} />
     <Tabs.Screen name="unread" options={{ title: "Unread", tabBarBadge: badges.unread || undefined }} />
     <Tabs.Screen name="bookmarks" options={{ title: "Bookmarks", tabBarBadge: badges.bookmarks || undefined }} />
     <Tabs.Screen name="quiz" options={{ title: "Quiz", tabBarBadge: badges.quiz || undefined }} />

@@ -1,5 +1,5 @@
 import type { Href } from "expo-router";
 
-// Home is intentionally hidden from the three-item bottom bar, but remains a
-// concrete Expo Router route for launch and brand/header shortcuts.
-export const HOME_ROUTE = "/(tabs)/index" as Href;
+// Home is a named Expo Router screen inside the tab navigator, hidden from the
+// tab bar so the required Unread, Bookmarks and Quiz tabs remain unchanged.
+export const HOME_ROUTE = "/home" as Href;
