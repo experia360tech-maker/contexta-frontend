@@ -1,0 +1,32 @@
+export const colors = {
+  ink: "#21332E",
+  inkSoft: "#52645C",
+  paper: "#F7F6F1",
+  white: "#FFFFFF",
+  moss: "#607A63",
+  clay: "#D97757",
+  line: "#E5E2D8",
+  muted: "#8B958D",
+  surface: "#EFEDE5",
+  what: "#4F8B78",
+  why: "#D98768",
+  when: "#6888B8",
+  where: "#9C80B8",
+  who: "#C17A9A",
+  how: "#C99A48",
+};
+export const radius = { sm: 10, md: 16, lg: 22, pill: 999 };
+export const dims: Record<string, string> = {
+  what: colors.what,
+  why: colors.why,
+  when: colors.when,
+  where: colors.where,
+  who: colors.who,
+  how: colors.how,
+  which: colors.moss,
+  whom: colors.who,
+  howMuch: colors.how,
+  whatIf: colors.why,
+  whatNext: colors.when,
+  soWhat: colors.what,
+};

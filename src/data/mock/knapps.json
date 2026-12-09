@@ -1,0 +1,3896 @@
+[
+  {
+    "id": "knapp-1",
+    "title": "Repo Rate",
+    "intro": "The RBI policy rate that influences the cost of short-term bank funding.",
+    "categoryId": "economy",
+    "category": "Economy & Finance",
+    "depth": "complete",
+    "minutes": "2–3 min",
+    "publishedAt": "Updated recently",
+    "isPremium": false,
+    "keyConcepts": ["Repo", "How it works", "Key institutions"],
+    "sections": [
+      {
+        "key": "what",
+        "title": "What is it?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "The policy repo rate is the rate at which the Reserve Bank of India lends short-term funds to eligible banks against government securities."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Repo Rate is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Repo Rate",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "why",
+        "title": "Why does it matter?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A change can influence money-market rates and, over time, bank loan and deposit rates. Pass-through depends on funding and reset terms."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Repo Rate is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Repo Rate",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "causeEffect",
+            "causes": ["Needs change", "Choices are made"],
+            "effects": ["New outcomes", "Further questions"]
+          }
+        ]
+      },
+      {
+        "key": "when",
+        "title": "When does it happen?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "The six-member Monetary Policy Committee meets on a published schedule, generally every two months."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Repo Rate is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Repo Rate",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "timeline",
+            "events": [
+              {
+                "date": "Background",
+                "text": "The context for Repo Rate develops."
+              },
+              {
+                "date": "Today",
+                "text": "Current practice and debate continue."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "where",
+        "title": "Where does it apply?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "The rate shapes conditions in India’s banking and money markets; borrowers feel its effects through lenders over time."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Repo Rate is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Repo Rate",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "map",
+            "label": "Where Repo Rate applies"
+          }
+        ]
+      },
+      {
+        "key": "who",
+        "title": "Who is involved?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "The Monetary Policy Committee includes the RBI Governor, two RBI officials and three government-appointed external members."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Repo Rate is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Repo Rate",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "stakeholders",
+            "people": [
+              {
+                "name": "Public institutions",
+                "role": "Decision makers",
+                "description": "Set rules and coordinate implementation."
+              },
+              {
+                "name": "People and communities",
+                "role": "Participants",
+                "description": "Experience outcomes and shape debate."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "how",
+        "title": "How does it work?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "The RBI adjusts the price and terms of liquidity. Market rates tend to respond first; retail rates may move later."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Repo Rate is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Repo Rate",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "process",
+            "steps": [
+              "Set the rules",
+              "Make a decision",
+              "Put it into practice",
+              "Review the result"
+            ]
+          }
+        ]
+      }
+    ],
+    "references": [
+      {
+        "id": "ref-0-1",
+        "title": "Repo Rate: official overview",
+        "organization": "Reserve Bank of India",
+        "type": "Official source"
+      },
+      {
+        "id": "ref-0-2",
+        "title": "Background and key concepts",
+        "organization": "Public records and research",
+        "type": "Research"
+      }
+    ],
+    "relatedIds": ["knapp-2", "knapp-6"],
+    "quiz": [
+      {
+        "id": "q-0-1",
+        "question": "Which approach best explains Repo Rate?",
+        "options": [
+          "Connect its purpose, rules and effects",
+          "Focus on one headline",
+          "Assume it never changes",
+          "Ignore who is involved"
+        ],
+        "correctIndex": 0,
+        "explanation": "Understanding Repo Rate means connecting its core idea to its context and effects.",
+        "sectionKey": "what"
+      },
+      {
+        "id": "q-0-2",
+        "question": "Why look at who is involved?",
+        "options": [
+          "It makes the topic shorter",
+          "Institutions and people shape outcomes",
+          "It replaces evidence",
+          "It removes uncertainty"
+        ],
+        "correctIndex": 1,
+        "explanation": "The people and institutions involved help explain decisions and outcomes.",
+        "sectionKey": "who"
+      }
+    ],
+    "variants": {
+      "quick": [
+        {
+          "key": "what",
+          "title": "What is it?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The policy repo rate is the rate at which the Reserve Bank of India lends short-term funds to eligible banks against government securities."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Repo Rate is to connect its purpose with its real-world effects."
+            }
+          ]
+        },
+        {
+          "key": "why",
+          "title": "Why does it matter?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "A change can influence money-market rates and, over time, bank loan and deposit rates. Pass-through depends on funding and reset terms."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Repo Rate is to connect its purpose with its real-world effects."
+            }
+          ]
+        },
+        {
+          "key": "when",
+          "title": "When does it happen?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The six-member Monetary Policy Committee meets on a published schedule, generally every two months."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Repo Rate is to connect its purpose with its real-world effects."
+            }
+          ]
+        },
+        {
+          "key": "where",
+          "title": "Where does it apply?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The rate shapes conditions in India’s banking and money markets; borrowers feel its effects through lenders over time."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Repo Rate is to connect its purpose with its real-world effects."
+            }
+          ]
+        },
+        {
+          "key": "who",
+          "title": "Who is involved?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The Monetary Policy Committee includes the RBI Governor, two RBI officials and three government-appointed external members."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Repo Rate is to connect its purpose with its real-world effects."
+            }
+          ]
+        },
+        {
+          "key": "how",
+          "title": "How does it work?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The RBI adjusts the price and terms of liquidity. Market rates tend to respond first; retail rates may move later."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Repo Rate is to connect its purpose with its real-world effects."
+            }
+          ]
+        }
+      ],
+      "deep": [
+        {
+          "key": "what",
+          "title": "What is it?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The policy repo rate is the rate at which the Reserve Bank of India lends short-term funds to eligible banks against government securities."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Repo Rate is to connect its purpose with its real-world effects."
+            },
+            {
+              "type": "bulletList",
+              "items": [
+                "The essential terms and context around Repo Rate",
+                "Institutions and people involved",
+                "What to watch for as this subject changes"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "The policy repo rate is the rate at which the Reserve Bank of India lends short-term funds to eligible banks against government securities."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Repo Rate is to connect its purpose with its real-world effects."
+            }
+          ]
+        },
+        {
+          "key": "why",
+          "title": "Why does it matter?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "A change can influence money-market rates and, over time, bank loan and deposit rates. Pass-through depends on funding and reset terms."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Repo Rate is to connect its purpose with its real-world effects."
+            },
+            {
+              "type": "bulletList",
+              "items": [
+                "The essential terms and context around Repo Rate",
+                "Institutions and people involved",
+                "What to watch for as this subject changes"
+              ]
+            },
+            {
+              "type": "causeEffect",
+              "causes": ["Needs change", "Choices are made"],
+              "effects": ["New outcomes", "Further questions"]
+            },
+            {
+              "type": "paragraph",
+              "text": "A change can influence money-market rates and, over time, bank loan and deposit rates. Pass-through depends on funding and reset terms."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Repo Rate is to connect its purpose with its real-world effects."
+            }
+          ]
+        },
+        {
+          "key": "when",
+          "title": "When does it happen?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The six-member Monetary Policy Committee meets on a published schedule, generally every two months."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Repo Rate is to connect its purpose with its real-world effects."
+            },
+            {
+              "type": "bulletList",
+              "items": [
+                "The essential terms and context around Repo Rate",
+                "Institutions and people involved",
+                "What to watch for as this subject changes"
+              ]
+            },
+            {
+              "type": "timeline",
+              "events": [
+                {
+                  "date": "Background",
+                  "text": "The context for Repo Rate develops."
+                },
+                {
+                  "date": "Today",
+                  "text": "Current practice and debate continue."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "The six-member Monetary Policy Committee meets on a published schedule, generally every two months."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Repo Rate is to connect its purpose with its real-world effects."
+            }
+          ]
+        },
+        {
+          "key": "where",
+          "title": "Where does it apply?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The rate shapes conditions in India’s banking and money markets; borrowers feel its effects through lenders over time."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Repo Rate is to connect its purpose with its real-world effects."
+            },
+            {
+              "type": "bulletList",
+              "items": [
+                "The essential terms and context around Repo Rate",
+                "Institutions and people involved",
+                "What to watch for as this subject changes"
+              ]
+            },
+            {
+              "type": "map",
+              "label": "Where Repo Rate applies"
+            },
+            {
+              "type": "paragraph",
+              "text": "The rate shapes conditions in India’s banking and money markets; borrowers feel its effects through lenders over time."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Repo Rate is to connect its purpose with its real-world effects."
+            }
+          ]
+        },
+        {
+          "key": "who",
+          "title": "Who is involved?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The Monetary Policy Committee includes the RBI Governor, two RBI officials and three government-appointed external members."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Repo Rate is to connect its purpose with its real-world effects."
+            },
+            {
+              "type": "bulletList",
+              "items": [
+                "The essential terms and context around Repo Rate",
+                "Institutions and people involved",
+                "What to watch for as this subject changes"
+              ]
+            },
+            {
+              "type": "stakeholders",
+              "people": [
+                {
+                  "name": "Public institutions",
+                  "role": "Decision makers",
+                  "description": "Set rules and coordinate implementation."
+                },
+                {
+                  "name": "People and communities",
+                  "role": "Participants",
+                  "description": "Experience outcomes and shape debate."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "The Monetary Policy Committee includes the RBI Governor, two RBI officials and three government-appointed external members."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Repo Rate is to connect its purpose with its real-world effects."
+            }
+          ]
+        },
+        {
+          "key": "how",
+          "title": "How does it work?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The RBI adjusts the price and terms of liquidity. Market rates tend to respond first; retail rates may move later."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Repo Rate is to connect its purpose with its real-world effects."
+            },
+            {
+              "type": "bulletList",
+              "items": [
+                "The essential terms and context around Repo Rate",
+                "Institutions and people involved",
+                "What to watch for as this subject changes"
+              ]
+            },
+            {
+              "type": "process",
+              "steps": [
+                "Set the rules",
+                "Make a decision",
+                "Put it into practice",
+                "Review the result"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "The RBI adjusts the price and terms of liquidity. Market rates tend to respond first; retail rates may move later."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Repo Rate is to connect its purpose with its real-world effects."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "knapp-2",
+    "title": "Inflation",
+    "intro": "How price changes affect household purchasing power and the wider economy.",
+    "categoryId": "economy",
+    "category": "Economy & Finance",
+    "depth": "complete",
+    "minutes": "5–8 min",
+    "publishedAt": "Updated recently",
+    "isPremium": false,
+    "keyConcepts": ["Inflation", "How it works", "Key institutions"],
+    "sections": [
+      {
+        "key": "what",
+        "title": "What is it?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Inflation is a sustained rise in the overall price level, reducing what money can buy. India’s headline target uses the Consumer Price Index."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Inflation is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Inflation",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "why",
+        "title": "Why does it matter?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "It affects purchasing power, budgets, business costs and savings; different households experience it differently."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Inflation is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Inflation",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "causeEffect",
+            "causes": ["Needs change", "Choices are made"],
+            "effects": ["New outcomes", "Further questions"]
+          }
+        ]
+      },
+      {
+        "key": "when",
+        "title": "When does it happen?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "The National Statistical Office releases CPI inflation monthly. Food and fuel can move sharply."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Inflation is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Inflation",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "timeline",
+            "events": [
+              {
+                "date": "Background",
+                "text": "The context for Inflation develops."
+              },
+              {
+                "date": "Today",
+                "text": "Current practice and debate continue."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "where",
+        "title": "Where does it apply?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "India’s CPI combines rural and urban prices, while wholesale indices measure a different stage of the supply chain."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Inflation is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Inflation",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "map",
+            "label": "Where Inflation applies"
+          }
+        ]
+      },
+      {
+        "key": "who",
+        "title": "Who is involved?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "The NSO compiles price data; the RBI uses CPI inflation in monetary policy; households and firms respond to price changes."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Inflation is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Inflation",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "stakeholders",
+            "people": [
+              {
+                "name": "Public institutions",
+                "role": "Decision makers",
+                "description": "Set rules and coordinate implementation."
+              },
+              {
+                "name": "People and communities",
+                "role": "Participants",
+                "description": "Experience outcomes and shape debate."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "how",
+        "title": "How does it work?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Statisticians track a weighted basket of goods and services and compare the index over time."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Inflation is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Inflation",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "process",
+            "steps": [
+              "Set the rules",
+              "Make a decision",
+              "Put it into practice",
+              "Review the result"
+            ]
+          }
+        ]
+      }
+    ],
+    "references": [
+      {
+        "id": "ref-1-1",
+        "title": "Inflation: official overview",
+        "organization": "Reserve Bank of India",
+        "type": "Official source"
+      },
+      {
+        "id": "ref-1-2",
+        "title": "Background and key concepts",
+        "organization": "Public records and research",
+        "type": "Research"
+      }
+    ],
+    "relatedIds": ["knapp-3", "knapp-7"],
+    "quiz": [
+      {
+        "id": "q-1-1",
+        "question": "Which approach best explains Inflation?",
+        "options": [
+          "Connect its purpose, rules and effects",
+          "Focus on one headline",
+          "Assume it never changes",
+          "Ignore who is involved"
+        ],
+        "correctIndex": 0,
+        "explanation": "Understanding Inflation means connecting its core idea to its context and effects.",
+        "sectionKey": "what"
+      },
+      {
+        "id": "q-1-2",
+        "question": "Why look at who is involved?",
+        "options": [
+          "It makes the topic shorter",
+          "Institutions and people shape outcomes",
+          "It replaces evidence",
+          "It removes uncertainty"
+        ],
+        "correctIndex": 1,
+        "explanation": "The people and institutions involved help explain decisions and outcomes.",
+        "sectionKey": "who"
+      }
+    ],
+    "variants": {
+      "quick": [
+        {
+          "key": "what",
+          "title": "What is it?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Inflation is a sustained rise in the overall price level, reducing what money can buy. India’s headline target uses the Consumer Price Index."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Inflation is to connect its purpose with its real-world effects."
+            }
+          ]
+        },
+        {
+          "key": "why",
+          "title": "Why does it matter?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "It affects purchasing power, budgets, business costs and savings; different households experience it differently."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Inflation is to connect its purpose with its real-world effects."
+            }
+          ]
+        },
+        {
+          "key": "when",
+          "title": "When does it happen?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The National Statistical Office releases CPI inflation monthly. Food and fuel can move sharply."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Inflation is to connect its purpose with its real-world effects."
+            }
+          ]
+        },
+        {
+          "key": "where",
+          "title": "Where does it apply?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "India’s CPI combines rural and urban prices, while wholesale indices measure a different stage of the supply chain."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Inflation is to connect its purpose with its real-world effects."
+            }
+          ]
+        },
+        {
+          "key": "who",
+          "title": "Who is involved?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The NSO compiles price data; the RBI uses CPI inflation in monetary policy; households and firms respond to price changes."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Inflation is to connect its purpose with its real-world effects."
+            }
+          ]
+        },
+        {
+          "key": "how",
+          "title": "How does it work?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Statisticians track a weighted basket of goods and services and compare the index over time."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Inflation is to connect its purpose with its real-world effects."
+            }
+          ]
+        }
+      ],
+      "deep": [
+        {
+          "key": "what",
+          "title": "What is it?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Inflation is a sustained rise in the overall price level, reducing what money can buy. India’s headline target uses the Consumer Price Index."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Inflation is to connect its purpose with its real-world effects."
+            },
+            {
+              "type": "bulletList",
+              "items": [
+                "The essential terms and context around Inflation",
+                "Institutions and people involved",
+                "What to watch for as this subject changes"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Inflation is a sustained rise in the overall price level, reducing what money can buy. India’s headline target uses the Consumer Price Index."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Inflation is to connect its purpose with its real-world effects."
+            }
+          ]
+        },
+        {
+          "key": "why",
+          "title": "Why does it matter?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "It affects purchasing power, budgets, business costs and savings; different households experience it differently."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Inflation is to connect its purpose with its real-world effects."
+            },
+            {
+              "type": "bulletList",
+              "items": [
+                "The essential terms and context around Inflation",
+                "Institutions and people involved",
+                "What to watch for as this subject changes"
+              ]
+            },
+            {
+              "type": "causeEffect",
+              "causes": ["Needs change", "Choices are made"],
+              "effects": ["New outcomes", "Further questions"]
+            },
+            {
+              "type": "paragraph",
+              "text": "It affects purchasing power, budgets, business costs and savings; different households experience it differently."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Inflation is to connect its purpose with its real-world effects."
+            }
+          ]
+        },
+        {
+          "key": "when",
+          "title": "When does it happen?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The National Statistical Office releases CPI inflation monthly. Food and fuel can move sharply."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Inflation is to connect its purpose with its real-world effects."
+            },
+            {
+              "type": "bulletList",
+              "items": [
+                "The essential terms and context around Inflation",
+                "Institutions and people involved",
+                "What to watch for as this subject changes"
+              ]
+            },
+            {
+              "type": "timeline",
+              "events": [
+                {
+                  "date": "Background",
+                  "text": "The context for Inflation develops."
+                },
+                {
+                  "date": "Today",
+                  "text": "Current practice and debate continue."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "The National Statistical Office releases CPI inflation monthly. Food and fuel can move sharply."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Inflation is to connect its purpose with its real-world effects."
+            }
+          ]
+        },
+        {
+          "key": "where",
+          "title": "Where does it apply?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "India’s CPI combines rural and urban prices, while wholesale indices measure a different stage of the supply chain."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Inflation is to connect its purpose with its real-world effects."
+            },
+            {
+              "type": "bulletList",
+              "items": [
+                "The essential terms and context around Inflation",
+                "Institutions and people involved",
+                "What to watch for as this subject changes"
+              ]
+            },
+            {
+              "type": "map",
+              "label": "Where Inflation applies"
+            },
+            {
+              "type": "paragraph",
+              "text": "India’s CPI combines rural and urban prices, while wholesale indices measure a different stage of the supply chain."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Inflation is to connect its purpose with its real-world effects."
+            }
+          ]
+        },
+        {
+          "key": "who",
+          "title": "Who is involved?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The NSO compiles price data; the RBI uses CPI inflation in monetary policy; households and firms respond to price changes."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Inflation is to connect its purpose with its real-world effects."
+            },
+            {
+              "type": "bulletList",
+              "items": [
+                "The essential terms and context around Inflation",
+                "Institutions and people involved",
+                "What to watch for as this subject changes"
+              ]
+            },
+            {
+              "type": "stakeholders",
+              "people": [
+                {
+                  "name": "Public institutions",
+                  "role": "Decision makers",
+                  "description": "Set rules and coordinate implementation."
+                },
+                {
+                  "name": "People and communities",
+                  "role": "Participants",
+                  "description": "Experience outcomes and shape debate."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "The NSO compiles price data; the RBI uses CPI inflation in monetary policy; households and firms respond to price changes."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Inflation is to connect its purpose with its real-world effects."
+            }
+          ]
+        },
+        {
+          "key": "how",
+          "title": "How does it work?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Statisticians track a weighted basket of goods and services and compare the index over time."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Inflation is to connect its purpose with its real-world effects."
+            },
+            {
+              "type": "bulletList",
+              "items": [
+                "The essential terms and context around Inflation",
+                "Institutions and people involved",
+                "What to watch for as this subject changes"
+              ]
+            },
+            {
+              "type": "process",
+              "steps": [
+                "Set the rules",
+                "Make a decision",
+                "Put it into practice",
+                "Review the result"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Statisticians track a weighted basket of goods and services and compare the index over time."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Inflation is to connect its purpose with its real-world effects."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "knapp-3",
+    "title": "Goods and Services Tax",
+    "intro": "A guide to India’s destination-based indirect tax on goods and services.",
+    "categoryId": "economy",
+    "category": "Economy & Finance",
+    "depth": "complete",
+    "minutes": "2–3 min",
+    "publishedAt": "Updated recently",
+    "isPremium": false,
+    "keyConcepts": ["Goods", "How it works", "Key institutions"],
+    "sections": [
+      {
+        "key": "what",
+        "title": "What is it?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "GST is a destination-based indirect tax on most supplies of goods and services in India; it began on 1 July 2017."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Goods and Services Tax is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Goods and Services Tax",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "why",
+        "title": "Why does it matter?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Input tax credit is intended to reduce tax-on-tax, though exemptions and multiple rates remain."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Goods and Services Tax is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Goods and Services Tax",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "causeEffect",
+            "causes": ["Needs change", "Choices are made"],
+            "effects": ["New outcomes", "Further questions"]
+          }
+        ]
+      },
+      {
+        "key": "when",
+        "title": "When does it happen?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Liability generally arises at the time of supply, with returns and payments due on statutory schedules."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Goods and Services Tax is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Goods and Services Tax",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "timeline",
+            "events": [
+              {
+                "date": "Background",
+                "text": "The context for Goods and Services Tax develops."
+              },
+              {
+                "date": "Today",
+                "text": "Current practice and debate continue."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "where",
+        "title": "Where does it apply?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "CGST and SGST or UTGST generally apply within a state; IGST generally applies between states."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Goods and Services Tax is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Goods and Services Tax",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "map",
+            "label": "Where Goods and Services Tax applies"
+          }
+        ]
+      },
+      {
+        "key": "who",
+        "title": "Who is involved?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "The GST Council recommends measures; central and state tax authorities administer the law."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Goods and Services Tax is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Goods and Services Tax",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "stakeholders",
+            "people": [
+              {
+                "name": "Public institutions",
+                "role": "Decision makers",
+                "description": "Set rules and coordinate implementation."
+              },
+              {
+                "name": "People and communities",
+                "role": "Participants",
+                "description": "Experience outcomes and shape debate."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "how",
+        "title": "How does it work?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Businesses charge tax on sales and may claim eligible credit for tax paid on inputs, subject to conditions."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Goods and Services Tax is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Goods and Services Tax",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "process",
+            "steps": [
+              "Set the rules",
+              "Make a decision",
+              "Put it into practice",
+              "Review the result"
+            ]
+          }
+        ]
+      }
+    ],
+    "references": [
+      {
+        "id": "ref-2-1",
+        "title": "Goods and Services Tax: official overview",
+        "organization": "Reserve Bank of India",
+        "type": "Official source"
+      },
+      {
+        "id": "ref-2-2",
+        "title": "Background and key concepts",
+        "organization": "Public records and research",
+        "type": "Research"
+      }
+    ],
+    "relatedIds": ["knapp-4", "knapp-8"],
+    "quiz": [
+      {
+        "id": "q-2-1",
+        "question": "Which approach best explains Goods and Services Tax?",
+        "options": [
+          "Connect its purpose, rules and effects",
+          "Focus on one headline",
+          "Assume it never changes",
+          "Ignore who is involved"
+        ],
+        "correctIndex": 0,
+        "explanation": "Understanding Goods and Services Tax means connecting its core idea to its context and effects.",
+        "sectionKey": "what"
+      },
+      {
+        "id": "q-2-2",
+        "question": "Why look at who is involved?",
+        "options": [
+          "It makes the topic shorter",
+          "Institutions and people shape outcomes",
+          "It replaces evidence",
+          "It removes uncertainty"
+        ],
+        "correctIndex": 1,
+        "explanation": "The people and institutions involved help explain decisions and outcomes.",
+        "sectionKey": "who"
+      }
+    ],
+    "variants": {
+      "quick": [
+        {
+          "key": "what",
+          "title": "What is it?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "GST is a destination-based indirect tax on most supplies of goods and services in India; it began on 1 July 2017."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Goods and Services Tax is to connect its purpose with its real-world effects."
+            }
+          ]
+        },
+        {
+          "key": "why",
+          "title": "Why does it matter?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Input tax credit is intended to reduce tax-on-tax, though exemptions and multiple rates remain."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Goods and Services Tax is to connect its purpose with its real-world effects."
+            }
+          ]
+        },
+        {
+          "key": "when",
+          "title": "When does it happen?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Liability generally arises at the time of supply, with returns and payments due on statutory schedules."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Goods and Services Tax is to connect its purpose with its real-world effects."
+            }
+          ]
+        },
+        {
+          "key": "where",
+          "title": "Where does it apply?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "CGST and SGST or UTGST generally apply within a state; IGST generally applies between states."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Goods and Services Tax is to connect its purpose with its real-world effects."
+            }
+          ]
+        },
+        {
+          "key": "who",
+          "title": "Who is involved?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The GST Council recommends measures; central and state tax authorities administer the law."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Goods and Services Tax is to connect its purpose with its real-world effects."
+            }
+          ]
+        },
+        {
+          "key": "how",
+          "title": "How does it work?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Businesses charge tax on sales and may claim eligible credit for tax paid on inputs, subject to conditions."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Goods and Services Tax is to connect its purpose with its real-world effects."
+            }
+          ]
+        }
+      ],
+      "deep": [
+        {
+          "key": "what",
+          "title": "What is it?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "GST is a destination-based indirect tax on most supplies of goods and services in India; it began on 1 July 2017."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Goods and Services Tax is to connect its purpose with its real-world effects."
+            },
+            {
+              "type": "bulletList",
+              "items": [
+                "The essential terms and context around Goods and Services Tax",
+                "Institutions and people involved",
+                "What to watch for as this subject changes"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "GST is a destination-based indirect tax on most supplies of goods and services in India; it began on 1 July 2017."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Goods and Services Tax is to connect its purpose with its real-world effects."
+            }
+          ]
+        },
+        {
+          "key": "why",
+          "title": "Why does it matter?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Input tax credit is intended to reduce tax-on-tax, though exemptions and multiple rates remain."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Goods and Services Tax is to connect its purpose with its real-world effects."
+            },
+            {
+              "type": "bulletList",
+              "items": [
+                "The essential terms and context around Goods and Services Tax",
+                "Institutions and people involved",
+                "What to watch for as this subject changes"
+              ]
+            },
+            {
+              "type": "causeEffect",
+              "causes": ["Needs change", "Choices are made"],
+              "effects": ["New outcomes", "Further questions"]
+            },
+            {
+              "type": "paragraph",
+              "text": "Input tax credit is intended to reduce tax-on-tax, though exemptions and multiple rates remain."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Goods and Services Tax is to connect its purpose with its real-world effects."
+            }
+          ]
+        },
+        {
+          "key": "when",
+          "title": "When does it happen?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Liability generally arises at the time of supply, with returns and payments due on statutory schedules."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Goods and Services Tax is to connect its purpose with its real-world effects."
+            },
+            {
+              "type": "bulletList",
+              "items": [
+                "The essential terms and context around Goods and Services Tax",
+                "Institutions and people involved",
+                "What to watch for as this subject changes"
+              ]
+            },
+            {
+              "type": "timeline",
+              "events": [
+                {
+                  "date": "Background",
+                  "text": "The context for Goods and Services Tax develops."
+                },
+                {
+                  "date": "Today",
+                  "text": "Current practice and debate continue."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Liability generally arises at the time of supply, with returns and payments due on statutory schedules."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Goods and Services Tax is to connect its purpose with its real-world effects."
+            }
+          ]
+        },
+        {
+          "key": "where",
+          "title": "Where does it apply?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "CGST and SGST or UTGST generally apply within a state; IGST generally applies between states."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Goods and Services Tax is to connect its purpose with its real-world effects."
+            },
+            {
+              "type": "bulletList",
+              "items": [
+                "The essential terms and context around Goods and Services Tax",
+                "Institutions and people involved",
+                "What to watch for as this subject changes"
+              ]
+            },
+            {
+              "type": "map",
+              "label": "Where Goods and Services Tax applies"
+            },
+            {
+              "type": "paragraph",
+              "text": "CGST and SGST or UTGST generally apply within a state; IGST generally applies between states."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Goods and Services Tax is to connect its purpose with its real-world effects."
+            }
+          ]
+        },
+        {
+          "key": "who",
+          "title": "Who is involved?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The GST Council recommends measures; central and state tax authorities administer the law."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Goods and Services Tax is to connect its purpose with its real-world effects."
+            },
+            {
+              "type": "bulletList",
+              "items": [
+                "The essential terms and context around Goods and Services Tax",
+                "Institutions and people involved",
+                "What to watch for as this subject changes"
+              ]
+            },
+            {
+              "type": "stakeholders",
+              "people": [
+                {
+                  "name": "Public institutions",
+                  "role": "Decision makers",
+                  "description": "Set rules and coordinate implementation."
+                },
+                {
+                  "name": "People and communities",
+                  "role": "Participants",
+                  "description": "Experience outcomes and shape debate."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "The GST Council recommends measures; central and state tax authorities administer the law."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Goods and Services Tax is to connect its purpose with its real-world effects."
+            }
+          ]
+        },
+        {
+          "key": "how",
+          "title": "How does it work?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Businesses charge tax on sales and may claim eligible credit for tax paid on inputs, subject to conditions."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Goods and Services Tax is to connect its purpose with its real-world effects."
+            },
+            {
+              "type": "bulletList",
+              "items": [
+                "The essential terms and context around Goods and Services Tax",
+                "Institutions and people involved",
+                "What to watch for as this subject changes"
+              ]
+            },
+            {
+              "type": "process",
+              "steps": [
+                "Set the rules",
+                "Make a decision",
+                "Put it into practice",
+                "Review the result"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Businesses charge tax on sales and may claim eligible credit for tax paid on inputs, subject to conditions."
+            },
+            {
+              "type": "callout",
+              "label": "fact",
+              "text": "A useful way to understand Goods and Services Tax is to connect its purpose with its real-world effects."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "knapp-4",
+    "title": "How UPI Works",
+    "intro": "How India’s instant bank-to-bank payment system moves money.",
+    "categoryId": "business",
+    "category": "Business & Entrepreneurship",
+    "depth": "complete",
+    "minutes": "5–8 min",
+    "publishedAt": "Updated recently",
+    "isPremium": false,
+    "keyConcepts": ["How", "How it works", "Key institutions"],
+    "sections": [
+      {
+        "key": "what",
+        "title": "What is it?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "UPI is an instant payment system operated by NPCI that routes bank-to-bank payments through supported apps."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand How UPI Works is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around How UPI Works",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "why",
+        "title": "Why does it matter?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Interoperability lets people pay across apps without entering bank details for every recipient."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand How UPI Works is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around How UPI Works",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "causeEffect",
+            "causes": ["Needs change", "Choices are made"],
+            "effects": ["New outcomes", "Further questions"]
+          }
+        ]
+      },
+      {
+        "key": "when",
+        "title": "When does it happen?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A transfer starts when the payer checks the details and confirms it. Bank or network availability can affect status."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand How UPI Works is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around How UPI Works",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "timeline",
+            "events": [
+              {
+                "date": "Background",
+                "text": "The context for How UPI Works develops."
+              },
+              {
+                "date": "Today",
+                "text": "Current practice and debate continue."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "where",
+        "title": "Where does it apply?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "UPI connects participating Indian bank accounts and supported payment apps."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand How UPI Works is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around How UPI Works",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "map",
+            "label": "Where How UPI Works applies"
+          }
+        ]
+      },
+      {
+        "key": "who",
+        "title": "Who is involved?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "The payer, payee, their banks, payment providers and NPCI each handle part of the transaction."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand How UPI Works is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around How UPI Works",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "stakeholders",
+            "people": [
+              {
+                "name": "Public institutions",
+                "role": "Decision makers",
+                "description": "Set rules and coordinate implementation."
+              },
+              {
+                "name": "People and communities",
+                "role": "Participants",
+                "description": "Experience outcomes and shape debate."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "how",
+        "title": "How does it work?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "The payer authorizes a debit with their UPI PIN; banks route the request and return its status. Never share the PIN to receive money."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand How UPI Works is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around How UPI Works",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "process",
+            "steps": [
+              "Set the rules",
+              "Make a decision",
+              "Put it into practice",
+              "Review the result"
+            ]
+          }
+        ]
+      }
+    ],
+    "references": [
+      {
+        "id": "ref-3-1",
+        "title": "How UPI Works: official overview",
+        "organization": "Government of India",
+        "type": "Official source"
+      },
+      {
+        "id": "ref-3-2",
+        "title": "Background and key concepts",
+        "organization": "Public records and research",
+        "type": "Research"
+      }
+    ],
+    "relatedIds": ["knapp-5", "knapp-9"],
+    "quiz": [
+      {
+        "id": "q-3-1",
+        "question": "Which approach best explains How UPI Works?",
+        "options": [
+          "Connect its purpose, rules and effects",
+          "Focus on one headline",
+          "Assume it never changes",
+          "Ignore who is involved"
+        ],
+        "correctIndex": 0,
+        "explanation": "Understanding How UPI Works means connecting its core idea to its context and effects.",
+        "sectionKey": "what"
+      },
+      {
+        "id": "q-3-2",
+        "question": "Why look at who is involved?",
+        "options": [
+          "It makes the topic shorter",
+          "Institutions and people shape outcomes",
+          "It replaces evidence",
+          "It removes uncertainty"
+        ],
+        "correctIndex": 1,
+        "explanation": "The people and institutions involved help explain decisions and outcomes.",
+        "sectionKey": "who"
+      }
+    ]
+  },
+  {
+    "id": "knapp-5",
+    "title": "Fundamental Rights",
+    "intro": "The enforceable rights in Part III of the Indian Constitution.",
+    "categoryId": "law",
+    "category": "Law & Constitution",
+    "depth": "complete",
+    "minutes": "2–3 min",
+    "publishedAt": "Updated recently",
+    "isPremium": false,
+    "keyConcepts": ["Fundamental", "How it works", "Key institutions"],
+    "sections": [
+      {
+        "key": "what",
+        "title": "What is it?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Fundamental Rights are enforceable rights in Part III, Articles 12–35, of the Constitution of India."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Fundamental Rights is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Fundamental Rights",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "why",
+        "title": "Why does it matter?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "They constrain public power and protect liberty, equality and dignity, subject to article-specific limits."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Fundamental Rights is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Fundamental Rights",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "causeEffect",
+            "causes": ["Needs change", "Choices are made"],
+            "effects": ["New outcomes", "Further questions"]
+          }
+        ]
+      },
+      {
+        "key": "when",
+        "title": "When does it happen?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Part III has applied since the Constitution came into force on 26 January 1950."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Fundamental Rights is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Fundamental Rights",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "timeline",
+            "events": [
+              {
+                "date": "Background",
+                "text": "The context for Fundamental Rights develops."
+              },
+              {
+                "date": "Today",
+                "text": "Current practice and debate continue."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "where",
+        "title": "Where does it apply?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Article 32 allows petitions to the Supreme Court; High Courts may issue writs under Article 226."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Fundamental Rights is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Fundamental Rights",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "map",
+            "label": "Where Fundamental Rights applies"
+          }
+        ]
+      },
+      {
+        "key": "who",
+        "title": "Who is involved?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Article 12 defines the State for Part III. Some rights protect all persons; others are limited to citizens."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Fundamental Rights is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Fundamental Rights",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "stakeholders",
+            "people": [
+              {
+                "name": "Public institutions",
+                "role": "Decision makers",
+                "description": "Set rules and coordinate implementation."
+              },
+              {
+                "name": "People and communities",
+                "role": "Participants",
+                "description": "Experience outcomes and shape debate."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "how",
+        "title": "How does it work?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A court assesses the right, public action, evidence, jurisdiction and any permitted restrictions."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Fundamental Rights is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Fundamental Rights",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "process",
+            "steps": [
+              "Set the rules",
+              "Make a decision",
+              "Put it into practice",
+              "Review the result"
+            ]
+          }
+        ]
+      }
+    ],
+    "references": [
+      {
+        "id": "ref-4-1",
+        "title": "Fundamental Rights: official overview",
+        "organization": "Government of India",
+        "type": "Official source"
+      },
+      {
+        "id": "ref-4-2",
+        "title": "Background and key concepts",
+        "organization": "Public records and research",
+        "type": "Research"
+      }
+    ],
+    "relatedIds": ["knapp-6", "knapp-10"],
+    "quiz": [
+      {
+        "id": "q-4-1",
+        "question": "Which approach best explains Fundamental Rights?",
+        "options": [
+          "Connect its purpose, rules and effects",
+          "Focus on one headline",
+          "Assume it never changes",
+          "Ignore who is involved"
+        ],
+        "correctIndex": 0,
+        "explanation": "Understanding Fundamental Rights means connecting its core idea to its context and effects.",
+        "sectionKey": "what"
+      },
+      {
+        "id": "q-4-2",
+        "question": "Why look at who is involved?",
+        "options": [
+          "It makes the topic shorter",
+          "Institutions and people shape outcomes",
+          "It replaces evidence",
+          "It removes uncertainty"
+        ],
+        "correctIndex": 1,
+        "explanation": "The people and institutions involved help explain decisions and outcomes.",
+        "sectionKey": "who"
+      }
+    ]
+  },
+  {
+    "id": "knapp-6",
+    "title": "Large Language Models",
+    "intro": "How language models learn patterns and generate text.",
+    "categoryId": "science",
+    "category": "Science & Technology",
+    "depth": "complete",
+    "minutes": "5–8 min",
+    "publishedAt": "Updated recently",
+    "isPremium": true,
+    "keyConcepts": ["Large", "How it works", "Key institutions"],
+    "sections": [
+      {
+        "key": "what",
+        "title": "What is it?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A large language model learns patterns from data to predict and generate sequences of tokens; many use Transformer architectures."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Large Language Models is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Large Language Models",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "why",
+        "title": "Why does it matter?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Models can help with drafting and summarisation but can produce plausible errors and reflect data gaps."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Large Language Models is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Large Language Models",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "causeEffect",
+            "causes": ["Needs change", "Choices are made"],
+            "effects": ["New outcomes", "Further questions"]
+          }
+        ]
+      },
+      {
+        "key": "when",
+        "title": "When does it happen?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A model generates a response when an application sends a prompt and context; outputs vary by model and settings."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Large Language Models is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Large Language Models",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "timeline",
+            "events": [
+              {
+                "date": "Background",
+                "text": "The context for Large Language Models develops."
+              },
+              {
+                "date": "Today",
+                "text": "Current practice and debate continue."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "where",
+        "title": "Where does it apply?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Models run in data centres, on devices or through hosted APIs; applications may add retrieval and safety checks."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Large Language Models is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Large Language Models",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "map",
+            "label": "Where Large Language Models applies"
+          }
+        ]
+      },
+      {
+        "key": "who",
+        "title": "Who is involved?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Developers train models, product teams set behavior, and users and organizations decide how outputs are used."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Large Language Models is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Large Language Models",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "stakeholders",
+            "people": [
+              {
+                "name": "Public institutions",
+                "role": "Decision makers",
+                "description": "Set rules and coordinate implementation."
+              },
+              {
+                "name": "People and communities",
+                "role": "Participants",
+                "description": "Experience outcomes and shape debate."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "how",
+        "title": "How does it work?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Training adjusts parameters to predict tokens; at use time, the model generates a response token by token."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Large Language Models is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Large Language Models",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "process",
+            "steps": [
+              "Set the rules",
+              "Make a decision",
+              "Put it into practice",
+              "Review the result"
+            ]
+          }
+        ]
+      }
+    ],
+    "references": [
+      {
+        "id": "ref-5-1",
+        "title": "Large Language Models: official overview",
+        "organization": "Government of India",
+        "type": "Official source"
+      },
+      {
+        "id": "ref-5-2",
+        "title": "Background and key concepts",
+        "organization": "Public records and research",
+        "type": "Research"
+      }
+    ],
+    "relatedIds": ["knapp-7", "knapp-11"],
+    "quiz": [
+      {
+        "id": "q-5-1",
+        "question": "Which approach best explains Large Language Models?",
+        "options": [
+          "Connect its purpose, rules and effects",
+          "Focus on one headline",
+          "Assume it never changes",
+          "Ignore who is involved"
+        ],
+        "correctIndex": 0,
+        "explanation": "Understanding Large Language Models means connecting its core idea to its context and effects.",
+        "sectionKey": "what"
+      },
+      {
+        "id": "q-5-2",
+        "question": "Why look at who is involved?",
+        "options": [
+          "It makes the topic shorter",
+          "Institutions and people shape outcomes",
+          "It replaces evidence",
+          "It removes uncertainty"
+        ],
+        "correctIndex": 1,
+        "explanation": "The people and institutions involved help explain decisions and outcomes.",
+        "sectionKey": "who"
+      }
+    ]
+  },
+  {
+    "id": "knapp-7",
+    "title": "Parliamentary Democracy",
+    "intro": "How elected representatives make laws and hold government accountable.",
+    "categoryId": "politics",
+    "category": "Politics & Governance",
+    "depth": "complete",
+    "minutes": "2–3 min",
+    "publishedAt": "Updated recently",
+    "isPremium": false,
+    "keyConcepts": ["Parliamentary", "How it works", "Key institutions"],
+    "sections": [
+      {
+        "key": "what",
+        "title": "What is it?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Parliamentary Democracy is shaped by institutions, people and rules in politics & governance. Understanding its purpose and context helps explain how it affects everyday decisions."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Parliamentary Democracy is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Parliamentary Democracy",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "why",
+        "title": "Why does it matter?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Parliamentary Democracy is shaped by institutions, people and rules in politics & governance. Understanding its purpose and context helps explain how it affects everyday decisions."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Parliamentary Democracy is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Parliamentary Democracy",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "causeEffect",
+            "causes": ["Needs change", "Choices are made"],
+            "effects": ["New outcomes", "Further questions"]
+          }
+        ]
+      },
+      {
+        "key": "when",
+        "title": "When does it happen?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Parliamentary Democracy is shaped by institutions, people and rules in politics & governance. Understanding its purpose and context helps explain how it affects everyday decisions."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Parliamentary Democracy is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Parliamentary Democracy",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "timeline",
+            "events": [
+              {
+                "date": "Background",
+                "text": "The context for Parliamentary Democracy develops."
+              },
+              {
+                "date": "Today",
+                "text": "Current practice and debate continue."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "where",
+        "title": "Where does it apply?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Parliamentary Democracy is shaped by institutions, people and rules in politics & governance. Understanding its purpose and context helps explain how it affects everyday decisions."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Parliamentary Democracy is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Parliamentary Democracy",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "map",
+            "label": "Where Parliamentary Democracy applies"
+          }
+        ]
+      },
+      {
+        "key": "who",
+        "title": "Who is involved?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Parliamentary Democracy is shaped by institutions, people and rules in politics & governance. Understanding its purpose and context helps explain how it affects everyday decisions."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Parliamentary Democracy is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Parliamentary Democracy",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "stakeholders",
+            "people": [
+              {
+                "name": "Public institutions",
+                "role": "Decision makers",
+                "description": "Set rules and coordinate implementation."
+              },
+              {
+                "name": "People and communities",
+                "role": "Participants",
+                "description": "Experience outcomes and shape debate."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "how",
+        "title": "How does it work?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Parliamentary Democracy is shaped by institutions, people and rules in politics & governance. Understanding its purpose and context helps explain how it affects everyday decisions."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Parliamentary Democracy is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Parliamentary Democracy",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "process",
+            "steps": [
+              "Set the rules",
+              "Make a decision",
+              "Put it into practice",
+              "Review the result"
+            ]
+          }
+        ]
+      }
+    ],
+    "references": [
+      {
+        "id": "ref-6-1",
+        "title": "Parliamentary Democracy: official overview",
+        "organization": "Government of India",
+        "type": "Official source"
+      },
+      {
+        "id": "ref-6-2",
+        "title": "Background and key concepts",
+        "organization": "Public records and research",
+        "type": "Research"
+      }
+    ],
+    "relatedIds": ["knapp-8", "knapp-12"],
+    "quiz": [
+      {
+        "id": "q-6-1",
+        "question": "Which approach best explains Parliamentary Democracy?",
+        "options": [
+          "Connect its purpose, rules and effects",
+          "Focus on one headline",
+          "Assume it never changes",
+          "Ignore who is involved"
+        ],
+        "correctIndex": 0,
+        "explanation": "Understanding Parliamentary Democracy means connecting its core idea to its context and effects.",
+        "sectionKey": "what"
+      },
+      {
+        "id": "q-6-2",
+        "question": "Why look at who is involved?",
+        "options": [
+          "It makes the topic shorter",
+          "Institutions and people shape outcomes",
+          "It replaces evidence",
+          "It removes uncertainty"
+        ],
+        "correctIndex": 1,
+        "explanation": "The people and institutions involved help explain decisions and outcomes.",
+        "sectionKey": "who"
+      }
+    ]
+  },
+  {
+    "id": "knapp-8",
+    "title": "Fiscal Deficit",
+    "intro": "What it means when government spending exceeds its receipts.",
+    "categoryId": "economy",
+    "category": "Economy & Finance",
+    "depth": "complete",
+    "minutes": "5–8 min",
+    "publishedAt": "Updated recently",
+    "isPremium": false,
+    "keyConcepts": ["Fiscal", "How it works", "Key institutions"],
+    "sections": [
+      {
+        "key": "what",
+        "title": "What is it?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Fiscal Deficit is shaped by institutions, people and rules in economy & finance. Understanding its purpose and context helps explain how it affects everyday decisions."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Fiscal Deficit is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Fiscal Deficit",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "why",
+        "title": "Why does it matter?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Fiscal Deficit is shaped by institutions, people and rules in economy & finance. Understanding its purpose and context helps explain how it affects everyday decisions."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Fiscal Deficit is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Fiscal Deficit",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "causeEffect",
+            "causes": ["Needs change", "Choices are made"],
+            "effects": ["New outcomes", "Further questions"]
+          }
+        ]
+      },
+      {
+        "key": "when",
+        "title": "When does it happen?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Fiscal Deficit is shaped by institutions, people and rules in economy & finance. Understanding its purpose and context helps explain how it affects everyday decisions."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Fiscal Deficit is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Fiscal Deficit",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "timeline",
+            "events": [
+              {
+                "date": "Background",
+                "text": "The context for Fiscal Deficit develops."
+              },
+              {
+                "date": "Today",
+                "text": "Current practice and debate continue."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "where",
+        "title": "Where does it apply?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Fiscal Deficit is shaped by institutions, people and rules in economy & finance. Understanding its purpose and context helps explain how it affects everyday decisions."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Fiscal Deficit is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Fiscal Deficit",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "map",
+            "label": "Where Fiscal Deficit applies"
+          }
+        ]
+      },
+      {
+        "key": "who",
+        "title": "Who is involved?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Fiscal Deficit is shaped by institutions, people and rules in economy & finance. Understanding its purpose and context helps explain how it affects everyday decisions."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Fiscal Deficit is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Fiscal Deficit",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "stakeholders",
+            "people": [
+              {
+                "name": "Public institutions",
+                "role": "Decision makers",
+                "description": "Set rules and coordinate implementation."
+              },
+              {
+                "name": "People and communities",
+                "role": "Participants",
+                "description": "Experience outcomes and shape debate."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "how",
+        "title": "How does it work?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Fiscal Deficit is shaped by institutions, people and rules in economy & finance. Understanding its purpose and context helps explain how it affects everyday decisions."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Fiscal Deficit is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Fiscal Deficit",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "process",
+            "steps": [
+              "Set the rules",
+              "Make a decision",
+              "Put it into practice",
+              "Review the result"
+            ]
+          }
+        ]
+      }
+    ],
+    "references": [
+      {
+        "id": "ref-7-1",
+        "title": "Fiscal Deficit: official overview",
+        "organization": "Reserve Bank of India",
+        "type": "Official source"
+      },
+      {
+        "id": "ref-7-2",
+        "title": "Background and key concepts",
+        "organization": "Public records and research",
+        "type": "Research"
+      }
+    ],
+    "relatedIds": ["knapp-9", "knapp-1"],
+    "quiz": [
+      {
+        "id": "q-7-1",
+        "question": "Which approach best explains Fiscal Deficit?",
+        "options": [
+          "Connect its purpose, rules and effects",
+          "Focus on one headline",
+          "Assume it never changes",
+          "Ignore who is involved"
+        ],
+        "correctIndex": 0,
+        "explanation": "Understanding Fiscal Deficit means connecting its core idea to its context and effects.",
+        "sectionKey": "what"
+      },
+      {
+        "id": "q-7-2",
+        "question": "Why look at who is involved?",
+        "options": [
+          "It makes the topic shorter",
+          "Institutions and people shape outcomes",
+          "It replaces evidence",
+          "It removes uncertainty"
+        ],
+        "correctIndex": 1,
+        "explanation": "The people and institutions involved help explain decisions and outcomes.",
+        "sectionKey": "who"
+      }
+    ]
+  },
+  {
+    "id": "knapp-9",
+    "title": "Starting a Business",
+    "intro": "The steps involved in turning an idea into an operating venture.",
+    "categoryId": "business",
+    "category": "Business & Entrepreneurship",
+    "depth": "complete",
+    "minutes": "2–3 min",
+    "publishedAt": "Updated recently",
+    "isPremium": false,
+    "keyConcepts": ["Starting", "How it works", "Key institutions"],
+    "sections": [
+      {
+        "key": "what",
+        "title": "What is it?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Starting a Business is shaped by institutions, people and rules in business & entrepreneurship. Understanding its purpose and context helps explain how it affects everyday decisions."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Starting a Business is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Starting a Business",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "why",
+        "title": "Why does it matter?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Starting a Business is shaped by institutions, people and rules in business & entrepreneurship. Understanding its purpose and context helps explain how it affects everyday decisions."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Starting a Business is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Starting a Business",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "causeEffect",
+            "causes": ["Needs change", "Choices are made"],
+            "effects": ["New outcomes", "Further questions"]
+          }
+        ]
+      },
+      {
+        "key": "when",
+        "title": "When does it happen?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Starting a Business is shaped by institutions, people and rules in business & entrepreneurship. Understanding its purpose and context helps explain how it affects everyday decisions."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Starting a Business is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Starting a Business",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "timeline",
+            "events": [
+              {
+                "date": "Background",
+                "text": "The context for Starting a Business develops."
+              },
+              {
+                "date": "Today",
+                "text": "Current practice and debate continue."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "where",
+        "title": "Where does it apply?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Starting a Business is shaped by institutions, people and rules in business & entrepreneurship. Understanding its purpose and context helps explain how it affects everyday decisions."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Starting a Business is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Starting a Business",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "map",
+            "label": "Where Starting a Business applies"
+          }
+        ]
+      },
+      {
+        "key": "who",
+        "title": "Who is involved?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Starting a Business is shaped by institutions, people and rules in business & entrepreneurship. Understanding its purpose and context helps explain how it affects everyday decisions."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Starting a Business is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Starting a Business",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "stakeholders",
+            "people": [
+              {
+                "name": "Public institutions",
+                "role": "Decision makers",
+                "description": "Set rules and coordinate implementation."
+              },
+              {
+                "name": "People and communities",
+                "role": "Participants",
+                "description": "Experience outcomes and shape debate."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "how",
+        "title": "How does it work?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Starting a Business is shaped by institutions, people and rules in business & entrepreneurship. Understanding its purpose and context helps explain how it affects everyday decisions."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Starting a Business is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Starting a Business",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "process",
+            "steps": [
+              "Set the rules",
+              "Make a decision",
+              "Put it into practice",
+              "Review the result"
+            ]
+          }
+        ]
+      }
+    ],
+    "references": [
+      {
+        "id": "ref-8-1",
+        "title": "Starting a Business: official overview",
+        "organization": "Government of India",
+        "type": "Official source"
+      },
+      {
+        "id": "ref-8-2",
+        "title": "Background and key concepts",
+        "organization": "Public records and research",
+        "type": "Research"
+      }
+    ],
+    "relatedIds": ["knapp-10", "knapp-2"],
+    "quiz": [
+      {
+        "id": "q-8-1",
+        "question": "Which approach best explains Starting a Business?",
+        "options": [
+          "Connect its purpose, rules and effects",
+          "Focus on one headline",
+          "Assume it never changes",
+          "Ignore who is involved"
+        ],
+        "correctIndex": 0,
+        "explanation": "Understanding Starting a Business means connecting its core idea to its context and effects.",
+        "sectionKey": "what"
+      },
+      {
+        "id": "q-8-2",
+        "question": "Why look at who is involved?",
+        "options": [
+          "It makes the topic shorter",
+          "Institutions and people shape outcomes",
+          "It replaces evidence",
+          "It removes uncertainty"
+        ],
+        "correctIndex": 1,
+        "explanation": "The people and institutions involved help explain decisions and outcomes.",
+        "sectionKey": "who"
+      }
+    ]
+  },
+  {
+    "id": "knapp-10",
+    "title": "Climate Change",
+    "intro": "The causes and effects of long-term shifts in global temperatures.",
+    "categoryId": "science",
+    "category": "Science & Technology",
+    "depth": "complete",
+    "minutes": "5–8 min",
+    "publishedAt": "Updated recently",
+    "isPremium": false,
+    "keyConcepts": ["Climate", "How it works", "Key institutions"],
+    "sections": [
+      {
+        "key": "what",
+        "title": "What is it?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Climate Change is shaped by institutions, people and rules in science & technology. Understanding its purpose and context helps explain how it affects everyday decisions."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Climate Change is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Climate Change",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "why",
+        "title": "Why does it matter?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Climate Change is shaped by institutions, people and rules in science & technology. Understanding its purpose and context helps explain how it affects everyday decisions."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Climate Change is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Climate Change",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "causeEffect",
+            "causes": ["Needs change", "Choices are made"],
+            "effects": ["New outcomes", "Further questions"]
+          }
+        ]
+      },
+      {
+        "key": "when",
+        "title": "When does it happen?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Climate Change is shaped by institutions, people and rules in science & technology. Understanding its purpose and context helps explain how it affects everyday decisions."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Climate Change is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Climate Change",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "timeline",
+            "events": [
+              {
+                "date": "Background",
+                "text": "The context for Climate Change develops."
+              },
+              {
+                "date": "Today",
+                "text": "Current practice and debate continue."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "where",
+        "title": "Where does it apply?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Climate Change is shaped by institutions, people and rules in science & technology. Understanding its purpose and context helps explain how it affects everyday decisions."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Climate Change is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Climate Change",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "map",
+            "label": "Where Climate Change applies"
+          }
+        ]
+      },
+      {
+        "key": "who",
+        "title": "Who is involved?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Climate Change is shaped by institutions, people and rules in science & technology. Understanding its purpose and context helps explain how it affects everyday decisions."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Climate Change is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Climate Change",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "stakeholders",
+            "people": [
+              {
+                "name": "Public institutions",
+                "role": "Decision makers",
+                "description": "Set rules and coordinate implementation."
+              },
+              {
+                "name": "People and communities",
+                "role": "Participants",
+                "description": "Experience outcomes and shape debate."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "how",
+        "title": "How does it work?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Climate Change is shaped by institutions, people and rules in science & technology. Understanding its purpose and context helps explain how it affects everyday decisions."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Climate Change is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Climate Change",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "process",
+            "steps": [
+              "Set the rules",
+              "Make a decision",
+              "Put it into practice",
+              "Review the result"
+            ]
+          }
+        ]
+      }
+    ],
+    "references": [
+      {
+        "id": "ref-9-1",
+        "title": "Climate Change: official overview",
+        "organization": "Government of India",
+        "type": "Official source"
+      },
+      {
+        "id": "ref-9-2",
+        "title": "Background and key concepts",
+        "organization": "Public records and research",
+        "type": "Research"
+      }
+    ],
+    "relatedIds": ["knapp-11", "knapp-3"],
+    "quiz": [
+      {
+        "id": "q-9-1",
+        "question": "Which approach best explains Climate Change?",
+        "options": [
+          "Connect its purpose, rules and effects",
+          "Focus on one headline",
+          "Assume it never changes",
+          "Ignore who is involved"
+        ],
+        "correctIndex": 0,
+        "explanation": "Understanding Climate Change means connecting its core idea to its context and effects.",
+        "sectionKey": "what"
+      },
+      {
+        "id": "q-9-2",
+        "question": "Why look at who is involved?",
+        "options": [
+          "It makes the topic shorter",
+          "Institutions and people shape outcomes",
+          "It replaces evidence",
+          "It removes uncertainty"
+        ],
+        "correctIndex": 1,
+        "explanation": "The people and institutions involved help explain decisions and outcomes.",
+        "sectionKey": "who"
+      }
+    ]
+  },
+  {
+    "id": "knapp-11",
+    "title": "The United Nations",
+    "intro": "How countries cooperate on peace, rights and shared challenges.",
+    "categoryId": "international",
+    "category": "International Affairs",
+    "depth": "complete",
+    "minutes": "2–3 min",
+    "publishedAt": "Updated recently",
+    "isPremium": false,
+    "keyConcepts": ["The", "How it works", "Key institutions"],
+    "sections": [
+      {
+        "key": "what",
+        "title": "What is it?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "The United Nations is shaped by institutions, people and rules in international affairs. Understanding its purpose and context helps explain how it affects everyday decisions."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand The United Nations is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around The United Nations",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "why",
+        "title": "Why does it matter?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "The United Nations is shaped by institutions, people and rules in international affairs. Understanding its purpose and context helps explain how it affects everyday decisions."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand The United Nations is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around The United Nations",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "causeEffect",
+            "causes": ["Needs change", "Choices are made"],
+            "effects": ["New outcomes", "Further questions"]
+          }
+        ]
+      },
+      {
+        "key": "when",
+        "title": "When does it happen?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "The United Nations is shaped by institutions, people and rules in international affairs. Understanding its purpose and context helps explain how it affects everyday decisions."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand The United Nations is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around The United Nations",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "timeline",
+            "events": [
+              {
+                "date": "Background",
+                "text": "The context for The United Nations develops."
+              },
+              {
+                "date": "Today",
+                "text": "Current practice and debate continue."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "where",
+        "title": "Where does it apply?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "The United Nations is shaped by institutions, people and rules in international affairs. Understanding its purpose and context helps explain how it affects everyday decisions."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand The United Nations is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around The United Nations",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "map",
+            "label": "Where The United Nations applies"
+          }
+        ]
+      },
+      {
+        "key": "who",
+        "title": "Who is involved?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "The United Nations is shaped by institutions, people and rules in international affairs. Understanding its purpose and context helps explain how it affects everyday decisions."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand The United Nations is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around The United Nations",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "stakeholders",
+            "people": [
+              {
+                "name": "Public institutions",
+                "role": "Decision makers",
+                "description": "Set rules and coordinate implementation."
+              },
+              {
+                "name": "People and communities",
+                "role": "Participants",
+                "description": "Experience outcomes and shape debate."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "how",
+        "title": "How does it work?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "The United Nations is shaped by institutions, people and rules in international affairs. Understanding its purpose and context helps explain how it affects everyday decisions."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand The United Nations is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around The United Nations",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "process",
+            "steps": [
+              "Set the rules",
+              "Make a decision",
+              "Put it into practice",
+              "Review the result"
+            ]
+          }
+        ]
+      }
+    ],
+    "references": [
+      {
+        "id": "ref-10-1",
+        "title": "The United Nations: official overview",
+        "organization": "Government of India",
+        "type": "Official source"
+      },
+      {
+        "id": "ref-10-2",
+        "title": "Background and key concepts",
+        "organization": "Public records and research",
+        "type": "Research"
+      }
+    ],
+    "relatedIds": ["knapp-12", "knapp-4"],
+    "quiz": [
+      {
+        "id": "q-10-1",
+        "question": "Which approach best explains The United Nations?",
+        "options": [
+          "Connect its purpose, rules and effects",
+          "Focus on one headline",
+          "Assume it never changes",
+          "Ignore who is involved"
+        ],
+        "correctIndex": 0,
+        "explanation": "Understanding The United Nations means connecting its core idea to its context and effects.",
+        "sectionKey": "what"
+      },
+      {
+        "id": "q-10-2",
+        "question": "Why look at who is involved?",
+        "options": [
+          "It makes the topic shorter",
+          "Institutions and people shape outcomes",
+          "It replaces evidence",
+          "It removes uncertainty"
+        ],
+        "correctIndex": 1,
+        "explanation": "The people and institutions involved help explain decisions and outcomes.",
+        "sectionKey": "who"
+      }
+    ]
+  },
+  {
+    "id": "knapp-12",
+    "title": "Indian Independence Movement",
+    "intro": "The people, ideas and events behind India’s freedom struggle.",
+    "categoryId": "history",
+    "category": "History & Society",
+    "depth": "complete",
+    "minutes": "5–8 min",
+    "publishedAt": "Updated recently",
+    "isPremium": false,
+    "keyConcepts": ["Indian", "How it works", "Key institutions"],
+    "sections": [
+      {
+        "key": "what",
+        "title": "What is it?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Indian Independence Movement is shaped by institutions, people and rules in history & society. Understanding its purpose and context helps explain how it affects everyday decisions."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Indian Independence Movement is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Indian Independence Movement",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "why",
+        "title": "Why does it matter?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Indian Independence Movement is shaped by institutions, people and rules in history & society. Understanding its purpose and context helps explain how it affects everyday decisions."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Indian Independence Movement is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Indian Independence Movement",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "causeEffect",
+            "causes": ["Needs change", "Choices are made"],
+            "effects": ["New outcomes", "Further questions"]
+          }
+        ]
+      },
+      {
+        "key": "when",
+        "title": "When does it happen?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Indian Independence Movement is shaped by institutions, people and rules in history & society. Understanding its purpose and context helps explain how it affects everyday decisions."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Indian Independence Movement is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Indian Independence Movement",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "timeline",
+            "events": [
+              {
+                "date": "Background",
+                "text": "The context for Indian Independence Movement develops."
+              },
+              {
+                "date": "Today",
+                "text": "Current practice and debate continue."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "where",
+        "title": "Where does it apply?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Indian Independence Movement is shaped by institutions, people and rules in history & society. Understanding its purpose and context helps explain how it affects everyday decisions."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Indian Independence Movement is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Indian Independence Movement",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "map",
+            "label": "Where Indian Independence Movement applies"
+          }
+        ]
+      },
+      {
+        "key": "who",
+        "title": "Who is involved?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Indian Independence Movement is shaped by institutions, people and rules in history & society. Understanding its purpose and context helps explain how it affects everyday decisions."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Indian Independence Movement is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Indian Independence Movement",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "stakeholders",
+            "people": [
+              {
+                "name": "Public institutions",
+                "role": "Decision makers",
+                "description": "Set rules and coordinate implementation."
+              },
+              {
+                "name": "People and communities",
+                "role": "Participants",
+                "description": "Experience outcomes and shape debate."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "how",
+        "title": "How does it work?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Indian Independence Movement is shaped by institutions, people and rules in history & society. Understanding its purpose and context helps explain how it affects everyday decisions."
+          },
+          {
+            "type": "callout",
+            "label": "fact",
+            "text": "A useful way to understand Indian Independence Movement is to connect its purpose with its real-world effects."
+          },
+          {
+            "type": "bulletList",
+            "items": [
+              "The essential terms and context around Indian Independence Movement",
+              "Institutions and people involved",
+              "What to watch for as this subject changes"
+            ]
+          },
+          {
+            "type": "process",
+            "steps": [
+              "Set the rules",
+              "Make a decision",
+              "Put it into practice",
+              "Review the result"
+            ]
+          }
+        ]
+      }
+    ],
+    "references": [
+      {
+        "id": "ref-11-1",
+        "title": "Indian Independence Movement: official overview",
+        "organization": "Government of India",
+        "type": "Official source"
+      },
+      {
+        "id": "ref-11-2",
+        "title": "Background and key concepts",
+        "organization": "Public records and research",
+        "type": "Research"
+      }
+    ],
+    "relatedIds": ["knapp-1", "knapp-5"],
+    "quiz": [
+      {
+        "id": "q-11-1",
+        "question": "Which approach best explains Indian Independence Movement?",
+        "options": [
+          "Connect its purpose, rules and effects",
+          "Focus on one headline",
+          "Assume it never changes",
+          "Ignore who is involved"
+        ],
+        "correctIndex": 0,
+        "explanation": "Understanding Indian Independence Movement means connecting its core idea to its context and effects.",
+        "sectionKey": "what"
+      },
+      {
+        "id": "q-11-2",
+        "question": "Why look at who is involved?",
+        "options": [
+          "It makes the topic shorter",
+          "Institutions and people shape outcomes",
+          "It replaces evidence",
+          "It removes uncertainty"
+        ],
+        "correctIndex": 1,
+        "explanation": "The people and institutions involved help explain decisions and outcomes.",
+        "sectionKey": "who"
+      }
+    ]
+  }
+]

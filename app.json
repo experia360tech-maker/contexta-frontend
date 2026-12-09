@@ -1,0 +1,1 @@
+{"expo":{"name":"Contexta","slug":"contexta-frontend","scheme":"contexta","version":"1.0.0","orientation":"portrait","userInterfaceStyle":"automatic","newArchEnabled":true,"plugins":["expo-router","expo-secure-store","expo-font"],"experiments":{"typedRoutes":true}}}

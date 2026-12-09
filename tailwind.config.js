@@ -1,0 +1,1 @@
+module.exports={content:['./app/**/*.{js,jsx,ts,tsx}','./src/**/*.{js,jsx,ts,tsx}'],presets:[require('nativewind/preset')],theme:{extend:{colors:{ink:'#21332E',paper:'#F7F6F1',moss:'#607A63',clay:'#D97757'}}},plugins:[]};
