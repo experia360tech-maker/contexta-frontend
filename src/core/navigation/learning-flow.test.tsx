@@ -16,7 +16,7 @@ const topic = {
   id: "repo-rate", title: "Repo rate", categoryId: "business", readTimeMin: 3,
   summary: "An introduction to policy rates", publishedAt: "2026-12-11T00:00:00Z",
   what: "The central bank's lending rate.", why: "It influences borrowing costs.",
-  when: "", where: "", who: "", how: "", references: [], relatedIds: [],
+  when: "", where: "", who: "", how: "", references: [{ title: "Reserve Bank of India", url: "https://www.rbi.org.in/" }], relatedIds: [],
 };
 const daily = {
   id: "daily-2026-12-11", title: "Daily quiz",
@@ -90,6 +90,14 @@ test("opens Daily Quiz from Home, completes it, and stores the server quiz ID", 
 test("opens a live-shaped Knapp, advances through its sections, and starts its linked quiz", async () => {
   await openHome();
   await fireEvent.press(await screen.findByRole("button", { name: "Open daily knowledge: Repo rate" }));
+  const whyTile = await screen.findByRole("tab", { name: "WHY · Impact" });
+  expect(whyTile).toHaveStyle({ borderWidth: 1, minHeight: 102 });
+  expect(screen.getByRole("link", { name: "Reserve Bank of India" })).toHaveStyle({ flexDirection: "row", borderWidth: 1 });
+  await fireEvent.press(whyTile);
+  expect(whyTile).toHaveStyle({ borderWidth: 2 });
+  expect(screen.getByText(topic.why)).toBeTruthy();
+  await fireEvent.press(screen.getByRole("tab", { name: "WHAT · The idea" }));
+  expect(screen.getByText(topic.what)).toBeTruthy();
   await fireEvent.press(await screen.findByText("Start Reading"));
   expect(await screen.findByText(topic.what)).toBeTruthy();
   expect(screen.queryByText("WHEN")).toBeNull();

@@ -17,7 +17,7 @@ export default function QuizPlay() {
   const daily = useQuery({ queryKey: ["daily-quiz"], queryFn: getDailyQuiz, enabled: dailyMode, staleTime: 60_000 });
   const scopedId = source === "knapp" ? id : undefined;
   const list = useQuery({ queryKey: scopedId ? ["quizzes", scopedId] : ["quizzes"], queryFn: () => getQuizzes(scopedId), enabled: !dailyMode });
-  const quiz = dailyMode ? daily.data : scopedId ? list.data?.[0] : list.data?.find((item) => item.id === id || item.knappId === id);
+  const quiz = dailyMode ? daily.data : scopedId ? list.data?.find((item) => item.questions.length > 0) : list.data?.find((item) => item.id === id || item.knappId === id);
   const query = dailyMode ? daily : list;
   const title = dailyMode ? "Daily Quiz" : "Quiz";
   if (!quiz?.questions.length) {

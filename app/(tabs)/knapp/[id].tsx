@@ -1,6 +1,7 @@
-import React, { useEffect } from "react";
-import { Pressable, ScrollView, View } from "react-native";
+import React, { useEffect, useState } from "react";
+import { Pressable, ScrollView, Share, StyleSheet, View } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useQueries, useQuery } from "@tanstack/react-query";
 import { Image } from "expo-image";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
@@ -8,104 +9,225 @@ import { getKnapp, getQuizzes } from "@/data/repositories";
 import { openSource } from "@/core/navigation/open-source";
 import { useStore } from "@/core/storage/store";
 import { readingSections } from "@/core/navigation/knapp-sections";
-import { styleFor } from "@/core/brand";
-import { BookmarkButton, Button, Card, Empty, ErrorView, KnappCard, Row, Screen, Skeleton, Text } from "@/core/ui";
-import { colors, dims, radius } from "@/core/theme/tokens";
+import { Button, Empty, ErrorView, Screen, Skeleton, Text } from "@/core/ui";
+import { colors } from "@/core/theme/tokens";
+import type { SectionKey } from "@/types";
 
-export default function Intro() {
+const navy = "#102E51";
+const accent = "#AD4505";
+const lenses = {
+  what: { label: "The idea", icon: "lightbulb-outline", color: "#D4520E" },
+  why: { label: "Impact", icon: "head-lightbulb-outline", color: navy },
+  when: { label: "Timing", icon: "clock-outline", color: "#15783E" },
+  where: { label: "Scope", icon: "earth", color: "#3857DA" },
+  who: { label: "People", icon: "account-group-outline", color: "#783BE0" },
+  how: { label: "Process", icon: "cog-outline", color: "#A64F08" },
+} as const;
+
+function HeroAction({ icon, label, onPress }: {
+  icon: React.ComponentProps<typeof MaterialCommunityIcons>["name"];
+  label: string;
+  onPress: () => void;
+}) {
+  return <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress}
+    style={styles.heroAction}>
+    <MaterialCommunityIcons name={icon} size={21} color={navy} />
+  </Pressable>;
+}
+
+export default function KnappDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const router = useRouter();
-  const { data: k, isLoading, isError, refetch } = useQuery({ queryKey: ["knapp", id], queryFn: () => getKnapp(id ?? "") });
-  const related = useQueries({ queries: [...new Set(k?.relatedIds ?? [])].slice(0, 3).map((relatedId) => ({
-    queryKey: ["knapp", relatedId], queryFn: () => getKnapp(relatedId),
-  })) });
-  const { data: quizzes } = useQuery({ queryKey: ["quizzes", id], queryFn: () => getQuizzes(id), enabled: Boolean(id) });
-  const bookmarked = useStore((s) => s.bookmarks.includes(id ?? ""));
-  const toggle = useStore((s) => s.toggleBookmark);
-  const markRead = useStore((s) => s.markRead);
-  const premium = useStore((s) => s.premium);
-  const locked = !!k?.isPremium && !premium;
-  // Only count a Knapp as read when the user can actually open it.
-  useEffect(() => { if (k?.id && !locked) markRead(k.id); }, [k?.id, locked, markRead]);
+  return <Topic key={id} id={id} />;
+}
 
-  if (isLoading) return <Screen><View style={{ padding: 20, paddingTop: 60 }}><Skeleton /></View></Screen>;
-  if (!k) return <Screen><View style={{ padding: 20, paddingTop: 55 }}>
+function Topic({ id }: { id: string }) {
+  const router = useRouter();
+  const insets = useSafeAreaInsets();
+  const [selected, setSelected] = useState<SectionKey>("what");
+  const { data: knapp, isLoading, isError, refetch } = useQuery({
+    queryKey: ["knapp", id], queryFn: () => getKnapp(id),
+  });
+  const related = useQueries({ queries: [...new Set(knapp?.relatedIds ?? [])].filter((item) => item !== id).slice(0, 3).map((item) => ({
+    queryKey: ["knapp", item], queryFn: () => getKnapp(item),
+  })) });
+  const quizQuery = useQuery({ queryKey: ["quizzes", id], queryFn: () => getQuizzes(id), enabled: Boolean(knapp) });
+  const bookmarked = useStore((state) => state.bookmarks.includes(id));
+  const toggle = useStore((state) => state.toggleBookmark);
+  const markRead = useStore((state) => state.markRead);
+  const premium = useStore((state) => state.premium);
+  const locked = Boolean(knapp?.isPremium && !premium);
+  const knappId = knapp?.id;
+  useEffect(() => {
+    if (knappId && !locked) markRead(knappId);
+  }, [knappId, locked, markRead]);
+
+  if (isLoading || !knapp) return <Screen><View style={{ padding: 20, paddingTop: insets.top + 12 }}>
     <Button title="Back" secondary onPress={() => router.back()} />
-    {isError ? <ErrorView retry={() => void refetch()} /> : <Empty title="Knapp unavailable" body="This topic could not be found." />}
+    {isLoading ? <Skeleton /> : isError ? <ErrorView retry={() => void refetch()} /> : <Empty title="Knapp unavailable" body="This topic could not be found." />}
   </View></Screen>;
-  const shownSections = readingSections(k).map((section) => section.key);
-  const st = styleFor(k.categoryId);
-  const labels = { what: "The idea", why: "Why it matters", when: "Timing and context", where: "Where it applies", who: "People involved", how: "How it works" } as const;
+
+  const sections = readingSections(knapp);
+  const lensRows = [sections.slice(0, 3), sections.slice(3)].filter((row) => row.length > 0);
+  const active = sections.find((section) => section.key === selected) ?? sections[0];
+  const preview = active?.blocks.flatMap((block) => block.type === "paragraph" || block.type === "heading" ? [block.text] : []).join("\n\n");
+  const fact = sections.flatMap((section) => section.blocks).find((block) => block.type === "callout" && block.label === "fact");
+  const quiz = quizQuery.data?.find((item) => item.questions.length > 0);
+  const recommendations = related.flatMap(({ data }) => data ? [data] : []);
+  const panel = { backgroundColor: colors.surface, borderColor: colors.line };
+  const showReader = () => router.push({ pathname: "/reader/[id]", params: { id, section: active?.key ?? "what" } });
 
   return (
     <Screen>
-      <ScrollView contentContainerStyle={{ paddingBottom: 32 }}>
-        <View>
-          {k.imageUrl ? <Image source={{ uri: k.imageUrl }} contentFit="cover" style={{ width: "100%", height: 230, backgroundColor: colors.line }} />
-            : <View style={{ height: 230, backgroundColor: st.bg, alignItems: "center", justifyContent: "center" }}>
-              <MaterialCommunityIcons name="book-open-page-variant" size={58} color={st.fg} />
-            </View>}
-          <Pressable accessibilityRole="button" accessibilityLabel="Go back" onPress={() => router.back()} style={{ position: "absolute", top: 48, left: 14, width: 40, height: 40, borderRadius: 20, backgroundColor: "rgba(255,255,255,0.9)", alignItems: "center", justifyContent: "center" }}>
-            <MaterialCommunityIcons name="chevron-left" size={26} color={colors.ink} />
-          </Pressable>
+      <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}>
+        <View style={[styles.hero, { paddingTop: insets.top + 10 }]}>
+          <View style={styles.actions}>
+            <HeroAction icon="arrow-left" label="Go back" onPress={() => router.back()} />
+            <View style={styles.actionGroup}>
+              <HeroAction icon={bookmarked ? "bookmark" : "bookmark-outline"} label={bookmarked ? "Remove bookmark" : "Add bookmark"} onPress={() => toggle(id)} />
+              <HeroAction icon="share-variant-outline" label="Share Knapp" onPress={() => {
+                void Share.share({ message: [knapp.title, knapp.summary].filter(Boolean).join("\n\n") }).catch(() => {});
+              }} />
+            </View>
+          </View>
+          <View style={styles.intro}>
+            <View style={styles.thumbnail}>
+              <MaterialCommunityIcons name="book-open-page-variant-outline" size={29} color="#CCD9EB" />
+              {knapp.imageUrl ? <Image source={{ uri: knapp.imageUrl }} contentFit="cover" style={StyleSheet.absoluteFill} /> : null}
+            </View>
+            <View style={styles.introText}>
+              <View style={styles.metadata}>
+                <Text style={styles.category}>{knapp.category.toUpperCase()}</Text>
+                <Text style={styles.readTime}>{knapp.readTimeMin} min</Text>
+              </View>
+              <Text accessibilityRole="header" style={styles.title}>{knapp.title}</Text>
+            </View>
+          </View>
+          {knapp.summary ? <Text style={styles.summary}>{knapp.summary}</Text> : null}
+          {fact?.type === "callout" && !locked ? <View style={styles.fact}>
+            <MaterialCommunityIcons name="trending-up" color="#FF864A" size={19} />
+            <Text style={styles.factText}>{fact.text}</Text>
+          </View> : null}
         </View>
-        <View style={{ marginTop: -22, padding: 20, borderTopLeftRadius: 24, borderTopRightRadius: 24, backgroundColor: colors.paper }}>
-          <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
-            <Text style={{ flex: 1, fontSize: 26, fontWeight: "700", color: colors.navy }}>{k.title}</Text>
-            <BookmarkButton active={bookmarked} onPress={() => toggle(k.id)} size={26} />
-          </View>
-          <View style={{ flexDirection: "row", flexWrap: "wrap", marginTop: 10 }}>
-            <Text style={{ fontSize: 12, fontWeight: "700", color: st.fg, backgroundColor: st.bg, paddingHorizontal: 12, paddingVertical: 6, borderRadius: radius.pill, marginRight: 8 }}>{k.category}</Text>
-            <Text style={{ fontSize: 12, color: colors.inkSoft, backgroundColor: colors.white, borderWidth: 1, borderColor: colors.line, paddingHorizontal: 12, paddingVertical: 6, borderRadius: radius.pill, overflow: "hidden" }}>{k.readTimeMin} min read</Text>
-            {k.isPremium ? <Text style={{ fontSize: 12, fontWeight: "700", color: "#9A6A00", backgroundColor: "#FFF3D6", paddingHorizontal: 12, paddingVertical: 6, borderRadius: radius.pill, marginLeft: 8, overflow: "hidden" }}>Premium</Text> : null}
-          </View>
-          <Text style={{ fontSize: 16, lineHeight: 25, color: colors.inkSoft, marginTop: 14 }}>{k.summary}</Text>
 
-          {locked ? <Button title="Unlock with Premium" onPress={() => router.push("/profile")} /> : shownSections.length > 0 ? <Button title="Start Reading" onPress={() => router.push({ pathname: "/reader/[id]", params: { id: k.id } })} /> : null}
+        <View style={styles.content}>
+          {locked ? <Button title="Unlock with Premium" onPress={() => router.push("/profile")} /> : active ? <>
+            <View style={styles.sectionHeader}>
+              <Text accessibilityRole="header" style={[styles.heading, { color: colors.navy }]}>Tap a lens to explore</Text>
+              <Text style={{ color: colors.inkSoft, fontSize: 12 }}>5W1H</Text>
+            </View>
+            <View accessibilityRole="tablist" style={styles.lensGrid}>
+              {lensRows.map((row) => <View key={row[0].key} style={styles.lensRow}>
+                {row.map(({ key }) => {
+                  const lens = lenses[key];
+                  const isSelected = active.key === key;
+                  return (
+                    <Pressable key={key} accessibilityRole="tab" accessibilityLabel={`${key.toUpperCase()} · ${lens.label}`}
+                      accessibilityState={{ selected: isSelected }} onPress={() => setSelected(key)}
+                      style={[styles.tile, panel, isSelected && { backgroundColor: colors.peach, borderColor: colors.orange, borderWidth: 2 }]}>
+                      <View style={[styles.lensIcon, { backgroundColor: lens.color }]}>
+                        <MaterialCommunityIcons name={lens.icon} size={18} color="#FFF" />
+                      </View>
+                      <Text style={[styles.tileTitle, { color: colors.navy }]}>{key.toUpperCase()}</Text>
+                      <Text numberOfLines={1} style={{ color: colors.ink, fontSize: 12 }}>{lens.label}</Text>
+                    </Pressable>
+                  );
+                })}
+                {Array.from({ length: 3 - row.length }, (_, index) => <View key={index} style={styles.emptyTile} />)}
+              </View>)}
+            </View>
 
-          <View style={{ flexDirection: "row", justifyContent: "space-between", marginTop: 16 }}>
-            {shownSections.map((key) => (
-              <Pressable key={key} accessibilityRole="button" accessibilityLabel={`${key} section`} disabled={locked} onPress={() => router.push(`/reader/${k.id}?section=${key}`)} style={{ paddingVertical: 8, paddingHorizontal: 2, borderBottomWidth: 2, borderBottomColor: key === "what" ? colors.orange : "transparent", opacity: locked ? 0.5 : 1 }}>
-                <Text style={{ fontSize: 12, fontWeight: "700", color: key === "what" ? colors.orange : colors.inkSoft }}>{key.toUpperCase()}</Text>
+            <View style={[styles.preview, panel]}>
+              <View style={styles.sectionHeader}>
+                <Text style={[styles.kicker, { color: colors.orange }]}>{active.key.toUpperCase()} · {lenses[active.key].label.toUpperCase()}</Text>
+                <Text style={{ color: colors.inkSoft, fontSize: 12 }}>{sections.indexOf(active) + 1} / {sections.length}</Text>
+              </View>
+              <Text accessibilityRole="header" style={[styles.heading, { color: colors.navy }]}>{active.title}</Text>
+              {preview ? <Text numberOfLines={5} style={[styles.previewText, { color: colors.ink }]}>{preview}</Text> : null}
+              <Pressable accessibilityRole="button" onPress={showReader} style={styles.readerAction}>
+                <Text style={[styles.link, { color: colors.navy }]}>Start Reading</Text>
+                <MaterialCommunityIcons name="arrow-right" size={17} color={colors.navy} />
               </Pressable>
-            ))}
-          </View>
-          {k.what?.trim() ? <>
-            <Text style={{ fontSize: 18, fontWeight: "700", color: colors.navy, marginTop: 12 }}>{`What is ${k.title}?`}</Text>
-            <Text numberOfLines={locked ? 3 : undefined} style={{ lineHeight: 23, color: colors.ink, marginTop: 6 }}>{k.what}</Text>
+            </View>
           </> : null}
 
-          {shownSections.length > 0 && <Text style={{ fontSize: 18, fontWeight: "700", color: colors.navy, marginTop: 22 }}>Explore the topic</Text>}
-          {shownSections.map((key) => (
-            <Pressable key={key} accessibilityRole="button" disabled={locked} onPress={() => router.push(`/reader/${k.id}?section=${key}`)} style={{ flexDirection: "row", alignItems: "center", marginTop: 8, padding: 12, borderRadius: radius.md, backgroundColor: colors.white, borderWidth: 1, borderColor: colors.line, opacity: locked ? 0.5 : 1 }}>
-              <View style={{ width: 8, height: 30, borderRadius: 4, backgroundColor: dims[key] }} />
-              <Text style={{ marginLeft: 12, fontWeight: "700", color: colors.navy }}>{key.toUpperCase()}</Text>
-              <Text style={{ marginLeft: 8, color: colors.inkSoft, fontSize: 13 }}>{labels[key]}</Text>
+          {!locked && quiz ? <View style={styles.quiz}>
+            <View style={styles.flex}>
+              <Text style={styles.quizTitle}>Test your understanding</Text>
+              <Text style={styles.quizMeta}>{quiz.questions.length} {quiz.questions.length === 1 ? "question" : "questions"}</Text>
+            </View>
+            <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: "/quiz/[id]", params: { id, source: "knapp" } })}
+              style={styles.quizAction}>
+              <Text style={styles.quizTitle}>Start Quiz</Text><MaterialCommunityIcons name="arrow-right" size={17} color="#FFF" />
             </Pressable>
-          ))}
+          </View> : !locked && quizQuery.isError ? <ErrorView retry={() => void quizQuery.refetch()} /> : null}
 
-          {!locked && quizzes?.length ? <Button title="Test your understanding" secondary onPress={() => router.push({ pathname: "/quiz/[id]", params: { id: k.id, source: "knapp" } })} /> : null}
+          {!locked && knapp.references.length > 0 ? <View style={styles.group}>
+            <Text accessibilityRole="header" style={[styles.heading, { color: colors.navy }]}>Sources</Text>
+            {knapp.references.map((ref) => <Pressable key={ref.url} accessibilityRole="link" accessibilityLabel={ref.title} onPress={() => void openSource(ref.url)}
+              style={[styles.source, panel]}>
+              <MaterialCommunityIcons name="file-document-outline" color={colors.success} size={22} />
+              <View style={styles.flex}>
+                <Text style={[styles.tileTitle, { color: colors.navy }]}>{ref.title}</Text>
+                {ref.type ? <Text style={{ color: colors.inkSoft, fontSize: 12 }}>{ref.type}</Text> : null}
+              </View>
+              <MaterialCommunityIcons name="open-in-new" color={colors.inkSoft} size={17} />
+            </Pressable>)}
+          </View> : null}
 
-          {k.keyConcepts.length > 0 && <>
-          <Text style={{ fontSize: 18, fontWeight: "700", color: colors.navy, marginTop: 20 }}>Key concepts</Text>
-          <View style={{ flexDirection: "row", flexWrap: "wrap", marginTop: 8 }}>
-            {k.keyConcepts.map((c) => <Text key={c} style={{ paddingHorizontal: 12, paddingVertical: 7, backgroundColor: colors.white, borderRadius: radius.pill, marginRight: 8, marginBottom: 8, color: colors.navy, overflow: "hidden" }}>{c}</Text>)}
-          </View>
-          </>}
-
-          {!locked && k.references.length > 0 ? (
-            <>
-              <Text style={{ fontSize: 18, fontWeight: "700", color: colors.navy, marginTop: 14 }}>Sources</Text>
-              {k.references.map((ref) => <Card key={ref.url} style={{ marginTop: 8 }}><Button title={ref.title} secondary onPress={() => void openSource(ref.url)} /><Text style={{ color: colors.inkSoft, marginTop: 4 }}>{ref.type ?? "Reference"}</Text></Card>)}
-            </>
-          ) : null}
-
-          {related.some(({ data }) => data) && <>
-            <Text style={{ fontSize: 18, fontWeight: "700", color: colors.navy, marginTop: 14, marginBottom: 8 }}>Related Knapps</Text>
-            <Row>{related.flatMap(({ data }) => data ? [data] : []).map((item) => <KnappCard key={item.id} k={item} onPress={() => router.push(`/knapp/${item.id}`)} />)}</Row>
-          </>}
+          {recommendations.length > 0 ? <View style={styles.group}>
+            <Text accessibilityRole="header" style={[styles.heading, { color: colors.navy }]}>Related Knapps</Text>
+            <View style={styles.grid}>
+              {recommendations.map((item) => <Pressable key={item.id} accessibilityRole="button" onPress={() => router.push({ pathname: "/knapp/[id]", params: { id: item.id } })}
+                style={[styles.related, panel]}>
+                <Text style={[styles.kicker, { color: colors.orange }]}>{item.category.toUpperCase()}</Text>
+                <Text style={[styles.tileTitle, { color: colors.navy }]}>{item.title}</Text>
+                <Text numberOfLines={3} style={{ color: colors.ink, fontSize: 13, lineHeight: 19 }}>{item.summary}</Text>
+                <Text style={{ color: colors.inkSoft, fontSize: 12 }}>{item.readTimeMin} min read</Text>
+              </Pressable>)}
+            </View>
+          </View> : null}
         </View>
       </ScrollView>
     </Screen>
   );
 }
+
+const styles = StyleSheet.create({
+  hero: { backgroundColor: navy, borderBottomLeftRadius: 24, borderBottomRightRadius: 24, paddingHorizontal: 17, paddingBottom: 21, gap: 15 },
+  actions: { flexDirection: "row", justifyContent: "space-between" },
+  actionGroup: { flexDirection: "row", gap: 8 },
+  heroAction: { width: 44, height: 44, borderRadius: 22, backgroundColor: "#FFF", alignItems: "center", justifyContent: "center" },
+  intro: { flexDirection: "row", gap: 13, alignItems: "center" },
+  thumbnail: { width: 78, height: 81, borderRadius: 12, borderWidth: 1, borderColor: "#8EA4BD", backgroundColor: "#09203A", alignItems: "center", justifyContent: "center", overflow: "hidden" },
+  introText: { flex: 1, gap: 5 },
+  metadata: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8 },
+  category: { color: "#FF985A", fontSize: 11, fontWeight: "700", letterSpacing: 0.6 },
+  readTime: { color: "#DDE8F6", fontSize: 12 },
+  title: { color: "#FFF", fontSize: 23, lineHeight: 28, fontWeight: "700", letterSpacing: -0.5 },
+  summary: { color: "#DDE8F6", lineHeight: 21, fontSize: 14 },
+  fact: { flexDirection: "row", alignItems: "center", gap: 8, backgroundColor: "#071F3B", borderRadius: 12, padding: 10 },
+  factText: { color: "#FFF", fontWeight: "700", fontSize: 13, flex: 1 },
+  content: { padding: 16, gap: 13 },
+  sectionHeader: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
+  heading: { fontSize: 17, fontWeight: "700", letterSpacing: -0.25 },
+  grid: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
+  lensGrid: { gap: 8 },
+  lensRow: { flexDirection: "row", gap: 8 },
+  tile: { flex: 1, minWidth: 0, padding: 10, minHeight: 102, borderRadius: 13, borderWidth: 1, gap: 3 },
+  emptyTile: { flex: 1 },
+  lensIcon: { width: 34, height: 34, borderRadius: 8, alignItems: "center", justifyContent: "center", marginBottom: 4 },
+  tileTitle: { fontSize: 14, fontWeight: "700" },
+  preview: { padding: 15, borderRadius: 16, borderWidth: 1, gap: 8 },
+  kicker: { fontSize: 11, letterSpacing: 0.7, fontWeight: "700" },
+  previewText: { fontSize: 14, lineHeight: 22 },
+  readerAction: { minHeight: 44, flexDirection: "row", alignItems: "center", alignSelf: "flex-start", gap: 5 },
+  link: { fontSize: 13, fontWeight: "700" },
+  quiz: { marginTop: 7, backgroundColor: navy, borderRadius: 17, padding: 13, flexDirection: "row", alignItems: "center", gap: 9 },
+  flex: { flex: 1 },
+  quizTitle: { fontSize: 14, color: "#FFF", fontWeight: "700" },
+  quizMeta: { marginTop: 4, fontSize: 12, color: "#DDE8F6" },
+  quizAction: { minHeight: 44, flexDirection: "row", alignItems: "center", gap: 5, paddingHorizontal: 11, backgroundColor: accent, borderRadius: 11 },
+  group: { gap: 8, marginTop: 7 },
+  source: { padding: 12, flexDirection: "row", alignItems: "center", gap: 9, borderWidth: 1, borderRadius: 13 },
+  related: { flexGrow: 1, flexBasis: "44%", padding: 12, borderWidth: 1, borderRadius: 15, gap: 6 },
+});
