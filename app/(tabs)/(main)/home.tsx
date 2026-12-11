@@ -36,7 +36,6 @@ export default function Home() {
   const interests = useStore((s) => s.preferences.interests);
   const bookmarks = useStore((s) => s.bookmarks);
   const toggle = useStore((s) => s.toggleBookmark);
-  const attempts = useStore((s) => s.quizAttempts.length);
 
   const featured = knapps[0];
   const picks = knapps.filter((k) => (interests.length ? interests.includes(k.categoryId) : true));
@@ -71,6 +70,15 @@ export default function Home() {
           </Pressable>
         )}
 
+        <Pressable accessibilityRole="button" accessibilityLabel="Open Daily Quiz" onPress={() => router.push({ pathname: "/quiz/[id]", params: { id: "daily" } })} style={{ marginTop: 6, flexDirection: "row", alignItems: "center", padding: 16, borderRadius: radius.md, backgroundColor: colors.navy }}>
+          <MaterialCommunityIcons name="trophy-outline" size={28} color="#FFFFFF" />
+          <View style={{ flex: 1, marginLeft: 12 }}>
+            <Text style={{ color: "#FFFFFF", fontWeight: "700", fontSize: 16 }}>Daily Quiz</Text>
+            <Text style={{ color: "#D9E3EF", fontSize: 12, marginTop: 2 }}>{daily.data ? `${daily.data.questions.length} questions` : daily.isError ? "Tap to retry" : "Loading questions…"}</Text>
+          </View>
+          <MaterialCommunityIcons name="chevron-right" size={24} color="#FFFFFF" />
+        </Pressable>
+
         {progress?.item && (
           <Pressable accessibilityRole="button" onPress={() => progress.itemType === "knapp"
             ? router.push({ pathname: "/reader/[id]", params: { id: progress.itemId, section: progress.tab, scroll: String(progress.scrollPercent) } })
@@ -102,14 +110,7 @@ export default function Home() {
         <SectionTitle title="Recommended Knapps" onSeeAll={() => router.push("/feed/all")} />
         {recommended.map((k) => <KnappRow key={k.id} k={k} saved={bookmarks.includes(k.id)} onToggle={() => toggle(k.id)} onPress={() => router.push(`/knapp/${k.id}`)} />)}
 
-        <Pressable accessibilityRole="button" onPress={() => router.push("/quiz/daily")} style={{ marginTop: 6, flexDirection: "row", alignItems: "center", padding: 16, borderRadius: radius.md, backgroundColor: colors.navy }}>
-          <MaterialCommunityIcons name="trophy-outline" size={28} color="#FFFFFF" />
-          <View style={{ flex: 1, marginLeft: 12 }}>
-            <Text style={{ color: "#FFFFFF", fontWeight: "700", fontSize: 16 }}>Daily Quiz</Text>
-            <Text style={{ color: "#D9E3EF", fontSize: 12, marginTop: 2 }}>{attempts ? `${attempts} quizzes completed` : daily.data ? `${daily.data.questions.length} questions` : "Open daily quiz"}</Text>
-          </View>
-          <MaterialCommunityIcons name="chevron-right" size={24} color="#FFFFFF" />
-        </Pressable>
+
       </ScrollView>
     </Screen>
   );

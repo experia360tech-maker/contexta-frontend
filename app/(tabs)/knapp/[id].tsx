@@ -7,7 +7,8 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { getKnapp, getQuizzes } from "@/data/repositories";
 import { openSource } from "@/core/navigation/open-source";
 import { useStore } from "@/core/storage/store";
-import { sectionKeys, styleFor } from "@/core/brand";
+import { readingSections } from "@/core/navigation/knapp-sections";
+import { styleFor } from "@/core/brand";
 import { BookmarkButton, Button, Card, Empty, ErrorView, KnappCard, Row, Screen, Skeleton, Text } from "@/core/ui";
 import { colors, dims, radius } from "@/core/theme/tokens";
 
@@ -32,7 +33,7 @@ export default function Intro() {
     <Button title="Back" secondary onPress={() => router.back()} />
     {isError ? <ErrorView retry={() => void refetch()} /> : <Empty title="Knapp unavailable" body="This topic could not be found." />}
   </View></Screen>;
-  const shownSections = sectionKeys.filter((key) => k[key]?.trim() || k.sections?.some((section) => section.key === key && section.blocks.length));
+  const shownSections = readingSections(k).map((section) => section.key);
   const st = styleFor(k.categoryId);
   const labels = { what: "The idea", why: "Why it matters", when: "Timing and context", where: "Where it applies", who: "People involved", how: "How it works" } as const;
 
@@ -60,7 +61,7 @@ export default function Intro() {
           </View>
           <Text style={{ fontSize: 16, lineHeight: 25, color: colors.inkSoft, marginTop: 14 }}>{k.summary}</Text>
 
-          {locked ? <Button title="Unlock with Premium" onPress={() => router.push("/profile")} /> : <Button title="Start Reading" onPress={() => router.push(`/reader/${k.id}`)} />}
+          {locked ? <Button title="Unlock with Premium" onPress={() => router.push("/profile")} /> : shownSections.length > 0 ? <Button title="Start Reading" onPress={() => router.push({ pathname: "/reader/[id]", params: { id: k.id } })} /> : null}
 
           <View style={{ flexDirection: "row", justifyContent: "space-between", marginTop: 16 }}>
             {shownSections.map((key) => (
@@ -69,10 +70,12 @@ export default function Intro() {
               </Pressable>
             ))}
           </View>
-          <Text style={{ fontSize: 18, fontWeight: "700", color: colors.navy, marginTop: 12 }}>{`What is ${k.title}?`}</Text>
-          <Text numberOfLines={locked ? 3 : undefined} style={{ lineHeight: 23, color: colors.ink, marginTop: 6 }}>{k.what}</Text>
+          {k.what?.trim() ? <>
+            <Text style={{ fontSize: 18, fontWeight: "700", color: colors.navy, marginTop: 12 }}>{`What is ${k.title}?`}</Text>
+            <Text numberOfLines={locked ? 3 : undefined} style={{ lineHeight: 23, color: colors.ink, marginTop: 6 }}>{k.what}</Text>
+          </> : null}
 
-          <Text style={{ fontSize: 18, fontWeight: "700", color: colors.navy, marginTop: 22 }}>Explore the six questions</Text>
+          {shownSections.length > 0 && <Text style={{ fontSize: 18, fontWeight: "700", color: colors.navy, marginTop: 22 }}>Explore the topic</Text>}
           {shownSections.map((key) => (
             <Pressable key={key} accessibilityRole="button" disabled={locked} onPress={() => router.push(`/reader/${k.id}?section=${key}`)} style={{ flexDirection: "row", alignItems: "center", marginTop: 8, padding: 12, borderRadius: radius.md, backgroundColor: colors.white, borderWidth: 1, borderColor: colors.line, opacity: locked ? 0.5 : 1 }}>
               <View style={{ width: 8, height: 30, borderRadius: 4, backgroundColor: dims[key] }} />
@@ -81,22 +84,26 @@ export default function Intro() {
             </Pressable>
           ))}
 
-          {!locked && quizzes?.length ? <Button title="Test my understanding" secondary onPress={() => router.push({ pathname: "/quiz/[id]", params: { id: k.id, source: "knapp" } })} /> : null}
+          {!locked && quizzes?.length ? <Button title="Test your understanding" secondary onPress={() => router.push({ pathname: "/quiz/[id]", params: { id: k.id, source: "knapp" } })} /> : null}
 
+          {k.keyConcepts.length > 0 && <>
           <Text style={{ fontSize: 18, fontWeight: "700", color: colors.navy, marginTop: 20 }}>Key concepts</Text>
           <View style={{ flexDirection: "row", flexWrap: "wrap", marginTop: 8 }}>
             {k.keyConcepts.map((c) => <Text key={c} style={{ paddingHorizontal: 12, paddingVertical: 7, backgroundColor: colors.white, borderRadius: radius.pill, marginRight: 8, marginBottom: 8, color: colors.navy, overflow: "hidden" }}>{c}</Text>)}
           </View>
+          </>}
 
-          {!locked ? (
+          {!locked && k.references.length > 0 ? (
             <>
-              <Text style={{ fontSize: 18, fontWeight: "700", color: colors.navy, marginTop: 14 }}>References</Text>
+              <Text style={{ fontSize: 18, fontWeight: "700", color: colors.navy, marginTop: 14 }}>Sources</Text>
               {k.references.map((ref) => <Card key={ref.url} style={{ marginTop: 8 }}><Button title={ref.title} secondary onPress={() => void openSource(ref.url)} /><Text style={{ color: colors.inkSoft, marginTop: 4 }}>{ref.type ?? "Reference"}</Text></Card>)}
             </>
           ) : null}
 
-          <Text style={{ fontSize: 18, fontWeight: "700", color: colors.navy, marginTop: 14, marginBottom: 8 }}>Related Knapps</Text>
-          <Row>{related.flatMap(({ data }) => data ? [data] : []).map((item) => <KnappCard key={item.id} k={item} onPress={() => router.push(`/knapp/${item.id}`)} />)}</Row>
+          {related.some(({ data }) => data) && <>
+            <Text style={{ fontSize: 18, fontWeight: "700", color: colors.navy, marginTop: 14, marginBottom: 8 }}>Related Knapps</Text>
+            <Row>{related.flatMap(({ data }) => data ? [data] : []).map((item) => <KnappCard key={item.id} k={item} onPress={() => router.push(`/knapp/${item.id}`)} />)}</Row>
+          </>}
         </View>
       </ScrollView>
     </Screen>

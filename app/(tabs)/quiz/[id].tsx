@@ -6,7 +6,8 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { getDailyQuiz, getQuizzes } from "@/data/repositories";
 import { useStore } from "@/core/storage/store";
 import { HOME_ROUTE } from "@/core/navigation/routes";
-import { Button, Card, Header, Progress, Screen, Text } from "@/core/ui";
+import { Button, Card, Empty, Header, Progress, Screen, Skeleton, Text } from "@/core/ui";
+import type { Quiz } from "@/types";
 import { colors, radius } from "@/core/theme/tokens";
 
 export default function QuizPlay() {
@@ -16,9 +17,26 @@ export default function QuizPlay() {
   const daily = useQuery({ queryKey: ["daily-quiz"], queryFn: getDailyQuiz, enabled: dailyMode, staleTime: 60_000 });
   const scopedId = source === "knapp" ? id : undefined;
   const list = useQuery({ queryKey: scopedId ? ["quizzes", scopedId] : ["quizzes"], queryFn: () => getQuizzes(scopedId), enabled: !dailyMode });
-  const quiz = dailyMode ? daily.data : list.data?.find((item) => item.id === id || item.knappId === id);
-  const knappId = quiz?.knappId;
+  const quiz = dailyMode ? daily.data : scopedId ? list.data?.[0] : list.data?.find((item) => item.id === id || item.knappId === id);
+  const query = dailyMode ? daily : list;
+  const title = dailyMode ? "Daily Quiz" : "Quiz";
+  if (!quiz?.questions.length) {
+    return <Screen><Header title={title} onBack={() => router.back()} />
+      <View style={{ padding: 20 }}>
+        {query.isPending ? <><Skeleton /><Text style={{ marginTop: 8 }}>Loading questions…</Text></>
+          : query.isError ? <><Text>{query.error.message}</Text><Button title="Retry" onPress={() => void query.refetch()} /></>
+          : <Empty title="No questions available" body="Try another quiz from the library." />}
+      </View>
+    </Screen>;
+  }
+  return <QuizSession key={quiz.id} quiz={quiz} title={title} />;
+}
+
+function QuizSession({ quiz, title }: { quiz: Quiz; title: string }) {
+  const router = useRouter();
+  const { knappId } = quiz;
   const [index, setIndex] = useState(0);
+  const advancing = useRef(false);
   const [answer, setAnswer] = useState<number | null>(null);
   const [answers, setAnswers] = useState<number[]>([]);
   const [done, setDone] = useState(false);
@@ -26,9 +44,9 @@ export default function QuizPlay() {
   const save = useStore((s) => s.saveQuizAttempt);
   const [saveError, setSaveError] = useState("");
   const saving = useRef(false);
-  const score = answers.reduce((sum, value, i) => sum + (value === quiz?.questions[i]?.correctIndex ? 1 : 0), 0);
+  const score = answers.reduce((sum, value, i) => sum + (value === quiz.questions[i]?.correctIndex ? 1 : 0), 0);
   const persistResult = () => {
-    if (!quiz || saving.current || answers.length !== quiz.questions.length) return;
+    if (saving.current || answers.length !== quiz.questions.length) return;
     saving.current = true;
     setSaveError("");
     void Promise.resolve(save({ quizId: quiz.id, score, total: quiz.questions.length, answers, completedAt: new Date().toISOString() }))
@@ -36,15 +54,9 @@ export default function QuizPlay() {
       .finally(() => { saving.current = false; });
   };
 
-  if (!quiz?.questions.length) {
-    const query = dailyMode ? daily : list;
-    return <Screen><Header title="Quiz" onBack={() => router.back()} /><Text style={{ padding: 24 }}>
-      {query.isPending ? "Loading quiz…" : query.isError ? "Could not load quiz." : "No questions available."}
-    </Text>{query.isError && <Button title="Retry" onPress={() => void query.refetch()} />}</Screen>;
-  }
   const total = quiz.questions.length;
   const q = quiz.questions[index];
-  const retry = () => { setIndex(0); setAnswer(null); setAnswers([]); setDone(false); setSaveError(""); };
+  const retry = () => { advancing.current = false; setIndex(0); setAnswer(null); setAnswers([]); setDone(false); setSaveError(""); };
 
   if (done) {
     const pct = Math.round((score / total) * 100);
@@ -79,9 +91,20 @@ export default function QuizPlay() {
   }
 
   const correct = answer === q.correctIndex;
+  const advance = () => {
+    if (advancing.current || answers.length !== index + 1) return;
+    advancing.current = true;
+    if (index === total - 1) {
+      persistResult();
+      setDone(true);
+    } else {
+      setIndex(index + 1);
+      setAnswer(null);
+    }
+  };
   return (
     <Screen>
-      <Header title="Quiz" onBack={() => router.back()} />
+      <Header title={title} onBack={() => router.back()} />
       <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 35 }}>
         <View style={{ flexDirection: "row", alignItems: "center" }}>
           <View style={{ flex: 1 }}><Progress value={((index + (answer !== null ? 1 : 0)) / total) * 100} /></View>
@@ -93,10 +116,10 @@ export default function QuizPlay() {
           const border = picked ? (correct ? colors.orange : colors.error) : answer !== null && choice === q.correctIndex ? colors.success : colors.line;
           return (
             <Pressable
-              key={option}
+              key={choice}
               accessibilityRole="radio"
               accessibilityState={{ checked: picked }}
-              onPress={() => { if (answer !== null) return; setAnswer(choice); setAnswers((previous) => [...previous, choice]); }}
+              onPress={() => { if (answer !== null) return; advancing.current = false; setAnswer(choice); setAnswers((previous) => previous.length === index ? [...previous, choice] : previous); }}
               style={{ flexDirection: "row", alignItems: "center", minHeight: 52, marginBottom: 10, paddingHorizontal: 14, borderRadius: radius.md, backgroundColor: colors.white, borderWidth: picked || (answer !== null && choice === q.correctIndex) ? 2 : 1, borderColor: border }}
             >
               <MaterialCommunityIcons name={picked ? "check-circle" : "circle-outline"} size={22} color={picked ? border : colors.inkSoft} />
@@ -113,7 +136,7 @@ export default function QuizPlay() {
                 <Text style={{ marginTop: 4, lineHeight: 22 }}>{q.explanation}</Text>
               </View>
             </View>
-            <Button title={index === total - 1 ? "See results" : "Next"} onPress={() => { if (index === total - 1) { persistResult(); setDone(true); } else { setIndex((previous) => previous + 1); setAnswer(null); } }} />
+            <Button title={index === total - 1 ? "See results" : "Next"} onPress={advance} />
           </>
         ) : null}
       </ScrollView>

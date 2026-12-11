@@ -11,22 +11,35 @@ export class ApiError extends Error {
 }
 
 export async function mobileRequest<T>(path: string, method = "GET", token?: string, body?: unknown): Promise<T> {
-  const response = await fetch(origin + path, {
-    method,
-    headers: {
-      Accept: "application/json",
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      ...(body === undefined ? {} : { "Content-Type": "application/json" }),
-    },
-    body: body === undefined ? undefined : JSON.stringify(body),
-  });
-  const data = await response.json().catch(() => undefined);
-  if (!response.ok) {
-    if (response.status === 401 && token) onUnauthorized?.(token);
-    const message = data?.message ?? data?.error;
-    throw new ApiError(response.status, typeof message === "string" ? message : `Request failed (${response.status}).`);
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 65_000);
+  try {
+    const response = await fetch(origin + path, {
+      method,
+      signal: controller.signal,
+      headers: {
+        Accept: "application/json",
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...(body === undefined ? {} : { "Content-Type": "application/json" }),
+      },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+    const data = await response.json().catch(() => undefined);
+    if (!response.ok) {
+      if (response.status === 401 && token) onUnauthorized?.(token);
+      const message = data?.message ?? data?.error;
+      throw new ApiError(response.status, typeof message === "string" ? message : `Request failed (${response.status}).`);
+    }
+    if (data === undefined && response.status !== 204) throw new ApiError(502, "The server returned an unreadable response.");
+    return data;
+  } catch (error) {
+    if (error instanceof ApiError) throw error;
+    throw new ApiError(0, controller.signal.aborted
+      ? "The server took too long to respond. Try again."
+      : "Could not connect. Check your internet connection and try again.");
+  } finally {
+    clearTimeout(timeout);
   }
-  return data;
 }
 
 let onUnauthorized: ((token: string) => void) | undefined;

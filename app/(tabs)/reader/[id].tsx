@@ -3,16 +3,15 @@ import { Pressable, ScrollView, View } from "react-native";
 import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { getKnapp, getQuizzes } from "@/data/repositories";
+import { sectionKeys } from "@/core/brand";
+import { readingSections } from "@/core/navigation/knapp-sections";
 import { writeReadingProgress } from "@/core/storage/reading-progress";
 import { useStore } from "@/core/storage/store";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { Button, Card, Empty, ErrorView, Header, Progress, Screen, Skeleton, Text } from "@/core/ui";
 import { colors, dims, radius } from "@/core/theme/tokens";
-import type { ContentBlock, Section, SectionKey } from "@/types";
+import type { ContentBlock, SectionKey } from "@/types";
 
-const keys: SectionKey[] = ["what", "why", "when", "where", "who", "how"];
-const labels: Record<SectionKey, string> = { what: "What is it?", why: "Why does it matter?", when: "When does it happen?", where: "Where does it apply?", who: "Who is involved?", how: "How does it work?" };
-function fallbackSections(k: NonNullable<Awaited<ReturnType<typeof getKnapp>>>): Section[] { return keys.filter((key) => k[key]?.trim()).map((key) => ({ key, title: labels[key], blocks: [{ type: "paragraph", text: k[key] }] })); }
 function Block({ block, fontSize }: { block: ContentBlock; fontSize: number }) {
   if (block.type === "paragraph") return <Text style={{ fontFamily: "SourceSerif4_400Regular", fontSize, lineHeight: fontSize * 1.65, color: colors.ink, marginBottom: 16 }}>{block.text}</Text>;
   if (block.type === "heading") return <Text style={{ fontSize: 20, fontWeight: "700", color: colors.navy, marginVertical: 10 }}>{block.text}</Text>;
@@ -35,8 +34,8 @@ export default function Reader() {
   const token = useStore((s) => s.token);
   const prefFont = useStore((s) => s.preferences.fontSize);
   const update = useStore((s) => s.updatePreferences);
-  const [selected, setSection] = useState<SectionKey>(keys.includes(initial as SectionKey) ? initial as SectionKey : "what");
-  const sections = useMemo(() => k ? k.sections?.filter((section) => section.blocks.length) ?? fallbackSections(k) : [], [k]);
+  const [selected, setSection] = useState<SectionKey>(sectionKeys.includes(initial as SectionKey) ? initial as SectionKey : "what");
+  const sections = useMemo(() => k ? readingSections(k) : [], [k]);
   const activeIndex = Math.max(0, sections.findIndex((item) => item.key === selected));
   const active = sections[activeIndex];
   const section = active?.key;
@@ -45,6 +44,7 @@ export default function Reader() {
   const contentHeight = useRef(0);
   const startingPercent = Math.min(100, Math.max(0, Number(initialScroll) || 0));
   const restorePercent = useRef(startingPercent);
+  const lastWrite = useRef("");
   const progress = useRef({ section: selected, percent: startingPercent, completed: false });
   const depth = useStore((state) => state.preferences.depth);
   const last = activeIndex === sections.length - 1;
@@ -53,13 +53,17 @@ export default function Reader() {
     if (!id || !hasSection) return;
     const current = progress.current;
     const snapshot = { itemType: "knapp" as const, itemId: id, tab: current.section, scrollPercent: current.percent, completed: current.completed };
+    const key = JSON.stringify([token, snapshot]);
+    if (lastWrite.current === key) return;
+    lastWrite.current = key;
     if (!token) {
       const item = client.getQueryData<Awaited<ReturnType<typeof getKnapp>>>(["knapp", id]);
       useStore.getState().setGuestProgress(snapshot.completed ? null : { ...snapshot, item: item ?? undefined });
       return;
     }
     void writeReadingProgress(token, snapshot)
-      .then(() => client.invalidateQueries({ queryKey: ["reading-progress", token] })).catch(() => {});
+      .then(() => client.invalidateQueries({ queryKey: ["reading-progress", token] }))
+      .catch(() => { if (lastWrite.current === key) lastWrite.current = ""; });
   }, [token, id, hasSection, client]);
   useFocusEffect(useCallback(() => () => saveProgress(), [saveProgress]));
   const moveTo = (key: SectionKey) => {
@@ -116,7 +120,7 @@ export default function Reader() {
           progress.current = { section, percent, completed: wasComplete || (last && percent >= 99) };
           if (!wasComplete && progress.current.completed) saveProgress();
         }} contentContainerStyle={{ padding: 20, paddingBottom: 30 }}>
-        <Text style={{ color: colors.navy, fontSize: 26, fontWeight: "700", marginBottom: 14 }}>{active?.title ?? labels[section]}</Text>
+        <Text style={{ color: colors.navy, fontSize: 26, fontWeight: "700", marginBottom: 14 }}>{active.title}</Text>
         {depth === "quick" && activeIndex === 0 && k.summary ? <Text style={{ lineHeight: prefFont * 1.65, fontSize: prefFont }}>{k.summary}</Text> : active.blocks.map((block, index) => <Block key={`${section}-${index}`} block={block} fontSize={prefFont} />)}
         {last && depth !== "quick" ? (
           <>
