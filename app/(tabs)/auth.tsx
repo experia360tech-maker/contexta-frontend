@@ -1,17 +1,20 @@
 import React, { useState } from "react";
-import { Pressable, ScrollView, TextInput, View } from "react-native";
+import { Alert, Linking, Platform, Pressable, ScrollView, TextInput, View } from "react-native";
 import { useRouter } from "expo-router";
 import { Controller, useForm } from "react-hook-form";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useStore } from "@/core/storage/store";
+import { SUPPORT_EMAIL } from "@/core/brand";
+import { mobile, mockMode } from "@/data/mobile-api";
+import { startSession } from "@/core/storage/session";
 import { HOME_ROUTE } from "@/core/navigation/routes";
 import { Button, Logo, Text } from "@/core/ui";
 import { colors, radius } from "@/core/theme/tokens";
 
 const schema = z.object({ name: z.string().optional(), email: z.email("Enter a valid email"), password: z.string().min(8, "Use at least 8 characters"), confirm: z.string().optional() }).superRefine((data, context) => {
-  if (data.name !== undefined && data.password !== data.confirm) context.addIssue({ code: "custom", path: ["confirm"], message: "Passwords do not match" });
+  if (data.confirm !== undefined && data.password !== data.confirm) context.addIssue({ code: "custom", path: ["confirm"], message: "Passwords do not match" });
 });
 type Form = z.infer<typeof schema>;
 
@@ -23,7 +26,7 @@ export default function Login() {
   const [remember, setRemember] = useState(true);
   const [terms, setTerms] = useState(false);
   const [message, setMessage] = useState("");
-  const { control, handleSubmit, formState: { errors } } = useForm<Form>({ resolver: zodResolver(schema), defaultValues: { email: "", password: "", name: "", confirm: "" } });
+  const { control, handleSubmit, unregister, formState: { errors, isSubmitting } } = useForm<Form>({ resolver: zodResolver(schema), defaultValues: { email: "", password: "" } });
 
   const field = (name: keyof Form, placeholder: string, secure = false) => (
     <>
@@ -37,12 +40,26 @@ export default function Login() {
     </>
   );
 
-  const submit = handleSubmit((values) => {
+  const submit = handleSubmit(async (values) => {
     if (signup && !terms) { setMessage("Please accept the terms to continue."); return; }
-    const name = values.name?.trim() || values.email.split("@")[0];
-    // Demo only: nothing is sent to a server.
-    signIn({ name, email: values.email });
-    router.replace(HOME_ROUTE);
+    const email = values.email.trim();
+    const name = values.name?.trim();
+    if (signup && !name) { setMessage("Enter your full name."); return; }
+    if (signup && values.password !== values.confirm) { setMessage("Passwords do not match."); return; }
+    setMessage("");
+    try {
+      if (mockMode) signIn({ name: name || email.split("@")[0], email });
+      else {
+        const { token, user } = signup && name
+          ? await mobile.register(name, email, values.password)
+          : await mobile.login(email, values.password);
+        await startSession(token, user, remember);
+        void useStore.getState().refreshAccount(true).catch((error: Error) => Alert.alert("Could not load account data", error.message));
+      }
+      router.replace(HOME_ROUTE);
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Authentication failed.");
+    }
   });
 
   return (
@@ -61,26 +78,27 @@ export default function Login() {
           {field("email", "Email Address")}
           {field("password", "Password", true)}
           {signup ? field("confirm", "Confirm password", true) : null}
-          {!signup ? (
-            <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginTop: 8 }}>
-              <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: remember }} onPress={() => setRemember((v) => !v)} style={{ flexDirection: "row", alignItems: "center", minHeight: 44 }}>
-                <MaterialCommunityIcons name={remember ? "checkbox-marked" : "checkbox-blank-outline"} size={22} color={remember ? colors.orange : colors.inkSoft} />
-                <Text style={{ marginLeft: 8, fontSize: 13 }}>Remember me</Text>
-              </Pressable>
-              <Pressable accessibilityRole="button" onPress={() => setMessage("Password recovery is not connected in this demo.")} style={{ minHeight: 44, justifyContent: "center" }}><Text style={{ color: colors.orange, fontSize: 13, fontWeight: "700" }}>Forgot Password?</Text></Pressable>
-            </View>
-          ) : (
+          {signup ? (
             <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: terms }} onPress={() => setTerms((v) => !v)} style={{ flexDirection: "row", alignItems: "center", minHeight: 48, marginTop: 6 }}>
               <MaterialCommunityIcons name={terms ? "checkbox-marked" : "checkbox-blank-outline"} size={22} color={terms ? colors.orange : colors.inkSoft} />
               <Text style={{ marginLeft: 8, fontSize: 13 }}>I agree to the terms and conditions</Text>
             </Pressable>
-          )}
+          ) : Platform.OS !== "web" && !mockMode ? (
+            <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: remember }} onPress={() => setRemember((v) => !v)} style={{ flexDirection: "row", alignItems: "center", minHeight: 44 }}>
+              <MaterialCommunityIcons name={remember ? "checkbox-marked" : "checkbox-blank-outline"} size={22} color={remember ? colors.orange : colors.inkSoft} />
+              <Text style={{ marginLeft: 8, fontSize: 13 }}>Remember me</Text>
+            </Pressable>
+          ) : null}
+          {!signup && <Pressable accessibilityRole="button" style={{ alignSelf: "flex-end", justifyContent: "center", minHeight: 44 }}
+            onPress={() => {
+              if (!SUPPORT_EMAIL) { setMessage("Password reset is unavailable. Contact your Knowledge Hub administrator."); return; }
+              void Linking.openURL(`mailto:${SUPPORT_EMAIL}?subject=Knowledge%20Hub%20account%20help`).catch(() => setMessage("Could not open your email app."));
+            }}><Text style={{ color: colors.orange, fontWeight: "700", fontSize: 13 }}>Forgot Password?</Text></Pressable>}
           {message ? <Text style={{ color: colors.inkSoft, marginTop: 6, fontSize: 13 }}>{message}</Text> : null}
-          <Button title={signup ? "Sign Up" : "Login"} onPress={() => void submit()} />
-          <Pressable accessibilityRole="button" onPress={() => { setSignup((v) => !v); setMessage(""); }} style={{ minHeight: 48, justifyContent: "center", alignItems: "center", marginTop: 6 }}>
+          <Button title={isSubmitting ? "Please wait…" : signup ? "Sign Up" : "Login"} disabled={isSubmitting} onPress={() => void submit()} />
+          <Pressable accessibilityRole="button" disabled={isSubmitting} onPress={() => { if (signup) unregister(["name", "confirm"]); setSignup((v) => !v); setMessage(""); }} style={{ minHeight: 48, justifyContent: "center", alignItems: "center", marginTop: 6 }}>
             <Text style={{ fontSize: 13 }}>{signup ? "Already have an account? " : "Don't have an account? "}<Text style={{ color: colors.orange, fontWeight: "700", fontSize: 13 }}>{signup ? "Login" : "Sign Up"}</Text></Text>
           </Pressable>
-          <Text style={{ textAlign: "center", color: colors.inkSoft, fontSize: 11, marginTop: 8 }}>Demo only. Your details are not sent anywhere.</Text>
         </View>
       </ScrollView>
     </View>

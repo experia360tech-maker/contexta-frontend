@@ -1,14 +1,32 @@
-import React from "react";
+import React, { useState } from "react";
 import { Alert, ScrollView, View } from "react-native";
 import { useRouter, type Href } from "expo-router";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
+import { setDailyReminder } from "@/core/storage/reminders";
+import { clearRememberedSession } from "@/core/storage/session";
 import { useStore } from "@/core/storage/store";
 import { Button, Header, ListRow, Screen, Text } from "@/core/ui";
 import { colors, radius } from "@/core/theme/tokens";
 
 export default function Profile() {
   const router = useRouter();
+  const notifications = useStore((s) => s.preferences.notifications);
   const user = useStore((s) => s.user);
+  const token = useStore((s) => s.token);
+  const refreshAccount = useStore((s) => s.refreshAccount);
+  const deleteAccount = useStore((s) => s.deleteAccount);
+  const [busy, setBusy] = useState(false);
+  const accountAction = async (action: () => Promise<void>) => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      await action();
+    } catch (error) {
+      Alert.alert("Account action failed", error instanceof Error ? error.message : "Please try again.");
+    } finally {
+      setBusy(false);
+    }
+  };
   const premium = useStore((s) => s.premium);
   const setPremium = useStore((s) => s.setPremium);
   const signOut = useStore((s) => s.signOut);
@@ -25,7 +43,16 @@ export default function Profile() {
   const clearData = () =>
     Alert.alert("Clear local data?", "This removes bookmarks, reading history, quiz scores and preferences from this device.", [
       { text: "Cancel", style: "cancel" },
-      { text: "Clear", style: "destructive", onPress: () => { resetAll(); router.replace("/" as Href); } },
+      { text: "Clear", style: "destructive", onPress: () => void accountAction(async () => { if (notifications) await setDailyReminder(false); await clearRememberedSession(); resetAll(); router.replace("/" as Href); }) },
+    ]);
+
+  const confirmDeletion = () =>
+    Alert.alert("Delete your account?", "Your account, bookmarks, and quiz history will be permanently deleted.", [
+      { text: "Cancel", style: "cancel" },
+      { text: "Delete account", style: "destructive", onPress: () => void accountAction(async () => {
+        await deleteAccount();
+        await clearRememberedSession();
+      }) },
     ]);
 
   return (
@@ -57,15 +84,19 @@ export default function Profile() {
             <MaterialCommunityIcons name="crown" size={24} color="#E0A82E" />
           </View>
           <Text style={{ color: colors.inkSoft, fontSize: 13, marginTop: 4 }}>{premium ? "All premium Knapps are unlocked." : "Upgrade for unlimited access to premium content."}</Text>
-          {premium ? <Button title="Switch back to Free (demo)" secondary onPress={() => setPremium(false)} /> : <Button title="Upgrade Now" onPress={upgrade} />}
+          {premium ? <Button title="Switch back to Free (demo)" secondary onPress={() => setPremium(false)} /> : <Button title="Preview Premium" onPress={upgrade} />}
         </View>
 
         <View style={{ marginTop: 10 }}>
+          <ListRow icon="heart-outline" label="Interests" onPress={() => router.push("/interests")} />
+          <ListRow icon="bookmark-outline" label="Bookmarks" onPress={() => router.push("/bookmarks")} />
           <ListRow icon="tune-variant" label="Preferences" onPress={() => router.push("/settings")} />
           <ListRow icon="trophy-outline" label="Quizzes & scores" onPress={() => router.push("/quiz")} />
           <ListRow icon="newspaper-variant-outline" label="News briefs" onPress={() => router.push("/news")} />
-          <ListRow icon="shield-lock-outline" label="Privacy Controls" onPress={clearData} />
-          {user ? <ListRow icon="logout" label="Sign out" onPress={signOut} /> : <ListRow icon="login" label="Sign in" onPress={() => router.push("/auth")} />}
+          <ListRow icon="shield-lock-outline" label="Clear device data" onPress={clearData} />
+          {token && <ListRow icon="sync" label={busy ? "Please wait…" : "Sync bookmarks and quiz results"} onPress={() => void accountAction(() => refreshAccount(true))} />}
+          {token && <ListRow icon="delete-outline" label="Delete account" onPress={confirmDeletion} />}
+          {user ? <ListRow icon="logout" label="Sign out" onPress={() => void accountAction(async () => { await clearRememberedSession(); signOut(); })} /> : <ListRow icon="login" label="Sign in" onPress={() => router.push("/auth")} />}
         </View>
       </ScrollView>
     </Screen>

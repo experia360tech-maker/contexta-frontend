@@ -1,44 +1,50 @@
 import React, { useEffect, useState } from "react";
-import { Pressable, ScrollView, TextInput, View } from "react-native";
+import { Pressable, ScrollView, TextInput } from "react-native";
 import { useRouter } from "expo-router";
 import { useQuery } from "@tanstack/react-query";
-import { getCategories, repositories } from "@/data/repositories";
-import { MaterialCommunityIcons } from "@expo/vector-icons";
-import { Card, Empty, Header, Pill, Screen, Text } from "@/core/ui";
+import { searchContent, type SearchType } from "@/data/repositories";
+import { openSource } from "@/core/navigation/open-source";
+import { Card, Empty, ErrorView, Header, Pill, Screen, Skeleton, Text } from "@/core/ui";
 import { colors, radius } from "@/core/theme/tokens";
+
+const filters: { label: string; value?: SearchType }[] = [
+  { label: "All" }, { label: "Knapps", value: "knapp" },
+  { label: "News", value: "news" }, { label: "Current Affairs", value: "current-affairs" },
+];
+
 export default function Search() {
-  const router = useRouter(); const [query, setQuery] = useState(""); const [term, setTerm] = useState(""); const [category, setCategory] = useState("");
-  useEffect(() => { const timer = setTimeout(() => setTerm(query.trim()), 250); return () => clearTimeout(timer); }, [query]);
-  const { data: categories = [] } = useQuery({ queryKey: ["categories"], queryFn: getCategories }); const { data = [] } = useQuery({ queryKey: ["search", term, category], queryFn: () => repositories.search.search(term, { categoryId: category || undefined }) });
-  return (
-    <Screen>
-      <Header title="Search" large />
-      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingBottom: 30 }}>
-        <View style={{ flexDirection: "row", alignItems: "center", margin: 18, marginTop: 8, paddingHorizontal: 14, backgroundColor: colors.white, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.line }}>
-          <MaterialCommunityIcons name="magnify" size={22} color={colors.inkSoft} />
-          <TextInput value={query} onChangeText={setQuery} placeholder="Search a topic or ask a question" placeholderTextColor={colors.inkSoft} accessibilityLabel="Search by keyword or question" style={{ flex: 1, minHeight: 50, paddingHorizontal: 10, fontSize: 16, color: colors.ink }} />
-        </View>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 18, paddingBottom: 6 }}>
-          {[{ id: "", name: "All topics" }, ...categories].map((item) => <Pill key={item.id} label={item.name} active={category === item.id} onPress={() => setCategory(item.id)} />)}
-        </ScrollView>
-        {term ? data.map((item) => (
-          <Pressable key={item.id} onPress={() => router.push(`/knapp/${item.id}`)}>
-            <Card style={{ marginHorizontal: 18, marginTop: 10 }}>
-              <Text style={{ color: colors.orange, fontWeight: "700", fontSize: 12 }}>{item.category} · {item.readTimeMin} min</Text>
-              <Text style={{ fontSize: 18, fontWeight: "700", color: colors.navy, marginTop: 5 }}>{item.title}</Text>
-              <Text numberOfLines={2} style={{ color: colors.inkSoft, marginTop: 4 }}>{item.summary}</Text>
-            </Card>
-          </Pressable>
-        )) : (
-          <>
-            <Text style={{ fontWeight: "700", fontSize: 17, color: colors.navy, margin: 20, marginBottom: 6 }}>Suggested questions</Text>
-            {["Why do prices go up?", "How does UPI work?", "What are fundamental rights?"].map((item) => (
-              <Pressable key={item} onPress={() => setQuery(item)}><Card style={{ marginHorizontal: 18, marginTop: 8 }}><Text>↗  {item}</Text></Card></Pressable>
-            ))}
-          </>
-        )}
-        {term && data.length === 0 ? <Empty title="No matches yet" body="Try a broader phrase." /> : null}
+  const router = useRouter();
+  const [input, setInput] = useState("");
+  const [term, setTerm] = useState("");
+  const [type, setType] = useState<SearchType>();
+  useEffect(() => {
+    const timer = setTimeout(() => setTerm(input.trim()), 500);
+    return () => clearTimeout(timer);
+  }, [input]);
+  const enabled = term.length >= 2 && term === input.trim();
+  const result = useQuery({ queryKey: ["content-search", term, type], queryFn: () => searchContent(term, type), enabled });
+  const items = result.data ? [
+    ...result.data.knapps.map((item) => ({ id: item.id, title: item.title, summary: item.summary, label: "Knapp", open: () => router.push(`/knapp/${item.id}`) })),
+    ...result.data.news.map((item) => ({ id: item.id, title: item.headline, summary: item.snippet, label: item.source, open: () => void openSource(item.url) })),
+    ...result.data.currentAffairs.map((item) => ({ id: item.id, title: item.title, summary: item.summary, label: "Current Affairs", open: () => router.push(`/current-affairs/${item.id}`) })),
+  ] : [];
+
+  return <Screen>
+    <Header title="Search" large />
+    <TextInput value={input} onChangeText={setInput} placeholder="Search by keyword" placeholderTextColor={colors.inkSoft}
+      accessibilityLabel="Search by keyword" style={{ margin: 18, marginTop: 8, paddingHorizontal: 16, minHeight: 50, color: colors.ink, borderWidth: 1, borderColor: colors.line, borderRadius: radius.pill, backgroundColor: colors.white }} />
+    <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingHorizontal: 18, paddingBottom: 24 }}>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 12 }}>
+        {filters.map((filter) => <Pill key={filter.label} label={filter.label} active={type === filter.value} onPress={() => setType(filter.value)} />)}
       </ScrollView>
-    </Screen>
-  );
+      {input.trim().length < 2 ? <Empty title="Search the library" body="Enter at least two characters." />
+        : !enabled || result.isPending ? <Skeleton />
+        : result.isError ? <ErrorView retry={() => void result.refetch()} />
+        : items.length === 0 ? <Empty title="No matches" body="Try a different keyword or filter." />
+        : items.map((item) => <Pressable key={`${item.label}-${item.id}`} onPress={item.open} accessibilityRole="button">
+          <Card><Text style={{ color: colors.orange, fontSize: 12 }}>{item.label}</Text><Text style={{ fontSize: 18, fontWeight: "700" }}>{item.title}</Text>
+            {item.summary ? <Text numberOfLines={2} style={{ color: colors.inkSoft, marginTop: 5 }}>{item.summary}</Text> : null}</Card>
+        </Pressable>)}
+    </ScrollView>
+  </Screen>;
 }

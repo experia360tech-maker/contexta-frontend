@@ -2,7 +2,7 @@
 
 **KNOW MORE. UNDERSTAND BETTER.**
 
-Contexta is an Expo / React Native frontend for a structured knowledge platform. Topics are presented as Knapps: a short introduction followed by WHAT, WHY, WHEN, WHERE, WHO and HOW, with references and related topics. This Phase 1 build is designed for local manager demonstrations and uses mock data and device storage only.
+Contexta is an Expo / React Native frontend for a structured knowledge platform. Topics are presented as Knapps: a short introduction followed by WHAT, WHY, WHEN, WHERE, WHO and HOW, with references and related topics.
 
 ## Run the app
 
@@ -11,7 +11,7 @@ Contexta is an Expo / React Native frontend for a structured knowledge platform.
 - Run `npx expo start` and open the project on an iOS or Android simulator/device.
 - `npm run typecheck`, `npm test`, and `npm run lint` are the available checks.
 
-Expo SDK 58 managed workflow is used. AsyncStorage is used for device persistence and the app does not require a backend to run.
+The app uses the deployed Contexta mobile API by default. Set `EXPO_PUBLIC_API_MODE=mock` to use the bundled sample content locally.
 
 ## Screens (Knowledge Hub UI)
 
@@ -21,7 +21,7 @@ Expo SDK 58 managed workflow is used. AsyncStorage is used for device persistenc
 - **Explore:** All / Popular / New filters, subject tiles, Learning Pathways.
 - **Knapp feed, detail and 5W1H reader:** WHAT / WHY / WHEN / WHERE / WHO / HOW with Back / Next and progress.
 - **Quiz and result:** immediate feedback, trophy result screen with score and percentage, answer review, retry.
-- **News, Settings, Login/Sign up, Profile and Premium plan.** Login and Premium are demo-only: nothing is sent to a server.
+- **News, Settings, Login/Sign up, Profile and Premium plan.** Premium unlock is a device-local demo.
 - Light/dark theme, reading text size and depth preferences, all persisted on device.
 
 ## Project structure
@@ -37,44 +37,16 @@ src/data/repositories.ts      Typed repository contracts and mock/API adapters
 src/types/                    Domain types shared by app and data layers
 ```
 
-## Mock data and repositories
+## Mobile API and storage
 
-The JSON files are imported only by `src/data/mock/index.ts`. Screens use repository methods instead of importing JSON. The mock catalog contains seven categories, 20 Knapps, 20 news items and eight quizzes. Every Knapp has six direct section fields, references and related IDs; the richer optional `sections` field drives formatted reader blocks.
+The client uses `https://contexta-web-backend.onrender.com/api/mobile`. No base URL configuration is needed. Knapp and news feeds use `page`, `limit`, and optional `categoryId` filters. Search uses the server to find Knapps, news, and Current Affairs. Current Affairs supports exam and subject filters.
 
-News is **synthetic illustrative sample content**, not live reporting. Its source links point to publisher/institution sites and do not claim to be the original article for the sample headline. The app does not fetch current news.
+Signed-in accounts use server bookmarks and quiz results. On iOS and Android, Remember me stores the bearer token in SecureStore. Guest bookmarks, quiz attempts, reading history, and preferences use AsyncStorage.
 
-`src/data/repositories.ts` defines category, Knapp, news, search, user and quiz repository interfaces with mock implementations and fetch-based API stubs. Repository selection defaults to mock mode:
+Signing in imports guest bookmarks, quiz results, and read items. In Profile, **Sync bookmarks and quiz results** retries that import and reloads server records. Entries the server does not accept stay on the device. **Delete account** requires confirmation and calls the server to delete the signed-in account.
 
-```sh
-EXPO_PUBLIC_API_MODE=mock
-EXPO_PUBLIC_API_BASE_URL=https://api.example.com
-```
+The bundled news in mock mode is illustrative. Live news links open the publisher’s article.
 
-To use the API adapter, set `EXPO_PUBLIC_API_MODE=api` and configure the base URL. The API stubs expect JSON payloads matching the interfaces in `src/types/index.ts`. Local bookmarks, read state, quiz scores and preferences remain device-local in this phase.
+Home shows the unread count and the last unfinished Knapp. Reader progress saves the current 5W1H section and scroll percentage. Finishing the article clears the resume card. News and sources use a native in-app browser on iOS and Android.
 
-## Expected future API endpoints
-
-These are frontend contracts only; no backend routes are included.
-
-| Method | Endpoint | Purpose |
-| --- | --- | --- |
-| GET | `/categories` | Configured categories |
-| GET | `/knapps?page=&pageSize=&categoryId=` | Paginated Knapp feed |
-| GET | `/knapps/:id` | Knapp detail and section content |
-| GET | `/search?q=&categoryId=` | Search Knapps |
-| GET | `/news?page=&pageSize=&categoryId=` | News feed |
-| GET | `/quizzes?knappId=` | Quiz list, optionally scoped to a Knapp |
-| GET | `/quizzes/:id` | Quiz questions |
-| GET | `/quizzes/daily` | Mixed daily quiz |
-| GET | `/me` | Optional account profile |
-| PATCH | `/me/preferences` | Optional preference update |
-
-## Phase 1 limitations and assumptions
-
-- No backend, live news, authentication, AI assistant, subscription/payments, push notifications, offline server sync or analytics service is implemented.
-- The demo login/register validates locally and makes no request.
-- The notification switch stores a preference only; it does not schedule notifications.
-- References and news source links are external links. Mock news is illustrative content.
-- `EXPO_PUBLIC_API_MODE` selects the read API adapters; bookmark/read/quiz persistence remains local and API write/sync behavior is not implemented.
-- Hindi and Marathi are represented in the language type, but the interface is currently English.
-- Android and iOS share the Expo implementation. A native simulator/device build should be exercised before release; platform release signing is outside this frontend phase.
+Settings offers a local daily quiz reminder at 9:00 AM. Set `EXPO_PUBLIC_SUPPORT_EMAIL` and `EXPO_PUBLIC_STORE_URL` to enable the feedback and rating destinations. Password recovery uses the configured support address. Premium is a local preview because the mobile API does not expose billing or entitlement routes.

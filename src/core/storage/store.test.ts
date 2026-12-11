@@ -31,3 +31,19 @@ test("onboarding saves interests, premium and sign-in are tracked, and resetAll 
   expect(useStore.getState()).toMatchObject({ onboarded: false, premium: false, user: null });
   expect(useStore.getState().bookmarks).toEqual([]);
 });
+
+test("keeps guest reading and bookmarks separate from signed-in activity", () => {
+  const store = useStore.getState();
+  store.resetAll();
+  store.markRead("guest-knapp");
+  store.markAffairRead("guest-affair");
+  store.toggleBookmark("guest-knapp");
+
+  store.beginSession("test-token", { name: "Reader", email: "reader@example.com" });
+  expect(useStore.getState()).toMatchObject({ readKnapps: [], readAffairs: [], bookmarks: [] });
+
+  store.signOut();
+  expect(useStore.getState()).toMatchObject({
+    token: null, readKnapps: ["guest-knapp"], readAffairs: ["guest-affair"], bookmarks: ["guest-knapp"],
+  });
+});

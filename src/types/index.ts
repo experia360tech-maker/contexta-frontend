@@ -44,3 +44,29 @@ export interface QuizAttempt { quizId: string; score: number; total: number; ans
 export interface Preferences { interests: string[]; depth: ReadingDepth; language: Language; fontSize: number; theme: ThemeMode; notifications: boolean }
 export interface User { id: string; name: string; email: string; preferences: Preferences }
 export interface SearchFilters { categoryId?: string; depth?: ReadingDepth }
+
+export interface CurrentAffair {
+  id: string;
+  title: string;
+  summary?: string;
+  introduction?: string;
+  fullText?: string;
+  sourceName?: string;
+  sourceUrl?: string;
+  examCategory?: string;
+  subject?: string;
+  background?: string;
+  importantFacts?: string[];
+  governmentDecisions?: string;
+  impact?: string;
+  challenges?: string;
+  wayForward?: string;
+  prelimsRelevance?: string;
+  mainsRelevance?: string;
+  keywords?: string[];
+  references?: Reference[];
+  publishedAt?: string;
+}
+
+export type ReadingItem = { itemType: "knapp" | "current-affair"; itemId: string };
+export type ReadingProgress = ReadingItem & { tab: SectionKey; scrollPercent: number; completed?: boolean };

@@ -1,10 +1,11 @@
+import { openSource } from "@/core/navigation/open-source";
 import React, { useState } from "react";
-import { Linking, Pressable, ScrollView, View } from "react-native";
+import { Pressable, ScrollView, View } from "react-native";
 import { useRouter } from "expo-router";
 import { Image } from "expo-image";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useQuery } from "@tanstack/react-query";
-import { getCategories, getKnapps, getNews } from "@/data/repositories";
+import { getCategories, getKnapps, getNews, toKnapp } from "@/data/repositories";
 import { useStore } from "@/core/storage/store";
 import { categoryIcons, styleFor, timeAgo } from "@/core/brand";
 import { BookmarkButton, Empty, Header, KnappRow, Pill, Screen, Text } from "@/core/ui";
@@ -24,8 +25,14 @@ export default function MyKnowledge() {
   const toggle = useStore((s) => s.toggleBookmark);
   const toggleNews = useStore((s) => s.toggleNewsBookmark);
 
-  const saved = knapps.filter((k) => bookmarkIds.includes(k.id));
-  const savedNews = news.filter((n) => newsIds.includes(n.id));
+  const remote = useStore((s) => s.remoteBookmarks);
+  const signedIn = useStore((s) => Boolean(s.token));
+  const saved = signedIn
+    ? remote.flatMap((entry) => entry.itemType === "knapp" && entry.item ? [toKnapp(entry.item)] : [])
+    : knapps.filter((k) => bookmarkIds.includes(k.id));
+  const savedNews = signedIn
+    ? remote.flatMap((entry) => entry.itemType === "news" && entry.item ? [entry.item] : [])
+    : news.filter((n) => newsIds.includes(n.id));
   // readKnapps is append-only, so reverse for most recent first.
   const history = [...readIds].reverse().map((id) => knapps.find((k) => k.id === id)).filter((k) => k !== undefined);
   const collections = categories.map((c) => ({ c, items: saved.filter((k) => k.categoryId === c.id) })).filter((g) => g.items.length);
@@ -43,7 +50,7 @@ export default function MyKnowledge() {
             {saved.map((k) => <KnappRow key={k.id} k={k} saved onToggle={() => toggle(k.id)} onPress={() => router.push(`/knapp/${k.id}`)} />)}
             {savedNews.length ? <Text style={{ fontWeight: "700", color: colors.navy, fontSize: 16, marginVertical: 8 }}>Saved news</Text> : null}
             {savedNews.map((n) => (
-              <Pressable key={n.id} accessibilityRole="link" onPress={() => void Linking.openURL(n.url)} style={{ flexDirection: "row", alignItems: "center", padding: 10, marginBottom: 10, backgroundColor: colors.white, borderRadius: radius.md, borderWidth: 1, borderColor: colors.line }}>
+              <Pressable key={n.id} accessibilityRole="link" onPress={() => void openSource(n.url)} style={{ flexDirection: "row", alignItems: "center", padding: 10, marginBottom: 10, backgroundColor: colors.white, borderRadius: radius.md, borderWidth: 1, borderColor: colors.line }}>
                 <Image source={{ uri: n.imageUrl }} contentFit="cover" style={{ width: 64, height: 52, borderRadius: 10, backgroundColor: colors.line }} />
                 <View style={{ flex: 1, marginLeft: 12 }}>
                   <Text numberOfLines={2} style={{ fontWeight: "700", color: colors.navy, fontSize: 14 }}>{n.headline}</Text>

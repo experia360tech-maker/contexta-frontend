@@ -43,17 +43,22 @@ export function Button({
   title,
   onPress,
   secondary = false,
+  disabled = false,
 }: {
   title: string;
   onPress: () => void;
   secondary?: boolean;
+  disabled?: boolean;
 }) {
   return (
     <Pressable
       accessibilityRole="button"
+      disabled={disabled}
+      accessibilityState={{ disabled }}
       onPress={onPress}
       style={{
         minHeight: 50,
+        opacity: disabled ? 0.6 : 1,
         borderRadius: radius.pill,
         backgroundColor: secondary ? colors.surface : colors.orange,
         justifyContent: "center",

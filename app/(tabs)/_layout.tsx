@@ -45,6 +45,9 @@ export default function TabsLayout() {
       <Tabs.Screen name="knapp/[id]" options={hidden} />
       <Tabs.Screen name="reader/[id]" options={hidden} />
       <Tabs.Screen name="references/[id]" options={hidden} />
+      <Tabs.Screen name="current-affairs/index" options={hidden} />
+      <Tabs.Screen name="current-affairs/[id]" options={hidden} />
+      <Tabs.Screen name="bookmarks" options={hidden} />
       <Tabs.Screen name="news" options={hidden} />
       <Tabs.Screen name="settings" options={hidden} />
       <Tabs.Screen name="auth" options={hidden} />

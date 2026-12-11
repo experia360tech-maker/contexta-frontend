@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Pressable, View } from "react-native";
+import { Image } from "expo-image";
 import { useRouter, type Href } from "expo-router";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { Button, Screen, Text } from "@/core/ui";
@@ -25,10 +26,10 @@ export default function Onboarding() {
         </Pressable>
       </View>
       <View style={{ flex: 1, alignItems: "center", justifyContent: "center", paddingHorizontal: 28 }}>
-        <View style={{ width: 230, height: 230, borderRadius: 115, backgroundColor: colors.peach, alignItems: "center", justifyContent: "center" }}>
+        {index === 0 ? <Image source={require("../assets/onboarding-reader.png")} contentFit="contain" accessibilityLabel="A reader sitting on books" style={{ width: "100%", height: 236 }} /> : <View style={{ width: 230, height: 230, borderRadius: 115, backgroundColor: colors.peach, alignItems: "center", justifyContent: "center" }}>
           <MaterialCommunityIcons name={slide.icon} size={84} color={colors.orange} />
           <MaterialCommunityIcons name="book-open-page-variant" size={64} color={colors.navy} style={{ marginTop: 6 }} />
-        </View>
+        </View>}
         <Text style={{ fontSize: 24, fontWeight: "700", textAlign: "center", color: colors.navy, marginTop: 34, lineHeight: 32 }}>{slide.title}</Text>
         <Text style={{ textAlign: "center", color: colors.inkSoft, marginTop: 12, lineHeight: 23 }}>{slide.body}</Text>
         <View style={{ flexDirection: "row", marginTop: 22 }}>

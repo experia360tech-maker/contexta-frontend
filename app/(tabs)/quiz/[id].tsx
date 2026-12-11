@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useRef, useState } from "react";
 import { Pressable, ScrollView, View } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useQuery } from "@tanstack/react-query";
@@ -10,27 +10,41 @@ import { Button, Card, Header, Progress, Screen, Text } from "@/core/ui";
 import { colors, radius } from "@/core/theme/tokens";
 
 export default function QuizPlay() {
-  const { id = "" } = useLocalSearchParams<{ id: string }>();
+  const { id = "", source } = useLocalSearchParams<{ id: string; source?: string }>();
   const router = useRouter();
   const dailyMode = id === "daily";
-  const daily = useQuery({ queryKey: ["daily-quiz"], queryFn: getDailyQuiz, enabled: dailyMode });
-  const list = useQuery({ queryKey: ["quizzes"], queryFn: () => getQuizzes(), enabled: !dailyMode });
+  const daily = useQuery({ queryKey: ["daily-quiz"], queryFn: getDailyQuiz, enabled: dailyMode, staleTime: 60_000 });
+  const scopedId = source === "knapp" ? id : undefined;
+  const list = useQuery({ queryKey: scopedId ? ["quizzes", scopedId] : ["quizzes"], queryFn: () => getQuizzes(scopedId), enabled: !dailyMode });
   const quiz = dailyMode ? daily.data : list.data?.find((item) => item.id === id || item.knappId === id);
   const knappId = quiz?.knappId;
   const [index, setIndex] = useState(0);
   const [answer, setAnswer] = useState<number | null>(null);
   const [answers, setAnswers] = useState<number[]>([]);
   const [done, setDone] = useState(false);
+  const user = useStore((s) => s.user);
   const save = useStore((s) => s.saveQuizAttempt);
-  const score = useMemo(() => answers.reduce((sum, value, i) => sum + (value === quiz?.questions[i]?.correctIndex ? 1 : 0), 0), [answers, quiz]);
-  useEffect(() => {
-    if (done && quiz && answers.length === quiz.questions.length) save({ quizId: quiz.id, score, total: quiz.questions.length, answers, completedAt: new Date().toISOString() });
-  }, [done, quiz, answers, score, save]);
+  const [saveError, setSaveError] = useState("");
+  const saving = useRef(false);
+  const score = answers.reduce((sum, value, i) => sum + (value === quiz?.questions[i]?.correctIndex ? 1 : 0), 0);
+  const persistResult = () => {
+    if (!quiz || saving.current || answers.length !== quiz.questions.length) return;
+    saving.current = true;
+    setSaveError("");
+    void Promise.resolve(save({ quizId: quiz.id, score, total: quiz.questions.length, answers, completedAt: new Date().toISOString() }))
+      .catch((error: Error) => setSaveError(error.message))
+      .finally(() => { saving.current = false; });
+  };
 
-  if (!quiz) return <Screen><Header title="Quiz" onBack={() => router.back()} /><Text style={{ padding: 24 }}>Loading quiz…</Text></Screen>;
+  if (!quiz?.questions.length) {
+    const query = dailyMode ? daily : list;
+    return <Screen><Header title="Quiz" onBack={() => router.back()} /><Text style={{ padding: 24 }}>
+      {query.isPending ? "Loading quiz…" : query.isError ? "Could not load quiz." : "No questions available."}
+    </Text>{query.isError && <Button title="Retry" onPress={() => void query.refetch()} />}</Screen>;
+  }
   const total = quiz.questions.length;
   const q = quiz.questions[index];
-  const retry = () => { setIndex(0); setAnswer(null); setAnswers([]); setDone(false); };
+  const retry = () => { setIndex(0); setAnswer(null); setAnswers([]); setDone(false); setSaveError(""); };
 
   if (done) {
     const pct = Math.round((score / total) * 100);
@@ -44,6 +58,8 @@ export default function QuizPlay() {
             <Text style={{ fontSize: 34, fontWeight: "700", color: pct >= 50 ? colors.success : colors.error }}>{pct}%</Text>
             <Text style={{ color: colors.inkSoft, marginTop: 6, textAlign: "center" }}>{pct === 100 ? "Perfect score. You have this clear!" : pct >= 60 ? "Great work!" : "A useful first pass. Read the Knapp and try again."}</Text>
           </View>
+          {saveError && <><Text style={{ color: colors.error }}>{saveError}</Text><Button title="Retry saving score" onPress={persistResult} /></>}
+          {!user && <Button title="Sign in to sync your score" secondary onPress={() => router.push("/auth")} />}
           <Button title="Try Again" onPress={retry} />
           {knappId ? <Button title="Read the Knapp" secondary onPress={() => router.push(`/knapp/${knappId}`)} /> : null}
           <Button title="Back to Home" secondary onPress={() => router.replace(HOME_ROUTE)} />
@@ -97,7 +113,7 @@ export default function QuizPlay() {
                 <Text style={{ marginTop: 4, lineHeight: 22 }}>{q.explanation}</Text>
               </View>
             </View>
-            <Button title={index === total - 1 ? "See results" : "Next"} onPress={() => { if (index === total - 1) setDone(true); else { setIndex((previous) => previous + 1); setAnswer(null); } }} />
+            <Button title={index === total - 1 ? "See results" : "Next"} onPress={() => { if (index === total - 1) { persistResult(); setDone(true); } else { setIndex((previous) => previous + 1); setAnswer(null); } }} />
           </>
         ) : null}
       </ScrollView>

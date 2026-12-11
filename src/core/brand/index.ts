@@ -2,9 +2,8 @@ import type { SectionKey } from "@/types";
 
 export const APP_NAME = "Knowledge Hub";
 export const TAGLINE = "KNOW MORE. UNDERSTAND BETTER.";
-// TODO: replace with real support address and store listing URLs before release.
-export const SUPPORT_EMAIL = "support@example.com";
-export const STORE_URL = "https://example.com/rate";
+export const SUPPORT_EMAIL = process.env.EXPO_PUBLIC_SUPPORT_EMAIL;
+export const STORE_URL = process.env.EXPO_PUBLIC_STORE_URL;
 
 export const categoryIcons: Record<string, string> = {
   politics: "bank-outline",
