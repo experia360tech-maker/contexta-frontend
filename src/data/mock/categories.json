@@ -1,0 +1,51 @@
+[
+  {
+    "id": "politics",
+    "name": "Politics & Governance",
+    "icon": "landmark",
+    "color": "#698C78",
+    "subcategories": ["Overview", "Key ideas", "Current context"]
+  },
+  {
+    "id": "economy",
+    "name": "Economy & Finance",
+    "icon": "chart-line",
+    "color": "#C99A48",
+    "subcategories": ["Overview", "Key ideas", "Current context"]
+  },
+  {
+    "id": "business",
+    "name": "Business & Entrepreneurship",
+    "icon": "briefcase",
+    "color": "#D98768",
+    "subcategories": ["Overview", "Key ideas", "Current context"]
+  },
+  {
+    "id": "science",
+    "name": "Science & Technology",
+    "icon": "flask",
+    "color": "#6888B8",
+    "subcategories": ["Overview", "Key ideas", "Current context"]
+  },
+  {
+    "id": "international",
+    "name": "International Affairs",
+    "icon": "earth",
+    "color": "#9C80B8",
+    "subcategories": ["Overview", "Key ideas", "Current context"]
+  },
+  {
+    "id": "law",
+    "name": "Law & Constitution",
+    "icon": "scale-balance",
+    "color": "#C17A9A",
+    "subcategories": ["Overview", "Key ideas", "Current context"]
+  },
+  {
+    "id": "history",
+    "name": "History & Society",
+    "icon": "book-open-variant",
+    "color": "#8F8668",
+    "subcategories": ["Overview", "Key ideas", "Current context"]
+  }
+]
