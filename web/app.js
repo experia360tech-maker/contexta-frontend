@@ -1,4 +1,3 @@
-import { demoData } from './demo-data.js'
 
 /* Contexta web client. Published content and account data come from the mobile API. */
 (() => {
@@ -63,9 +62,9 @@ import { demoData } from './demo-data.js'
       <div class="workspace">
         <header class="topbar">
           <form class="global-search" id="global-search-form" role="search">${icon('search')}<input name="query" id="global-search" value="${memory.page === 'search' ? esc(memory.searchTerm) : ''}" placeholder="Search topics, articles, quizzes…" autocomplete="off" aria-label="Search topics, articles and quizzes"/><kbd>⌘ K</kbd></form>
-          <div class="top-actions"><span class="header-date">${new Date().toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long' })}</span><span class="api-pill">${memory.demoMode ? 'Sample preview' : 'Live content'}</span><button class="square" aria-label="Unread topics" data-action="knowledge-tab" data-tab="unread">${icon('bell')}</button><button class="square" data-action="nav" data-page="${memory.user ? 'profile' : 'auth'}">${icon('user')} ${memory.user ? 'Account' : 'Sign in'}</button></div>
+          <div class="top-actions"><span class="header-date">${new Date().toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long' })}</span><button class="square" aria-label="Unread topics" data-action="knowledge-tab" data-tab="unread">${icon('bell')}</button><button class="square" data-action="nav" data-page="${memory.user ? 'profile' : 'auth'}">${icon('user')} ${memory.user ? 'Account' : 'Sign in'}</button></div>
         </header>
-        <main class="main">${content}${memory.demoMode ? `<p class="demo-note" role="status">Sample content · API unavailable ${button('Retry', 'reload-base', 'text-button')}</p>` : ''}<footer class="footer"><strong>Contexta.</strong><span>Read · Understand · Remember</span><button class="text-button" data-action="nav" data-page="settings">Settings</button></footer></main>
+        <main class="main">${content}<footer class="footer"><strong>Contexta.</strong><span>Read · Understand · Remember</span><button class="text-button" data-action="nav" data-page="settings">Settings</button></footer></main>
       </div>
     </div>`
   }
@@ -111,7 +110,7 @@ import { demoData } from './demo-data.js'
       <div class="home-layout"><section class="home-main-column">${hero}
         <section class="quick-access-grid" aria-label="Quick learning features">${[['knapp', '▣', 'Knapp', 'Quick reads', 'explore'], ['5w1h', '◎', '5W1H', 'Deep context', 'explore'], ['quiz', '☷', 'Quiz', 'Test yourself', 'quiz'], ['explore', '◈', 'Explore', 'Discover more', 'explore']].map(([key, icon, label, caption, page]) => `<button class="quick-access-card quick-${key}" data-action="${key === 'knapp' || key === '5w1h' ? 'quick-format' : 'nav'}" data-mode="${key}" data-page="${page}"><span class="quick-icon">${icon}</span><span><b>${label}</b><small>${caption}</small></span><span class="quick-arrow">›</span></button>`).join('')}</section>
         <section class="section home-category-section"><div class="section-heading"><h2>Explore by category</h2>${button('Explore all →', 'nav', 'text-button', 'data-page="explore"')}</div><div class="category-grid">${categories.length ? categories.map((category) => `<button class="category-tile" data-action="category" data-id="${esc(category.id)}"><span class="category-symbol">${categoryGlyph(category)}</span><b>${esc(category.name)}</b></button>`).join('') : memory.loading ? '<span class="skeleton skeleton-category"></span>'.repeat(8) : memory.loadErrors?.categories ? errorBox(memory.loadErrors.categories, 'reload-base') : empty('No categories available', 'The category endpoint returned no published records.')}</div></section>
-        ${resume}<section class="section"><div class="section-heading"><h2>Today’s picks</h2>${button('View all →', 'nav', 'text-button', 'data-page="explore"')}</div><div class="home-picks-grid">${picks.length ? picks.slice(0, 3).map(topicCard).join('') : memory.loading ? '<span class="skeleton skeleton-topic"></span>'.repeat(2) : memory.loadErrors?.knapps ? errorBox(memory.loadErrors.knapps, 'reload-base') : empty('No other published topics yet', 'New topics will appear here as they are published.')}</div></section>
+        ${resume}<section class="section"><div class="section-heading"><h2>Today’s picks</h2>${button('View all →', 'nav', 'text-button', 'data-page="explore"')}</div><div class="home-picks-grid">${picks.length ? picks.slice(0, 4).map(topicCard).join('') : memory.loading ? '<span class="skeleton skeleton-topic"></span>'.repeat(2) : memory.loadErrors?.knapps ? errorBox(memory.loadErrors.knapps, 'reload-base') : empty('No other published topics yet', 'New topics will appear here as they are published.')}</div></section>
         <section class="section"><div class="section-heading"><h2>Daily briefing</h2>${button('All briefs →', 'nav', 'text-button', 'data-page="news"')}</div><div class="home-news-grid">${memory.news.length ? memory.news.slice(0, 3).map(newsCard).join('') : memory.loading ? '<span class="skeleton skeleton-news"></span>'.repeat(2) : memory.loadErrors?.news ? errorBox(memory.loadErrors.news, 'reload-base') : empty('No published news briefs yet', 'The briefing will update when live articles are available.')}</div></section>
       </section><aside class="home-rail">
         <section class="card rail-card daily-mission-card"><div class="section-heading"><h2>Daily mission</h2><span class="rail-progress">${completed}/2 done</span></div><div class="mission-hero"><span class="mission-ring">${completed}/2</span><div><strong>A little every day</strong><small>${completed === 2 ? 'Today’s goal is complete.' : `${2 - completed} activities to reach today’s goal.`}</small></div></div><div class="mission-checklist"><span class="${activity.mission.read ? 'done' : ''}">✓ &nbsp; Read one story</span><span class="${activity.mission.quiz ? 'done' : ''}">✓ &nbsp; Complete the daily quiz</span></div>${button(activity.mission.read ? 'Take the daily quiz' : 'Continue learning', activity.mission.read ? 'quiz' : (featured ? 'open-knapp' : 'nav'), 'primary-button rail-action', activity.mission.read ? '' : `data-id="${featured ? esc(featured.id) : ''}" data-page="explore"`)}<div class="streak-panel"><span class="streak-icon">♨</span><span><b>${activity.streak} day streak</b><small>Reading activity on this browser</small></span></div><div class="week-strip">${week}</div></section>
@@ -317,12 +316,12 @@ import { demoData } from './demo-data.js'
   async function loadBase() {
     memory.loading = true; memory.loadErrors = {}
     const jobs = [
-      api('/categories').then((data) => { memory.categories = data || []; delete memory.demoSections.categories }).catch((error) => { memory.loadErrors.categories = error; memory.demoSections.categories = error; memory.categories = demoData.categories }),
-      api('/knapps?page=1&limit=20').then((data) => { memory.knapps = data || []; memory.knappsHasNext = memory.knapps.length === 20; delete memory.demoSections.knapps }).catch((error) => { memory.loadErrors.knapps = error; memory.demoSections.knapps = error; memory.knapps = demoData.knapps.slice(0, 20).map((item) => ({ ...item, demo: true })); memory.knappsHasNext = false }),
-      api(`/news?language=${newsLanguage()}&page=1&limit=12`).then((data) => { memory.news = data || []; memory.newsHasNext = memory.news.length === 12; delete memory.demoSections.news }).catch((error) => { memory.loadErrors.news = error; memory.demoSections.news = error; memory.news = demoData.news.map((item) => ({ ...item, demo: true })); memory.newsHasNext = false }),
+      api('/categories').then((data) => { memory.categories = data || []; delete memory.demoSections.categories }).catch((error) => { memory.loadErrors.categories = error; memory.demoSections.categories = error; memory.categories = [] }),
+      api('/knapps?page=1&limit=20').then((data) => { memory.knapps = data || []; memory.knappsHasNext = memory.knapps.length === 20; delete memory.demoSections.knapps }).catch((error) => { memory.loadErrors.knapps = error; memory.demoSections.knapps = error; memory.knapps = []; memory.knappsHasNext = false }),
+      api(`/news?language=${newsLanguage()}&page=1&limit=12`).then((data) => { memory.news = data || []; memory.newsHasNext = memory.news.length === 12; delete memory.demoSections.news }).catch((error) => { memory.loadErrors.news = error; memory.demoSections.news = error; memory.news = []; memory.newsHasNext = false }),
     ]
     await Promise.all(jobs)
-    memory.demoMode = Object.keys(memory.demoSections).length > 0
+    memory.demoMode = false
     memory.loading = false
     memory.progress = readLocal('contexta-progress', null)
     if (memory.token) {
@@ -372,11 +371,7 @@ import { demoData } from './demo-data.js'
       try {
         try { memory.currentKnapp = await api(`/knapps/${encodeURIComponent(id)}`) }
         catch (error) {
-          const sample = demoData.knapps.find((item) => item.id === id)
-          if (!sample) throw error
-          memory.currentKnapp = { ...sample, demo: true }
-          memory.demoSections.knapp = error
-          memory.demoMode = true
+          throw error
         }
         memory.progress = { itemType: 'knapp', itemId: id, tab: memory.readerTab, scrollPercent: 0, item: memory.currentKnapp }
         writeLocal('contexta-progress', memory.progress)
@@ -416,8 +411,8 @@ import { demoData } from './demo-data.js'
       memory.quiz = null
       memory.answer = null
       try { memory.quizzes = await api('/quizzes'); delete memory.demoSections.quizzes }
-      catch (error) { memory.quizzes = demoData.quizzes.map((item) => ({ ...item, demo: true })); memory.demoSections.quizzes = error }
-      memory.demoMode = Object.keys(memory.demoSections).length > 0
+      catch (error) { memory.quizzes = []; memory.demoSections.quizzes = error }
+      memory.demoMode = false
     } else if (page === 'stories') {
       memory.storyFilter ||= 'all'
       memory.storiesError = null
@@ -457,7 +452,7 @@ import { demoData } from './demo-data.js'
     try {
       if (id === 'daily') {
         try { memory.quiz = await api('/quizzes/daily'); delete memory.demoSections.quizzes }
-        catch (error) { memory.quiz = { ...demoData.quizzes[0], demo: true }; memory.demoSections.quizzes = error; memory.demoMode = true }
+        catch (error) { memory.quiz = null; memory.quizError = error; memory.demoSections.quizzes = error; memory.demoMode = false }
       } else memory.quiz = memory.quizzes.find((quiz) => quiz.id === id)
       if (!memory.quiz?.questions?.length) throw new Error('This quiz has no published questions.')
       memory.quizIndex = 0; memory.quizAnswers = []; memory.answer = null; memory.page = 'quiz'; renderPage()
@@ -638,7 +633,7 @@ import { demoData } from './demo-data.js'
     if (action === 'bookmark-affair') return toggleBookmark('current-affair', id)
     if (action === 'category') {
       memory.category = id; memory.categoryKnapps = null; memory.exploreError = null; memory.page = 'explore'
-      if (id) { try { const data = await api(`/knapps?categoryId=${encodeURIComponent(id)}&page=1&limit=20`); memory.categoryKnapps = Array.isArray(data) ? data : data.items || [] } catch (error) { memory.exploreError = error; memory.categoryKnapps = demoData.knapps.filter((item) => item.categoryId === id).map((item) => ({ ...item, demo: true })); memory.demoSections.knapps = error; memory.demoMode = true } }
+      if (id) { try { const data = await api(`/knapps?categoryId=${encodeURIComponent(id)}&page=1&limit=20`); memory.categoryKnapps = Array.isArray(data) ? data : data.items || [] } catch (error) { memory.exploreError = error; memory.categoryKnapps = []; memory.demoSections.knapps = error; memory.demoMode = false } }
       return renderPage()
     }
     if (action === 'reload-category') { const id = memory.category; return id ? (async () => { try { const data = await api(`/knapps?categoryId=${encodeURIComponent(id)}&page=1&limit=20`); memory.categoryKnapps = Array.isArray(data) ? data : data.items || []; memory.exploreError = null } catch (error) { memory.exploreError = error }; renderPage() })() : navigate('explore') }

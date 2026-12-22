@@ -214,3 +214,15 @@ body{background:#f7f8fa;color:#1a2735}
 .badge-cat,.save{position:absolute;top:12px;background:#fff;color:#16294a;border-radius:8px}.badge-cat{left:12px;padding:6px 10px;font-size:11px;font-weight:800}.save{right:12px;display:grid;place-items:center;width:38px;height:38px;border:0}.save.on .ico{fill:var(--orange);stroke:var(--orange)}
 .demo-note{color:var(--muted);font-size:12px}
 @media(max-width:900px){.shell{display:block!important}.side{position:static;height:auto;padding:12px}.side nav{display:flex;overflow-x:auto}.side nav p,.side-promo,.side-user{display:none}.side .side-link{width:auto;white-space:nowrap}.shell .topbar{position:static;height:auto;padding:12px;flex-wrap:wrap}.shell .global-search{width:100%}.header-date,.api-pill{display:none}}
+
+/* Layout fixes */
+.shell{background:linear-gradient(90deg,var(--surface) 271px,var(--line) 271px 272px,var(--canvas) 272px)}
+.side{border:0;scrollbar-width:none;padding-top:20px}.side>*{flex-shrink:0}.side .side-link{padding:10px 13px}.side nav p{margin-top:18px}
+.shell .topbar{display:flex!important;flex-wrap:nowrap;align-items:center;justify-content:space-between;height:86px;padding:0 36px;gap:20px}
+.shell .global-search{flex:0 1 528px;width:auto;margin:0}.shell .top-actions{flex:none;margin-left:auto}
+.shell .main{margin:0;padding-top:36px}
+.shell .quiet-button{border:1px solid var(--line);border-radius:11px;background:var(--surface);padding:14px 20px;font-size:14px}
+.shell .topic-card h3{margin:0 0 10px;font-size:18px}.shell .topic-card p{font-size:14px;margin-bottom:8px}.shell .topic-card .text-button{font-size:14px}
+.shell .home-feature{background-image:linear-gradient(120deg,#132a4c,#10233f)!important}.shell .home-feature::after{display:none}.shell .home-feature .feature-title{margin:6px 0 0}.shell .home-feature .feature-summary{margin:0}
+.shell .content-modes{display:flex;gap:8px;border:0;background:none;padding:0;margin-bottom:22px}.shell .content-mode{border:1px solid var(--line);border-radius:9px;background:var(--surface);padding:11px 16px;font-size:13px}.shell .content-mode.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media(max-width:900px){.shell{background:var(--canvas)}.shell .topbar{height:auto;flex-wrap:wrap;padding:12px}.shell .global-search{flex-basis:100%}}

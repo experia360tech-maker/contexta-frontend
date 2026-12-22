@@ -1,6 +1,6 @@
 # Contexta web
 
-Sidebar layout of the website. Keep this folder next to `app/` (sample data is read from it).
+Sidebar layout of the website.
 
 ```sh
 npm install
