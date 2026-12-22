@@ -7,6 +7,7 @@ function ContextaWebsite() {
 
   useEffect(() => {
     window.__contextaRender = setMarkup
+    window.CONTEXTA_API_BASE = import.meta.env.VITE_CONTEXTA_API_BASE || (import.meta.env.DEV ? '/api/mobile' : 'https://contexta-web-backend.onrender.com/api/mobile')
     import('../app.js').catch((error) => {
       setMarkup(`<div class="error-state">Could not open Contexta: ${String(error.message || error)}</div>`)
     })
