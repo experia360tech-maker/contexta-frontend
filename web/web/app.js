@@ -3,7 +3,7 @@
 (() => {
   const API = (window.CONTEXTA_API_BASE || 'https://contexta-web-backend.onrender.com/api/mobile').replace(/\/+$/, '')
   const memory = {
-    page: 'home', id: '', category: '', subject: '', exam: '', searchType: '', searchTerm: '',
+    page: 'home', id: '', category: '', subject: '', exam: '', searchType: '', searchTerm: '', authMode: 'login',
     categories: [], knapps: [], news: [], affairs: [], progress: null, quiz: null, quizIndex: 0, knappsHasNext: false, newsHasNext: false,
       demoSections: {}, demoMode: false, contentMode: 'all',
     quizAnswers: [], answer: null, user: (() => { try { return JSON.parse(localStorage.getItem('contexta-user') || 'null') } catch { return null } })(),
@@ -43,16 +43,20 @@
     topics: 'M12 3l9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5', knapp: 'M12 6c-2-2-5-2-9-1v14c4-1 7-1 9 1 2-2 5-2 9-1V5c-4-1-7-1-9 1v14',
     target: 'M12 3a9 9 0 100 18 9 9 0 000-18zm0 5a4 4 0 100 8 4 4 0 000-8z', news: 'M3 5h18v14H3zM7 9h4v4H7zM14 9h4M14 13h4M7 16h11',
     mark: 'M6 3h12v18l-6-4-6 4z', quiz: 'M8 4H5v17h14V4h-3M8 2h8v4H8zM8 11h8M8 15h6', user: 'M12 4a4 4 0 100 8 4 4 0 000-8zM4 21c1-4 4-6 8-6s7 2 8 6',
-    gear: 'M12 9a3 3 0 100 6 3 3 0 000-6zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2', bell: 'M6 9a6 6 0 0112 0c0 7 2 8 2 8H4s2-1 2-8M10 21h4', search: 'M11 4a7 7 0 100 14 7 7 0 000-14zM16 16l5 5'
+    gear: 'M12 9a3 3 0 100 6 3 3 0 000-6zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2', bell: 'M6 9a6 6 0 0112 0c0 7 2 8 2 8H4s2-1 2-8M10 21h4', search: 'M11 4a7 7 0 100 14 7 7 0 000-14zM16 16l5 5',
+    mail: 'M3 5h18v14H3zM3 6l9 7 9-7', lock: 'M5 10h14v11H5zM8 10V7a4 4 0 118 0v3', eye: 'M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12zM12 9a3 3 0 100 6 3 3 0 000-6z', eyeOff: 'M3 3l18 18M10.6 6.2A10 10 0 0112 6c6.5 0 10 6 10 6a16 16 0 01-3.2 3.7M6.2 6.7C3.5 8.2 2 12 2 12s3.5 6 10 6c1.4 0 2.6-.3 3.7-.8',
+    play: 'M7 4l13 8-13 8z', bolt: 'M13 2L4 13h7l-1 9 10-13h-7z', brain: 'M12 4a4 4 0 00-7 3 4 4 0 00-1 7 4 4 0 004 6h4zM12 4a4 4 0 017 3 4 4 0 011 7 4 4 0 01-4 6h-4zM8 8v2m8-2v2m-8 4h2m4 0h2', users: 'M16 21v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2M9.5 11a4 4 0 100-8 4 4 0 000 8zM20 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75', leaf: 'M20 4c-9 0-15 3-15 10a6 6 0 006 6c7 0 9-7 9-16zM4 20c3-5 6-7 11-10',
+    landmark: 'M3 21h18M5 21V10h14v11M3 10h18L12 3zM9 13v5m6-5v5', coins: 'M5 6c0-2 3-3 6-3s6 1 6 3-3 3-6 3-6-1-6-3zM5 6v4c0 2 3 3 6 3m6-7v4M3 14c0-2 3-3 6-3s6 1 6 3-3 3-6 3-6-1-6-3zM3 14v4c0 2 3 3 6 3s6-1 6-3v-4m0 1c3 0 6-1 6-3V8', chart: 'M4 20V11m5 9V5m5 15v-6m5 6V3M2 20h20', globe: 'M12 22a10 10 0 100-20 10 10 0 000 20zM2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20', beaker: 'M9 3h6M10 3v7l-6 10a1 1 0 001 1h14a1 1 0 001-1l-6-10V3M7 15h10', scale: 'M12 3v18M5 7h14M5 7l-3 6h6zM19 7l-3 6h6zM7 21h10'
   }
   const icon = (name) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[name]}"/></svg>`
   function shell(content, active = memory.page) {
-    const current = active === 'explore' ? (memory.section || 'explore') : active
+    const current = active === 'auth' ? 'home' : active === 'explore' ? (memory.section || 'explore') : active
     const name = memory.user?.name || readLocal('contexta-display-name', '') || 'Guest reader'
     const item = ([key, ic, label]) => `<button class="side-link ${current === key ? 'active' : ''}" ${current === key ? 'aria-current="page"' : ''} ${['topics', 'knapp', '5w1h'].includes(key) ? `data-action="section" data-section="${key}"` : `data-action="nav" data-page="${key}"`}>${icon(ic)}<span>${label}</span></button>`
     const discover = [['home','home','Home'],['explore','explore','Explore'],['topics','topics','Topics'],['knapp','knapp','Knapp'],['5w1h','target','5W1H'],['news','news','Daily Briefing']]
     const learning = [['knowledge','mark','My Knowledge'],['quiz','quiz','Quizzes'],['profile','user','Profile'],['settings','gear','Settings']]
-    return `<div class="shell" data-theme="${memory.theme}">
+    const headerLinks = [['home','Home','home'],['explore','Explore','explore'],['topics','Topics','topics'],['knapp','Knapp','knapp'],['5w1h','5W1H','5w1h'],['news','Daily Briefing','news']]
+    return `<div class="shell ${memory.page === 'auth' ? 'auth-shell' : ''}" data-theme="${memory.theme}">
       <aside class="side">
         <button class="side-brand" data-action="nav" data-page="home"><span class="side-logo">${icon('knapp')}</span><span><b>Contexta<i>.</i></b><small>Know more. Understand better.</small></span></button>
         <nav aria-label="Main navigation"><p>DISCOVER</p>${discover.map(item).join('')}<p>YOUR LEARNING</p>${learning.map(item).join('')}</nav>
@@ -61,10 +65,19 @@
       </aside>
       <div class="workspace">
         <header class="topbar">
+          <button class="top-brand" data-action="nav" data-page="home"><span class="top-brand-mark">${icon('knapp')}</span><span class="top-brand-copy"><b>Contexta<i>.</i></b><small>Know more. Understand better.</small></span></button>
+          <nav class="header-links" aria-label="Primary navigation">${headerLinks.map(([key, label, page]) => `<button class="${(['topics','knapp','5w1h'].includes(key)) ? (current === page ? 'active' : '') : (current === page) ? 'active' : ''}" ${['topics','knapp','5w1h'].includes(key) ? `data-action="section" data-section="${page}"` : `data-action="nav" data-page="${page}"`}>${label}</button>`).join('')}</nav>
           <form class="global-search" id="global-search-form" role="search">${icon('search')}<input name="query" id="global-search" value="${memory.page === 'search' ? esc(memory.searchTerm) : ''}" placeholder="Search topics, articles, quizzes…" autocomplete="off" aria-label="Search topics, articles and quizzes"/><kbd>⌘ K</kbd></form>
           <div class="top-actions"><span class="header-date">${new Date().toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long' })}</span><button class="square" aria-label="Unread topics" data-action="knowledge-tab" data-tab="unread">${icon('bell')}</button><button class="square" data-action="nav" data-page="${memory.user ? 'profile' : 'auth'}">${icon('user')} ${memory.user ? 'Account' : 'Sign in'}</button></div>
         </header>
-        <main class="main">${content}<footer class="footer"><strong>Contexta.</strong><span>Read · Understand · Remember</span><button class="text-button" data-action="nav" data-page="settings">Settings</button></footer></main>
+        <main class="main">${content}<footer class="footer site-footer">
+          <div class="footer-main"><section class="footer-about"><button class="footer-brand" data-action="nav" data-page="home"><span>${icon('knapp')}</span><strong>Contexta<i>.</i></strong></button><b class="footer-tagline">Know more. Understand better.</b><p>A modern knowledge hub with bite-sized explainers, 5W1H analysis, quizzes, and daily briefings — all in one place.</p><div class="footer-socials" aria-label="Explore Contexta"><button data-action="nav" data-page="explore" aria-label="Explore topics">${icon('explore')}</button><button data-action="nav" data-page="quiz" aria-label="Quizzes">${icon('quiz')}</button><button data-action="nav" data-page="knowledge" aria-label="My Knowledge">${icon('mark')}</button></div></section>
+            <nav class="footer-column" aria-label="Explore"><h3>Explore</h3><button data-action="nav" data-page="home">Home</button><button data-action="nav" data-page="explore">Explore topics</button><button data-action="nav" data-page="news">Daily briefing</button><button data-action="section" data-section="5w1h">5W1H analysis</button><button data-action="section" data-section="knapp">Knapp</button><button data-action="section" data-section="topics">Topics</button></nav>
+            <nav class="footer-column" aria-label="Resources"><h3>Resources</h3><button data-action="nav" data-page="quiz">Quizzes</button><button data-action="nav" data-page="knowledge">My Knowledge</button><button data-action="nav" data-page="stories">Story timelines</button><button data-action="nav" data-page="revision">Smart revision</button><button data-action="nav" data-page="views-360">360° views</button></nav>
+            <nav class="footer-column" aria-label="Support"><h3>Support</h3><button data-action="settings-help">Help &amp; feedback</button><button data-action="nav" data-page="settings">Settings</button><button data-action="nav" data-page="profile">Account</button><button data-action="nav" data-page="auth">Sign in</button></nav>
+            <section class="footer-contact"><h3>Get in touch</h3><p>Looking for help with your account or learning space?</p><button class="footer-contact-button" data-action="settings-help">${icon('mail')}<span>Help &amp; feedback</span><b>→</b></button><small>Support contact options are not connected yet.</small></section>
+          </div><div class="footer-landscape" aria-hidden="true"><span class="footer-wave wave-one"></span><span class="footer-wave wave-two"></span><span class="footer-landmark book-landmark">${icon('knapp')}</span><span class="footer-city">▂ ▅ ▃ ▇ ▄ ▂ ▆ ▃ ▅</span><span class="footer-landmark cap-landmark">✦</span></div>
+          <div class="footer-bottom"><span>© ${new Date().getFullYear()} <b>Contexta.</b> All rights reserved.</span><div><button data-action="nav" data-page="home">About Contexta</button><button data-action="nav" data-page="settings">Settings &amp; preferences</button></div></div></footer></main><nav class="p-tabs" aria-label="Mobile navigation">${[['home','home','Home'],['explore','explore','Explore'],['news','news','News'],['quiz','quiz','Quiz'],['profile','user','Profile']].map(([p,i,l]) => `<button class="${current === p ? 'active' : ''}" data-action="nav" data-page="${p}">${icon(i)}<span>${l}</span></button>`).join('')}</nav>
       </div>
     </div>`
   }
@@ -72,8 +85,11 @@
   function empty(title, body) { return `<div class="empty-state"><span class="brand-mark">C</span><h3>${esc(title)}</h3><p>${esc(body)}</p></div>` }
   function errorBox(error, retry = '') { return `<div class="error-state"><b>Could not load this right now.</b><p>${esc(error?.message || 'Check your connection and try again.')}</p>${error?.endpoint ? `<small class="error-endpoint">${esc(error.endpoint)}</small>` : ''}${retry ? button('Retry', retry, 'quiet-button') : ''}</div>` }
   function pageHead(eyebrow, title, description = '') { return `<div class="page-head"><div><div class="kicker">${esc(eyebrow)}</div><h1>${esc(title)}</h1></div>${description ? `<p>${esc(description)}</p>` : ''}</div>` }
-  const categoryGlyphs = { money: '◉', briefcase: '▰', leaf: '♧', scale: '⚖', landmark: '⌂', users: '◎', 'cpu-64-bit': '✦', earth: '◉' }
-  function categoryGlyph(category) { return categoryGlyphs[category.icon] || categoryGlyphs[category.id] || '◇' }
+  function categoryGlyph(category) {
+    const value = `${category.name || ''} ${category.id || ''} ${category.icon || ''}`.toLowerCase()
+    const name = /politic|government|landmark/.test(value) ? 'landmark' : /budget|econom|money|finance/.test(value) ? 'coins' : /business|market|chart/.test(value) ? 'chart' : /environment|climate|leaf/.test(value) ? 'leaf' : /society|social|user/.test(value) ? 'users' : /world|earth|globe/.test(value) ? 'globe' : /science|research|beaker/.test(value) ? 'beaker' : /law|scale/.test(value) ? 'scale' : /tech|cpu/.test(value) ? 'gear' : null
+    return name ? icon(name) : '◇'
+  }
   const catName = (id) => memory.categories.find((c) => c.id === id)?.name || id || 'Topic'
   function topicCard(item) {
     const label = (memory.page === 'explore' && { knapp: 'Knapp', '5w1h': '5W1H' }[memory.section]) || 'Read'
@@ -97,25 +113,49 @@
     const featuredIndex = memory.knapps.length ? (memory.featureIndex || 0) % memory.knapps.length : 0
     const featured = memory.knapps[featuredIndex]
     const interests = readLocal('contexta-preferences', {}).interests || []
-    const picks = memory.knapps.filter((item) => item.id !== featured?.id && (!interests.length || interests.includes(item.categoryId))).slice(0, 4)
+    const picks = memory.knapps.filter((item) => item.id !== featured?.id && (!interests.length || interests.includes(item.categoryId))).slice(0, 3)
     const activity = progressLabel()
     const completed = Number(activity.mission.read) + Number(activity.mission.quiz)
-    const resume = memory.progress?.item ? `<div class="mission"><div class="mission-ring">↗</div><div><strong>Continue reading</strong><small>${esc(memory.progress.item.title || 'Your last topic')} · ${Math.round(memory.progress.scrollPercent || 0)}% complete</small></div>${button('Continue', 'resume', 'primary-button')}</div>` : ''
-    const categories = memory.categories.slice(0, 8)
-    const savedCount = getGuestBookmarks().length
+    const categoryPriority = ['politics', 'economy', 'science', 'environment', 'society', 'technology']
+    const categoryRank = (category) => {
+      const name = String(category.name || '').toLowerCase()
+      const aliases = [
+        ['politics', 'policy', 'government'],
+        ['economy', 'economic', 'budget', 'business', 'finance'],
+        ['science', 'research'],
+        ['environment', 'climate', 'nature'],
+        ['society', 'social', 'world'],
+        ['technology', 'tech', 'digital']
+      ]
+      const index = aliases.findIndex((terms) => terms.some((term) => name.includes(term)))
+      return index < 0 ? categoryPriority.length : index
+    }
+    const categories = memory.categories.slice().sort((a, b) => categoryRank(a) - categoryRank(b)).slice(0, 6)
+    const findCategory = (...terms) => categories.find((category) => terms.some((term) => String(category.name || '').toLowerCase().includes(term)))
+    const pathCategories = [findCategory('environment', 'climate'), findCategory('economy', 'budget', 'business'), findCategory('technology', 'science')].filter(Boolean)
+    for (const category of categories) if (pathCategories.length < 3 && !pathCategories.some((item) => item.id === category.id)) pathCategories.push(category)
+    const pathItemFor = (category) => memory.knapps.find((item) => item.categoryId === category?.id)
     const week = Array.from({ length: 7 }, (_, offset) => { const date = new Date(); date.setDate(date.getDate() - 6 + offset); const key = date.toISOString().slice(0, 10); const record = readLocal('contexta-activity', {}).days?.[key]; return `<span class="week-day ${record?.read || record?.quiz ? 'week-day-done' : ''} ${offset === 6 ? 'week-day-today' : ''}"><small>${date.toLocaleDateString(undefined, { weekday: 'short' })}</small><b>${date.getDate()}</b></span>` }).join('')
-    const hero = featured ? `<section class="home-feature" style="--feature-image:url('${esc(featured.imageUrl || '')}')"><span class="feature-label">✦ IN FOCUS</span><h2 class="feature-title">${esc(featured.title)}</h2><p class="feature-summary">${esc(featured.summary)}</p><span class="feature-meta">◷ ${Number(featured.readTimeMin) || 0} min read&nbsp; · &nbsp;${esc(featured.categoryId || 'Topic')}</span><div class="feature-controls">${button('Read the story', 'open-knapp', 'feature-read-button', `data-id="${esc(featured.id)}"`)}${button(isBookmarked('knapp', featured.id) ? 'Saved ✓' : 'Save story', 'bookmark', 'feature-save-button', `data-id="${esc(featured.id)}"`)}${memory.knapps.length > 1 ? `<div class="carousel-controls">${button('‹', 'feature-prev', 'carousel-arrow', 'aria-label="Previous featured topic"')}${button(`${featuredIndex + 1} / ${memory.knapps.length}`, 'feature-next', 'carousel-count', 'aria-label="Next featured topic"')}${button('›', 'feature-next', 'carousel-arrow', 'aria-label="Next featured topic"')}</div>` : ''}</div></section>` : `<div class="home-feature home-feature-empty"><span class="feature-label">WELCOME TO CONTEXTA</span><h2 class="feature-title">Read the story.<br/>Understand the context.</h2><p class="feature-summary">Published topics will appear here when they are available from the Contexta API.</p>${button('Explore topics →', 'nav', 'feature-read-button', 'data-page="explore"')}</div>`
-    const displayName = memory.user?.name || readLocal('contexta-display-name', '')
-    return `<div class="home-heading"><div><span class="kicker">YOUR CONTEXT, EVERY DAY</span><h1>Good ${new Date().getHours() < 12 ? 'morning' : new Date().getHours() < 17 ? 'afternoon' : 'evening'}${displayName ? `, ${esc(displayName.split(' ')[0])}` : ''} ☀️</h1><p>Stay informed. Understand the bigger picture.</p></div>${button('▤ &nbsp; Daily quiz', 'quiz', 'quiet-button home-daily-quiz')}</div>
-      <div class="home-layout"><section class="home-main-column">${hero}
-        <section class="quick-access-grid" aria-label="Quick learning features">${[['knapp', '▣', 'Knapp', 'Quick reads', 'explore'], ['5w1h', '◎', '5W1H', 'Deep context', 'explore'], ['quiz', '☷', 'Quiz', 'Test yourself', 'quiz'], ['explore', '◈', 'Explore', 'Discover more', 'explore']].map(([key, icon, label, caption, page]) => `<button class="quick-access-card quick-${key}" data-action="${key === 'knapp' || key === '5w1h' ? 'quick-format' : 'nav'}" data-mode="${key}" data-page="${page}"><span class="quick-icon">${icon}</span><span><b>${label}</b><small>${caption}</small></span><span class="quick-arrow">›</span></button>`).join('')}</section>
-        <section class="section home-category-section"><div class="section-heading"><h2>Explore by category</h2>${button('Explore all →', 'nav', 'text-button', 'data-page="explore"')}</div><div class="category-grid">${categories.length ? categories.map((category) => `<button class="category-tile" data-action="category" data-id="${esc(category.id)}"><span class="category-symbol">${categoryGlyph(category)}</span><b>${esc(category.name)}</b></button>`).join('') : memory.loading ? '<span class="skeleton skeleton-category"></span>'.repeat(8) : memory.loadErrors?.categories ? errorBox(memory.loadErrors.categories, 'reload-base') : empty('No categories available', 'The category endpoint returned no published records.')}</div></section>
-        ${resume}<section class="section"><div class="section-heading"><h2>Today’s picks</h2>${button('View all →', 'nav', 'text-button', 'data-page="explore"')}</div><div class="home-picks-grid">${picks.length ? picks.slice(0, 4).map(topicCard).join('') : memory.loading ? '<span class="skeleton skeleton-topic"></span>'.repeat(2) : memory.loadErrors?.knapps ? errorBox(memory.loadErrors.knapps, 'reload-base') : empty('No other published topics yet', 'New topics will appear here as they are published.')}</div></section>
-        <section class="section"><div class="section-heading"><h2>Daily briefing</h2>${button('All briefs →', 'nav', 'text-button', 'data-page="news"')}</div><div class="home-news-grid">${memory.news.length ? memory.news.slice(0, 3).map(newsCard).join('') : memory.loading ? '<span class="skeleton skeleton-news"></span>'.repeat(2) : memory.loadErrors?.news ? errorBox(memory.loadErrors.news, 'reload-base') : empty('No published news briefs yet', 'The briefing will update when live articles are available.')}</div></section>
-      </section><aside class="home-rail">
-        <section class="card rail-card daily-mission-card"><div class="section-heading"><h2>Daily mission</h2><span class="rail-progress">${completed}/2 done</span></div><div class="mission-hero"><span class="mission-ring">${completed}/2</span><div><strong>A little every day</strong><small>${completed === 2 ? 'Today’s goal is complete.' : `${2 - completed} activities to reach today’s goal.`}</small></div></div><div class="mission-checklist"><span class="${activity.mission.read ? 'done' : ''}">✓ &nbsp; Read one story</span><span class="${activity.mission.quiz ? 'done' : ''}">✓ &nbsp; Complete the daily quiz</span></div>${button(activity.mission.read ? 'Take the daily quiz' : 'Continue learning', activity.mission.read ? 'quiz' : (featured ? 'open-knapp' : 'nav'), 'primary-button rail-action', activity.mission.read ? '' : `data-id="${featured ? esc(featured.id) : ''}" data-page="explore"`)}<div class="streak-panel"><span class="streak-icon">♨</span><span><b>${activity.streak} day streak</b><small>Reading activity on this browser</small></span></div><div class="week-strip">${week}</div></section>
-        <section class="card rail-card"><div class="section-heading"><h2>5W1H highlights</h2>${button('Browse →', 'nav', 'text-button', 'data-page="explore"')}</div>${memory.knapps.slice(0, 3).map((item) => `<button class="rail-story" data-action="open-knapp" data-id="${esc(item.id)}"><span class="rail-thumb" style="background-image:url('${esc(item.imageUrl || '')}')"></span><span><b>${esc(item.title)}</b><small>${Number(item.readTimeMin) || 0} min · ${esc(item.categoryId)}</small></span></button>`).join('') || '<p class="callout">Published topics will appear here.</p>'}</section>
-        <section class="card rail-card"><div class="section-heading"><h2>My Knowledge</h2>${button('Open →', 'nav', 'text-button', 'data-page="knowledge"')}</div><div class="knowledge-stats"><div><b>${savedCount}</b><small>Saved</small></div><div><b>${activity.reads.length}</b><small>Read</small></div><div><b>${activity.xp}</b><small>XP · this device</small></div></div><button class="knowledge-summary" data-action="nav" data-page="knowledge"><span class="knowledge-icon">▣</span><span><b>Your learning vault</b><small>Bookmarks, notes and quiz history</small></span><span class="knowledge-arrow">›</span></button></section>
+    const previewTitle = featured ? esc(featured.title) : 'Discover a new idea today'
+    const previewImage = featured?.imageUrl ? `style="--preview-image:url('${esc(featured.imageUrl)}')"` : ''
+    const homePreview = `<div class="home-preview-stage" aria-label="Contexta learning dashboard preview"><div class="preview-orbit"></div><div class="preview-plant" aria-hidden="true">${icon('leaf')}<i></i><b></b></div><div class="preview-laptop"><div class="preview-screen"><div class="preview-topline"><b><span>◒</span> Contexta</b><span class="preview-search">⌕ &nbsp; Search topics, articles, quizzes…</span><i>◉</i></div><div class="preview-ui"><div class="preview-nav"><b>⌂ &nbsp; Home</b><span>◇ &nbsp; Explore</span><span>▱ &nbsp; Topics</span><span>◎ &nbsp; 5W1H</span></div><div class="preview-main"><strong>Good ${new Date().getHours() < 12 ? 'morning' : new Date().getHours() < 17 ? 'afternoon' : 'evening'}!</strong><small>Continue your learning journey</small><button class="preview-story" data-action="${featured ? 'open-knapp' : 'nav'}" ${featured ? `data-id="${esc(featured.id)}"` : 'data-page="explore"'} ${previewImage}><span>IN FOCUS</span><b>${previewTitle}</b><small>${featured ? `${Number(featured.readTimeMin) || 0} min read · ${esc(catName(featured.categoryId))}` : 'Explore published topics'}</small></button><div class="preview-topics"><span>⌂<small>Politics</small></span><span>▥<small>Economy</small></span><span>✣<small>Science</small></span><span>♧<small>Environment</small></span></div></div><div class="preview-mission"><b>Daily Mission</b><span class="preview-ring">${completed}/2</span><small>Read one article</small><small>Complete today’s quiz</small><i>Learning streak · ${activity.streak} days</i></div></div></div><div class="preview-laptop-base"></div></div><div class="preview-phone"><div class="phone-camera"></div><b>◒ Contexta</b><span>Good morning!</span><div class="phone-story" ${previewImage}><small>IN FOCUS</small><b>${previewTitle}</b><i>${featured ? `${Number(featured.readTimeMin) || 0} min read` : 'Start exploring'}</i></div><div class="phone-bottom"><span>⌂<small>Home</small></span><span>⌕<small>Explore</small></span><span>▱<small>My notes</small></span></div></div></div>`
+    const categoryContent = categories.length ? categories.map((category) => `<button class="home-topic-tile" data-action="category" data-id="${esc(category.id)}"><span>${categoryGlyph(category)}</span><b>${esc(category.name)}</b></button>`).join('') : memory.loading ? '<span class="skeleton skeleton-category"></span>'.repeat(6) : memory.loadErrors?.categories ? errorBox(memory.loadErrors.categories, 'reload-base') : empty('No categories available', 'Published categories will appear here.')
+    const picksContent = picks.length ? picks.map(topicCard).join('') : memory.loading ? '<span class="skeleton skeleton-topic"></span>'.repeat(3) : memory.loadErrors?.knapps ? errorBox(memory.loadErrors.knapps, 'reload-base') : empty('No other published topics yet', 'New topics will appear here as they are published.')
+    const pathAction = (category, item) => item ? `data-action="open-knapp" data-id="${esc(item.id)}"` : `data-action="category" data-id="${esc(category.id)}"`
+    const pathCard = (category, large = false) => { const item = pathItemFor(category); const image = item?.imageUrl ? `style="--path-image:url('${esc(item.imageUrl)}')"` : ''; const title = esc(item?.title || `${category.name} in context`); const summary = esc(item?.summary || `Explore explainers and current perspectives on ${String(category.name).toLowerCase()}.`); return `<button class="home-path-card ${large ? 'featured-path' : ''}" ${pathAction(category, item)} ${image}><span class="path-image"></span><span class="path-copy"><small>LEARNING PATH</small><b>${title}</b><em>${summary}</em>${large ? '<strong>Start path&nbsp; →</strong>' : ''}</span><span class="path-arrow">→</span></button>` }
+    const pathCards = pathCategories.slice(0, 3)
+    const pathContent = pathCards.length ? `<div class="home-path-feature">${pathCard(pathCards[0], true)}</div><div class="home-path-list">${pathCards.slice(1).map((category) => pathCard(category)).join('')}</div>` : `<div class="home-path-empty">${empty('Learning paths are coming soon', 'Explore a subject to start building your learning journey.')}</div>`
+    const sectionHead = (title, label, page) => `<div class="x-head"><h2>${title}</h2>${button(label, 'nav', 'text-button', `data-page="${page}"`)}</div>`
+    const featureAction = featured ? `data-action="open-knapp" data-id="${esc(featured.id)}"` : 'data-action="nav" data-page="explore"'
+    return `<div class="p-home"><div class="p-main">
+        <button class="p-feature" ${featureAction}><span class="p-image" ${featured?.imageUrl ? `style="background-image:url('${esc(featured.imageUrl)}')"` : ''}></span><span class="p-copy"><small>In focus today</small><b>${previewTitle}</b><em>${esc(featured?.summary || 'Pick a subject and start with a short explainer.')}</em><strong>Read article</strong></span></button>
+        ${memory.progress?.item ? `<button class="resume-banner" data-action="resume"><span>↗</span><span><b>Continue reading</b><small>${esc(memory.progress.item.title || 'Your last topic')} · ${Math.round(memory.progress.scrollPercent || 0)}% complete</small></span><i>→</i></button>` : ''}
+        <section>${sectionHead('Today’s picks', 'View all', 'explore')}<div class="p-grid">${picksContent}</div></section>
+        <section>${sectionHead('Subjects', 'All topics', 'explore')}<div class="p-subjects">${categoryContent}</div></section>
+        <section>${sectionHead('Daily briefing', 'All briefs', 'news')}<div class="p-grid">${memory.news.length ? memory.news.slice(0, 3).map(newsCard).join('') : memory.loading ? '<span class="skeleton skeleton-news"></span>'.repeat(3) : memory.loadErrors?.news ? errorBox(memory.loadErrors.news, 'reload-base') : empty('No news briefs yet', 'Briefs will appear here when published.')}</div></section>
+      </div><aside class="p-rail">
+        <section class="card p-panel"><h2>Today’s goal</h2><p>${completed} of 2 done</p><progress max="2" value="${completed}"></progress><ul><li class="${activity.mission.read ? 'done' : ''}">Read one article</li><li class="${activity.mission.quiz ? 'done' : ''}">Complete the quiz</li></ul>${button(activity.mission.read ? 'Take the daily quiz' : 'Continue learning', activity.mission.read ? 'quiz' : (featured ? 'open-knapp' : 'nav'), 'primary-button', activity.mission.read ? '' : `data-id="${featured ? esc(featured.id) : ''}" data-page="explore"`)}</section>
+        <section class="card p-panel"><h2>Streak: ${activity.streak} days</h2><div class="week-strip">${week}</div></section>
       </aside></div>`
   }
   function onboardingView() {
@@ -227,6 +267,7 @@
     const displayName = readLocal('contexta-display-name', '')
     const switchControl = (label, checked, action) => `<button class="setting-switch ${checked ? 'is-on' : ''}" type="button" role="switch" aria-label="${label}" aria-checked="${checked}" data-action="${action}"><span></span></button>`
     return `${pageHead('PREFERENCES', 'Settings', 'Customize your Contexta experience.')}
+      <section class="card settings-panel" aria-labelledby="feed-interests-title"><h2 id="feed-interests-title">Personalize your feed</h2><p class="callout">Choose subjects for your recommendations. You can select more than one.</p><div class="chip-row" style="flex-wrap:wrap">${memory.categories.length ? memory.categories.map((category) => `<button class="chip ${(prefs.interests || []).includes(category.id) ? 'active' : ''}" type="button" aria-pressed="${(prefs.interests || []).includes(category.id)}" data-action="interest-toggle" data-id="${esc(category.id)}">${esc(category.name)} ${(prefs.interests || []).includes(category.id) ? '✓' : '+'}</button>`).join('') : '<p class="callout">Subjects will appear when categories are available.</p>'}</div></section>
       <section class="card settings-panel" aria-labelledby="reading-settings-title"><h2 id="reading-settings-title">Reading &amp; display</h2>
         <div class="setting-row"><div class="setting-copy"><b>Dark mode</b><small>Switch between light and dark themes.</small></div>${switchControl('Dark mode', memory.theme === 'dark', 'toggle-theme')}</div>
         <div class="setting-row"><div class="setting-copy"><label for="setting-font-size">Reading text size</label><small>Adjust the article reader’s text size.</small></div><select id="setting-font-size" aria-label="Reading text size"><option value="16" ${fontSize === 16 ? 'selected' : ''}>16 px</option><option value="18" ${fontSize === 18 ? 'selected' : ''}>18 px</option><option value="20" ${fontSize === 20 ? 'selected' : ''}>20 px</option><option value="22" ${fontSize === 22 ? 'selected' : ''}>22 px</option></select></div>
@@ -241,8 +282,23 @@
       </section>`
   }
   function authView() {
-    return `${pageHead('WELCOME TO CONTEXTA', 'Sign in or create an account', 'Sync your saved topics and quiz results.')}
-      <form class="card form auth-card" id="auth-form"><span class="auth-mark">C</span><label for="auth-mode">Account action</label><select id="auth-mode" name="mode"><option value="login">Sign in</option><option value="register">Create account</option></select><div id="name-field" hidden><label for="auth-name">Full name</label><input id="auth-name" name="name" autocomplete="name"/></div><label for="auth-email">Email</label><input id="auth-email" name="email" type="email" autocomplete="email" required/><label for="auth-password">Password</label><input id="auth-password" name="password" type="password" autocomplete="current-password" minlength="8" required/><p class="callout" id="auth-message">Passwords need at least 8 characters.</p><button class="primary-button" type="submit">Continue</button><button class="text-button" type="button" data-action="forgot-password">Forgot password?</button><p class="callout">Password reset and social sign-in are not available in the current backend API.</p></form>`
+    const registering = memory.authMode === 'register'
+    return `<section class="auth-journey" aria-label="Sign in to Contexta">
+      <div class="auth-welcome"><span class="home-hero-kicker">WELCOME TO CONTEXTA</span><h1>Sign in to continue<br/>your learning journey.</h1><p>Access your saved topics, quiz results, and personalized recommendations — all in one place.</p>
+        <div class="auth-benefits"><div><i>${icon('mark')}</i><span><b>Continue where you left off</b><small>Pick up your learning anytime, anywhere.</small></span></div><div><i>${icon('topics')}</i><span><b>Save &amp; organize topics</b><small>Build your personalized knowledge hub.</small></span></div><div><i>${icon('target')}</i><span><b>Track your progress</b><small>See your learning streaks and achievements.</small></span></div></div>
+        <div class="auth-illustration" aria-hidden="true"><span class="auth-ill-glow"></span><span class="auth-cap">◆</span><span class="auth-ill-book book-one"></span><span class="auth-ill-book book-two"></span><span class="auth-tablet"><span>${icon('knapp')}</span></span><span class="auth-plant">♧</span></div>
+      </div>
+      <form class="card form auth-card auth-journey-card" id="auth-form"><span class="auth-mark">C</span><h2>Welcome back to <em>Contexta</em></h2><p class="auth-subtitle">Sign in to access your personalized learning space.</p>
+        <select class="auth-mode-value" id="auth-mode" name="mode" aria-label="Account action"><option value="login" ${registering ? '' : 'selected'}>Sign in</option><option value="register" ${registering ? 'selected' : ''}>Create account</option></select>
+        <div id="name-field" ${registering ? '' : 'hidden'}><label for="auth-name">Full name</label><input id="auth-name" name="name" autocomplete="name" placeholder="Enter your full name" ${registering ? 'required' : ''}/></div>
+        <label for="auth-email">Email</label><div class="auth-input-wrap"><span>${icon('mail')}</span><input id="auth-email" name="email" type="email" autocomplete="email" placeholder="Enter your email address" required/></div>
+        <label for="auth-password">Password</label><div class="auth-input-wrap"><span>${icon('lock')}</span><input id="auth-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" minlength="8" required/><button type="button" class="auth-password-toggle" data-action="auth-password-toggle" aria-label="Show password">${icon('eye')}</button></div>
+        <div class="auth-options"><label class="auth-check"><input type="checkbox" name="remember"/><span>Keep me signed in</span></label><button class="auth-inline-link" type="button" data-action="forgot-password">Forgot password?</button></div>
+        <p class="callout auth-message" id="auth-message" aria-live="polite"></p><button class="primary-button auth-submit" type="submit">${registering ? 'Create account' : 'Sign in'}</button>
+        <div class="auth-divider"><span></span><small>or continue with</small><span></span></div><div class="auth-social"><button type="button" data-action="auth-social" data-provider="Google"><b class="google-mark">G</b>Continue with Google</button><button type="button" data-action="auth-social" data-provider="GitHub"><b class="github-mark">●</b>Continue with GitHub</button></div>
+        <p class="auth-create">${registering ? 'Already have an account?' : 'Don’t have an account?'} <button type="button" data-action="auth-mode-toggle">${registering ? 'Sign in' : 'Create an account'}</button></p>
+      </form>
+    </section>`
   }
   function detailView() {
     const item = memory.currentKnapp
@@ -292,7 +348,8 @@
       <section class="section"><div class="section-heading"><h2>Quiz history</h2></div><div class="card">${history.length ? history.map((r) => `<div class="list-item">${esc(r.title)} <span style="float:right">${r.score}/${r.total}</span></div>`).join('') : empty('No quiz attempts yet', 'Complete a quiz to begin your history.')}</div></section>`
   }
 
-  function recordsFrom(data) { return Array.isArray(data) ? data : data?.docs || data?.items || data?.queue || data?.results || [] }
+  function recordsFrom(data) { return Array.isArray(data) ? data : data?.docs || data?.items || data?.queue || data?.results || data?.entries || [] }
+  function contentItems(data) { return Array.isArray(data) ? data : Array.isArray(data?.items) ? data.items : [] }
   function storiesView() {
     const stories = recordsFrom(memory.stories)
     return `${pageHead('FOLLOW THE CONTEXT', 'Story timelines', 'Explore published stories and their connected updates.')}<div class="toolbar"><button class="chip ${memory.storyFilter === 'all' ? 'active' : ''}" data-action="story-filter" data-filter="all">Discover</button><button class="chip ${memory.storyFilter === 'followed' ? 'active' : ''}" data-action="story-filter" data-filter="followed">Following</button><button class="quiet-button" data-action="stories-reload">Refresh</button></div>${memory.storiesError ? errorBox(memory.storiesError, 'stories-reload') : `<div class="card-grid">${stories.length ? stories.map((story) => `<article class="card topic-card"><div class="topic-top">${tag(story.category || story.categoryId || 'STORY')}</div><h3>${esc(story.title || story.headline || 'Published story')}</h3><p>${esc(story.summary || story.description || '')}</p><div class="topic-foot"><span>${esc(story.updateCount ? `${story.updateCount} updates` : 'Story timeline')}</span><button class="text-button" data-action="story-open" data-id="${esc(story.id)}">Open timeline →</button></div></article>`).join('') : empty('No story timelines available', 'Published timelines will appear here when the backend provides them.')}</div>`}`
@@ -307,13 +364,36 @@
   function revisionView() {
     const items = recordsFrom(memory.revision)
     if (!memory.token) return `${pageHead('REVIEW WHAT YOU LEARNED', 'Smart revision', 'Your review queue is private to your account.')}<div class="card form">${empty('Sign in to load your revision queue', 'The backend requires an authenticated account for revision items.')}${button('Sign in', 'auth', 'primary-button')}</div>`
-    return `${pageHead('REVIEW WHAT YOU LEARNED', 'Smart revision', 'Practice questions you previously missed.')}<div class="toolbar">${button('Refresh queue', 'revision-reload', 'quiet-button')}</div>${memory.revisionError ? errorBox(memory.revisionError, 'revision-reload') : items.length ? `<div class="card-grid">${items.map((item) => `<article class="card form"><span class="result-type">${esc(item.category || item.subject || 'REVIEW')}</span><h3>${esc(item.question || item.text || item.prompt || 'Review question')}</h3>${(item.options || []).map((option, index) => `<button class="answer ${memory.revisionAnswers?.[item.id] === index ? 'selected' : ''}" data-action="revision-answer" data-id="${esc(item.id || item.reviewId)}" data-index="${index}">${esc(option)}</button>`).join('')}<button class="primary-button" data-action="revision-submit" data-id="${esc(item.id || item.reviewId)}">Submit review</button></article>`).join('')}</div>` : empty('Your review queue is clear', 'Missed quiz questions will be added to this queue when the backend supports the flow.')}`
+    return `${pageHead('REVIEW WHAT YOU LEARNED', 'Smart revision', 'Practice questions you previously missed and revisit topics you have read.')}<div class="toolbar">${button('Refresh queue', 'revision-reload', 'quiet-button')}</div>${memory.revisionError ? errorBox(memory.revisionError, 'revision-reload') : items.length ? `<div class="card-grid">${items.map((item) => {
+      const reviewId = item.reviewId
+      const answer = memory.revisionAnswers?.[reviewId]
+      if (item.itemType === 'question') {
+        const question = item.question || {}
+        return `<article class="card form"><span class="result-type">MISSED QUESTION · ${esc(item.dueDate || '')}</span><h3>${esc(question.text || 'Review question')}</h3>${(question.options || []).map((option, index) => `<button class="answer ${answer?.selectedIndex === index ? 'selected' : ''}" data-action="revision-answer" data-id="${esc(reviewId)}" data-index="${index}">${esc(option)}</button>`).join('')}<button class="primary-button" data-action="revision-submit" data-id="${esc(reviewId)}">Submit answer</button></article>`
+      }
+      return `<article class="card form"><span class="result-type">${esc(item.itemType === 'current-affair' ? 'CURRENT AFFAIR' : 'KNAPP')} · ${esc(item.dueDate || '')}</span><h3>${esc(item.title || 'Review article')}</h3><p class="callout">Did you remember the key ideas from this article?</p><div class="toolbar"><button class="answer ${answer?.remembered === true ? 'selected' : ''}" data-action="revision-self-assess" data-id="${esc(reviewId)}" data-remembered="true">I remembered</button><button class="answer ${answer?.remembered === false ? 'selected' : ''}" data-action="revision-self-assess" data-id="${esc(reviewId)}" data-remembered="false">I need to review</button></div><button class="primary-button" data-action="revision-submit" data-id="${esc(reviewId)}">Submit review</button></article>`
+    }).join('')}</div>` : empty('Your review queue is clear', 'You are up to date with your scheduled reviews.')}`
+  }
+  function optionEntries(values, fallback) {
+    const source = Array.isArray(values) && values.length ? values : fallback
+    return source.map((entry) => typeof entry === 'string' ? { value: entry, label: entry } : {
+      value: String(entry?.value ?? entry?.id ?? entry?.code ?? ''),
+      label: String(entry?.label ?? entry?.name ?? entry?.title ?? entry?.value ?? entry?.id ?? entry?.code ?? ''),
+    }).filter((entry) => entry.value)
   }
   function examModeView() {
     if (!memory.token) return `${pageHead('PERSONALIZED PREPARATION', 'Exam mode', 'Set a study goal and receive a tailored content feed.')}<div class="card form">${empty('Sign in to use exam mode', 'Your exam preferences and feed are account-specific.')}${button('Sign in', 'auth', 'primary-button')}</div>`
     const prefs = memory.examPreferences || {}
-    const feed = recordsFrom(memory.examFeed)
-    return `${pageHead('PERSONALIZED PREPARATION', 'Exam mode', 'Choose an exam goal and subjects to personalize your learning.')}<div class="content-layout"><form class="card form" id="exam-preferences-form"><label for="exam-goal">Exam goal</label><select id="exam-goal" name="goal"><option value="upsc" ${prefs.goal === 'upsc' ? 'selected' : ''}>UPSC</option><option value="mpsc" ${prefs.goal === 'mpsc' ? 'selected' : ''}>MPSC</option></select><label for="exam-stage">Stage</label><select id="exam-stage" name="stage"><option value="prelims" ${prefs.stage === 'prelims' ? 'selected' : ''}>Prelims</option><option value="mains" ${prefs.stage === 'mains' ? 'selected' : ''}>Mains</option></select><label for="exam-subjects">Subjects</label><input id="exam-subjects" name="subjects" value="${esc((prefs.subjects || []).join(', '))}" placeholder="polity, economy"/><div class="toolbar"><button class="primary-button" type="submit">Save exam preferences</button>${button('Reset', 'exam-reset', 'quiet-button')}</div></form><section><div class="section-heading"><h2>Your feed</h2>${button('Refresh', 'exam-feed', 'text-button')}</div><div class="card">${memory.examError ? errorBox(memory.examError, 'exam-feed') : feed.length ? feed.map((item) => resultRow({ ...item, kind: item.kind || 'knapp' })).join('') : empty('No personalized content yet', 'Save exam preferences to load the content currently available to your account.')}</div></section></div>`
+    const options = memory.examOptions || {}
+    const goals = optionEntries(options.goals, [{ value: 'upsc', label: 'UPSC' }, { value: 'mpsc', label: 'MPSC' }, { value: 'general', label: 'General knowledge' }])
+    const stages = optionEntries(options.stages, [{ value: 'prelims', label: 'Prelims' }, { value: 'mains', label: 'Mains' }, { value: 'both', label: 'Both' }])
+    const subjects = optionEntries(options.subjects, [])
+    const examFeed = memory.examFeed || {}
+    const articles = Array.isArray(examFeed.currentAffairs) ? examFeed.currentAffairs : []
+    const quizzes = Array.isArray(examFeed.quizzes) ? examFeed.quizzes : []
+    const performance = Array.isArray(examFeed.performance) ? examFeed.performance : []
+    const hasFeed = articles.length || quizzes.length || performance.length
+    return `${pageHead('PERSONALIZED PREPARATION', 'Exam mode', 'Choose an exam goal and subjects to personalize your learning.')}<div class="content-layout"><form class="card form" id="exam-preferences-form"><label for="exam-goal">Exam goal</label><select id="exam-goal" name="goal">${goals.map((option) => `<option value="${esc(option.value)}" ${prefs.goal === option.value ? 'selected' : ''}>${esc(option.label)}</option>`).join('')}</select><label for="exam-stage">Stage</label><select id="exam-stage" name="stage">${stages.map((option) => `<option value="${esc(option.value)}" ${prefs.stage === option.value ? 'selected' : ''}>${esc(option.label)}</option>`).join('')}</select><label for="exam-subjects">Subjects</label><input id="exam-subjects" name="subjects" list="exam-subject-options" value="${esc((prefs.subjects || []).join(', '))}" placeholder="polity, economy"/><datalist id="exam-subject-options">${subjects.map((option) => `<option value="${esc(option.value)}">${esc(option.label)}</option>`).join('')}</datalist><small>Enter one or more subject codes separated by commas.</small><div class="toolbar"><button class="primary-button" type="submit">Save exam preferences</button>${button('Reset', 'exam-reset', 'quiet-button')}</div></form><section><div class="section-heading"><h2>Your feed</h2>${button('Refresh', 'exam-feed', 'text-button')}</div><div class="card">${memory.examError ? errorBox(memory.examError, 'exam-feed') : hasFeed ? `${articles.length ? `<h3>Current affairs</h3>${articles.map((item) => resultRow({ ...item, kind: 'current-affairs' })).join('')}` : ''}${quizzes.length ? `<h3>Quizzes</h3>${quizzes.map((quiz) => `<div class="result-row"><div class="result-main"><span class="result-type">${esc(quiz.subject || 'QUIZ')} · ${esc(quiz.examStage || '')}</span><h3>${esc(quiz.title)}</h3><p>${quiz.questions?.length || 0} questions${quiz.difficulty ? ` · ${esc(quiz.difficulty)}` : ''}</p></div><button class="text-button" data-action="quiz-open" data-id="${esc(quiz.id)}">Start →</button></div>`).join('')}` : ''}${performance.length ? `<div class="section"><h3>Subject performance</h3>${performance.map((item) => `<div class="list-item"><b>${esc(item.subject)}</b><span>${Number(item.accuracy) || 0}% · ${Number(item.correct) || 0}/${Number(item.total) || 0}${item.weak ? ' · Needs practice' : ''}</span></div>`).join('')}</div>` : ''}` : empty('No personalized content yet', 'Save exam preferences to load the content currently available to your account.')}</div></section></div>`
   }
   function unavailableView(label, detail, retryAction) {
     return `${pageHead('FEATURE STATUS', label, detail)}<div class="card feature-status"><div class="feature-status-icon">!</div><h2>This feature is waiting on a backend route</h2><p>The website requested the documented endpoint and the backend returned 404. No sample content or success state is shown.</p>${button('Check again', retryAction, 'quiet-button')}</div>`
@@ -329,22 +409,37 @@
   }
   function view360DetailView() {
     const item = memory.view360Detail
-    return item ? `${pageHead('360° VIEW', item.title || 'Immersive topic', item.summary || '')}<article class="card reader-card">${item.imageUrl ? `<img class="reader-cover" src="${esc(item.imageUrl)}" alt="${esc(item.title || '360° view')}"/>` : ''}<p>${esc(item.content || item.description || item.summary || '')}</p><div class="callout">Interactive media is rendered only when the backend response provides a supported asset URL.</div></article>` : errorBox(memory.view360Error || new Error('This view could not be loaded.'), 'views-reload')
+    if (!item) return errorBox(memory.view360Error || new Error('This view could not be loaded.'), 'views-reload')
+    const citation = (source) => source?.sourceUrl ? `<a class="reference-link" href="${esc(source.sourceUrl)}" target="_blank" rel="noreferrer">${esc(source.sourceName || 'Source')} ↗</a>` : ''
+    const linkedItem = (link) => {
+      if (link.url) return `<a class="reference-link" href="${esc(link.url)}" target="_blank" rel="noreferrer">${esc(link.title || 'Open source')} ↗</a>`
+      const action = link.itemType === 'news' ? 'open-news' : link.itemType === 'current-affair' ? 'open-affair' : link.itemType === 'story' ? 'story-open' : 'open-knapp'
+      return button(`${esc(link.title || 'Open related item')} →`, action, 'text-button', `data-id="${esc(link.itemId)}"`)
+    }
+    return `${pageHead('360° VIEW', item.title || 'Immersive topic', item.summary || '')}<article class="card reader-card">
+      ${item.facts?.length ? `<section class="section"><h2>Facts</h2>${item.facts.map((fact) => `<div class="reader-content"><p>${esc(fact.claim)}</p>${citation(fact)}</div>`).join('')}</section>` : ''}
+      ${item.perspectives?.length ? `<section class="section"><h2>Perspectives</h2>${item.perspectives.map((perspective) => `<div class="reader-content"><span class="result-type">${esc(perspective.role || 'Perspective')} · ${esc(perspective.stance || '')}</span><h3>${esc(perspective.voice || '')}</h3><p>${esc(perspective.argument || '')}</p>${citation(perspective)}</div>`).join('')}</section>` : ''}
+      ${item.impacts?.length ? `<section class="section"><h2>Impact</h2>${item.impacts.map((impact) => `<div class="reader-content"><span class="result-type">${esc(impact.area || 'Impact')}</span><p>${esc(impact.analysis || '')}</p>${citation(impact)}</div>`).join('')}</section>` : ''}
+      ${item.openQuestions ? `<section class="section"><h2>Open questions</h2><p class="prose">${esc(item.openQuestions)}</p></section>` : ''}
+      ${item.links?.length ? `<section class="section"><h2>Related reading</h2><div class="toolbar">${item.links.map(linkedItem).join('')}</div></section>` : ''}
+      ${!item.facts?.length && !item.perspectives?.length && !item.impacts?.length && !item.openQuestions && !item.links?.length ? empty('No details available', 'This published view has no optional detail sections.') : ''}</article>`
   }
   function dailyChallengeView() {
     const challenge = memory.dailyChallenge
     const leaderboard = recordsFrom(memory.dailyLeaderboard)
-    if (memory.dailyChallengeError?.status === 404 || memory.dailyLeaderboardError?.status === 404) return unavailableView('Daily learning challenge', 'The documented daily-challenge or leaderboard route currently returns 404.', 'challenge-reload')
+    if (!memory.token) return `${pageHead('DAILY LEARNING', 'Daily challenge', 'Track your learning streak and weekly progress.')}<div class="card form">${empty('Sign in to view your daily challenge', 'Your missions and weekly leaderboard are linked to your account.')}${button('Sign in', 'auth', 'primary-button')}</div>`
     if (memory.dailyChallengeError || memory.dailyLeaderboardError) return `${pageHead('DAILY LEARNING', 'Daily challenge', 'A short learning activity and weekly community leaderboard.')}${memory.dailyChallengeError ? errorBox(memory.dailyChallengeError, 'challenge-reload') : ''}${memory.dailyLeaderboardError ? errorBox(memory.dailyLeaderboardError, 'challenge-reload') : ''}`
-    return `${pageHead('DAILY LEARNING', 'Daily challenge', 'A short learning activity and weekly community leaderboard.')}<div class="content-layout"><section class="card reader-card">${challenge ? `<span class="result-type">${esc(challenge.date || 'TODAY')}</span><h2>${esc(challenge.title || 'Daily learning challenge')}</h2><p>${esc(challenge.description || challenge.summary || '')}</p>${challenge.quizId ? button('Start challenge quiz', 'quiz-open', 'primary-button', `data-id="${esc(challenge.quizId)}"`) : ''}` : empty('No challenge is published today', 'The backend returned no challenge for today.')}</section><aside class="card side-card"><h3>Weekly leaderboard</h3>${leaderboard.length ? leaderboard.map((entry, index) => `<div class="list-item"><b>${index + 1}. ${esc(entry.name || entry.user?.name || 'Learner')}</b><span>${esc(entry.points ?? entry.xp ?? '')}</span></div>`).join('') : empty('No leaderboard entries', 'The backend returned no weekly leaderboard entries.')}</aside></div>`
+    const missions = Array.isArray(challenge?.missions) ? challenge.missions : []
+    const entries = Array.isArray(memory.dailyLeaderboard?.entries) ? memory.dailyLeaderboard.entries : leaderboard
+    return `${pageHead('DAILY LEARNING', 'Daily challenge', challenge?.resetsAt ? `Daily progress · resets ${dateLabel(challenge.resetsAt)}` : 'Track your daily learning and weekly progress.')}<div class="content-layout"><section class="card reader-card">${challenge ? `<div class="stats"><div class="card"><b>${Number(challenge.xp) || 0} / ${Number(challenge.maxXP) || 0}</b><span>Today’s XP</span></div><div class="card"><b>${Number(challenge.streak) || 0}</b><span>Day streak</span></div><div class="card"><b>${Number(challenge.totalXP) || 0}</b><span>Total XP</span></div></div><p>${challenge.completed ? 'Today’s challenge is complete.' : 'Complete the missions below to build your streak.'}</p>${missions.map((mission) => `<div class="mission"><div class="mission-ring">${mission.completed ? '✓' : `${Number(mission.progress) || 0}/${Number(mission.target) || 0}`}</div><div><strong>${esc(mission.title || 'Daily mission')}</strong><small>${Number(mission.progress) || 0} of ${Number(mission.target) || 0} · ${Number(mission.xp) || 0} XP</small></div></div>`).join('')}${challenge.bestStreak ? `<p class="callout">Best streak: ${Number(challenge.bestStreak)} days · ${Number(challenge.completedDays) || 0} completed days</p>` : ''}${challenge.badges?.length ? `<section class="section"><h3>Badges</h3><div class="chip-row">${challenge.badges.map((badge) => `<span class="chip ${badge.earned ? 'active' : ''}">${badge.earned ? '✓ ' : ''}${esc(badge.title)}</span>`).join('')}</div></section>` : ''}${challenge.mastery?.length ? `<section class="section"><h3>Subject mastery</h3>${challenge.mastery.map((item) => `<div class="list-item"><b>${esc(item.subject)}</b><span>${esc(item.level)} · ${Number(item.accuracy) || 0}%</span></div>`).join('')}</section>` : ''}` : empty('Daily challenge unavailable', 'The API returned no challenge data.')}</section><aside class="card side-card"><h3>Weekly leaderboard</h3>${entries.length ? entries.map((entry) => `<div class="list-item"><b>${Number(entry.rank) || '–'}. ${esc(entry.label || 'Learner')}${entry.isMe ? ' · You' : ''}</b><span>${Number(entry.xp) || 0} XP</span></div>`).join('') : empty('No leaderboard entries', 'Earn XP to appear on this week’s leaderboard.')}${memory.dailyLeaderboard?.myRank ? `<p class="callout">Your rank: ${Number(memory.dailyLeaderboard.myRank)} · ${Number(memory.dailyLeaderboard.myXP) || 0} XP</p>` : ''}</aside></div>`
   }
 
   async function loadBase() {
     memory.loading = true; memory.loadErrors = {}
     const jobs = [
-      api('/categories').then((data) => { memory.categories = data || []; delete memory.demoSections.categories }).catch((error) => { memory.loadErrors.categories = error; memory.demoSections.categories = error; memory.categories = [] }),
-      api('/knapps?page=1&limit=20').then((data) => { memory.knapps = data || []; memory.knappsHasNext = memory.knapps.length === 20; delete memory.demoSections.knapps }).catch((error) => { memory.loadErrors.knapps = error; memory.demoSections.knapps = error; memory.knapps = []; memory.knappsHasNext = false }),
-      api(`/news?language=${newsLanguage()}&page=1&limit=12`).then((data) => { memory.news = data || []; memory.newsHasNext = memory.news.length === 12; delete memory.demoSections.news }).catch((error) => { memory.loadErrors.news = error; memory.demoSections.news = error; memory.news = []; memory.newsHasNext = false }),
+      api('/categories').then((data) => { memory.categories = contentItems(data); delete memory.demoSections.categories }).catch((error) => { memory.loadErrors.categories = error; memory.demoSections.categories = error; memory.categories = [] }),
+      api('/knapps?page=1&limit=20').then((data) => { memory.knapps = contentItems(data); memory.knappsHasNext = memory.knapps.length === 20; delete memory.demoSections.knapps }).catch((error) => { memory.loadErrors.knapps = error; memory.demoSections.knapps = error; memory.knapps = []; memory.knappsHasNext = false }),
+      api(`/news?language=${newsLanguage()}&page=1&limit=12`).then((data) => { memory.news = contentItems(data); memory.newsHasNext = memory.news.length === 12; delete memory.demoSections.news }).catch((error) => { memory.loadErrors.news = error; memory.demoSections.news = error; memory.news = []; memory.newsHasNext = false }),
     ]
     await Promise.all(jobs)
     memory.demoMode = false
@@ -353,7 +448,6 @@
     if (memory.token) {
       api('/reading-progress').then((data) => { memory.progress = data || memory.progress; if (memory.page === 'home') renderPage() }).catch(() => {})
     }
-    if (!localStorage.getItem('contexta-onboarded')) memory.page = 'onboarding'
     renderPage()
   }
   function renderPage() {
@@ -417,7 +511,7 @@
     } else if (page === 'story') {
       const found = memory.news.find((item) => item.id === id)
       memory.currentStory = found || null
-      if (!found) { try { const data = await api(`/news?language=${newsLanguage()}&page=1&limit=80`); memory.news = data || []; memory.currentStory = memory.news.find((item) => item.id === id) || null } catch {} }
+      if (!found) { try { const data = await api(`/news?language=${newsLanguage()}&page=1&limit=80`); memory.news = contentItems(data); memory.currentStory = memory.news.find((item) => item.id === id) || null } catch {} }
     } else if (page === 'affair-detail') {
       try { memory.currentAffair = await api(`/current-affairs/${encodeURIComponent(id)}`) } catch { memory.currentAffair = null }
       if (memory.token) api('/reads', { method: 'POST', body: { itemType: 'current-affair', itemId: id } }).catch(() => {})
@@ -436,7 +530,7 @@
     } else if (page === 'quiz') {
       memory.quiz = null
       memory.answer = null
-      try { memory.quizzes = await api('/quizzes'); delete memory.demoSections.quizzes }
+      try { memory.quizzes = contentItems(await api('/quizzes')); delete memory.demoSections.quizzes }
       catch (error) { memory.quizzes = []; memory.demoSections.quizzes = error }
       memory.demoMode = false
     } else if (page === 'stories') {
@@ -450,18 +544,25 @@
       memory.examError = null
       if (memory.token) {
         const [prefs, feed] = await Promise.allSettled([api('/exam-mode'), api('/exam-mode/feed')])
-        if (prefs.status === 'fulfilled') memory.examPreferences = prefs.value
-        if (feed.status === 'fulfilled') memory.examFeed = feed.value
-        else memory.examError = feed.reason
+        if (prefs.status === 'fulfilled') {
+          memory.examPreferences = prefs.value?.profile || null
+          memory.examOptions = prefs.value?.options || {}
+        } else memory.examError = prefs.reason
+      if (feed.status === 'fulfilled') memory.examFeed = feed.value || null
+        else if (feed.reason?.status === 409) memory.examFeed = null
+        else memory.examError ||= feed.reason
       }
     } else if (page === 'views-360') {
       try { memory.views360 = await api('/views-360?page=1&limit=20') } catch (error) { memory.views360Error = error }
     } else if (page === 'daily-challenge') {
-      const [challenge, leaderboard] = await Promise.allSettled([api('/daily-challenge'), api('/daily-challenge/leaderboard')])
-      memory.dailyChallengeError = challenge.status === 'rejected' ? challenge.reason : null
-      memory.dailyLeaderboardError = leaderboard.status === 'rejected' ? leaderboard.reason : null
-      memory.dailyChallenge = challenge.status === 'fulfilled' ? challenge.value : null
-      memory.dailyLeaderboard = leaderboard.status === 'fulfilled' ? leaderboard.value : null
+      memory.dailyChallengeError = null; memory.dailyLeaderboardError = null
+      if (memory.token) {
+        const [challenge, leaderboard] = await Promise.allSettled([api('/daily-challenge'), api('/daily-challenge/leaderboard')])
+        memory.dailyChallengeError = challenge.status === 'rejected' ? challenge.reason : null
+        memory.dailyLeaderboardError = leaderboard.status === 'rejected' ? leaderboard.reason : null
+        memory.dailyChallenge = challenge.status === 'fulfilled' ? challenge.value : null
+        memory.dailyLeaderboard = leaderboard.status === 'fulfilled' ? leaderboard.value : null
+      }
     } else if (page === 'current-affairs') {
       await loadAffairs()
     }
@@ -470,7 +571,7 @@
   async function loadAffairs(page = 1) {
     const params = new URLSearchParams({ page: String(page), limit: '15' })
     if (memory.exam) params.set('examCategory', memory.exam)
-    if (memory.subject) params.set('subject', memory.subject)
+    if (memory.subject) params.set('subject', memory.subject.trim().toLowerCase())
     try { const data = await api(`/current-affairs?${params}`); memory.affairs = page === 1 ? data.docs || [] : [...(memory.affairs || []), ...(data.docs || [])]; memory.affairPage = page; memory.affairsHasNext = data.hasNextPage }
     catch (error) { memory.affairs = []; memory.loadError = error }
   }
@@ -479,7 +580,7 @@
       if (id === 'daily') {
         try { memory.quiz = await api('/quizzes/daily'); delete memory.demoSections.quizzes }
         catch (error) { memory.quiz = null; memory.quizError = error; memory.demoSections.quizzes = error; memory.demoMode = false }
-      } else memory.quiz = memory.quizzes.find((quiz) => quiz.id === id)
+      } else memory.quiz = [...(memory.quizzes || []), ...(memory.examFeed?.quizzes || [])].find((quiz) => quiz.id === id)
       if (!memory.quiz?.questions?.length) throw new Error('This quiz has no published questions.')
       memory.quizIndex = 0; memory.quizAnswers = []; memory.answer = null; memory.page = 'quiz'; renderPage()
     } catch (error) { memory.quizError = error; render(errorBox(error, 'quiz-retry-load')) }
@@ -490,7 +591,10 @@
     memory.quizAnswers[memory.quizIndex] = index
     const question = memory.quiz.questions[memory.quizIndex]
     if (memory.token && index !== question.correctIndex) {
-      try { await api('/revision/misses', { method: 'POST', body: { sourceQuizId: memory.quiz.id, questionId: question.id, selectedIndex: index } }) }
+      try {
+        if (!question.sourceQuizId) throw new Error('This question is missing its source quiz reference.')
+        await api('/revision/misses', { method: 'POST', body: { sourceQuizId: question.sourceQuizId, questionId: question.id, selectedIndex: index } })
+      }
       catch (error) { notify(`Answer saved locally. Revision sync failed: ${error.message}`, 'error') }
     }
     renderPage()
@@ -540,15 +644,23 @@
       const guestBookmarks = getGuestBookmarks()
       const guestActivity = readLocal('contexta-activity', { reads: [], quizzes: [] })
       const guestScores = readLocal('contexta-quiz-history')
-      await Promise.all([
-        api('/bookmarks/sync', { method: 'POST', body: { items: guestBookmarks.filter((item) => item.type !== 'current-affair').map((item) => ({ itemType: item.type, itemId: item.id })) } }).catch(() => {}),
-        api('/reads/sync', { method: 'POST', body: { items: (guestActivity.reads || []).map((itemId) => ({ itemType: 'knapp', itemId })) } }).catch(() => {}),
-        api('/quiz-results/sync', { method: 'POST', body: { results: guestScores.map((item) => ({ quizId: item.quizId, bestScore: item.score, total: item.total })) } }).catch(() => {}),
-      ])
+      const syncFailures = await syncGuestData(guestBookmarks, guestActivity, guestScores)
       await refreshAccountData()
       memory.page = 'profile'
       renderPage()
+      if (syncFailures.length) notify(`Signed in, but ${syncFailures.join(', ')} could not be synced. Use Sync account data to retry.`, 'error')
     } catch (error) { status.textContent = error.message }
+  }
+  async function syncGuestData(bookmarks = getGuestBookmarks(), activity = readLocal('contexta-activity', { reads: [] }), scores = readLocal('contexta-quiz-history')) {
+    const tasks = []
+    const serverBookmarks = bookmarks.filter((item) => item.type === 'knapp' || item.type === 'news').map((item) => ({ itemType: item.type, itemId: item.id }))
+    const reads = (activity.reads || []).map((itemId) => ({ itemType: 'knapp', itemId }))
+    const results = scores.map((item) => ({ quizId: item.quizId, score: Number(item.score), bestScore: Number(item.score), total: Number(item.total), attempts: 1, lastAttemptAt: item.completedAt }))
+    if (serverBookmarks.length) tasks.push(['bookmarks', api('/bookmarks/sync', { method: 'POST', body: { items: serverBookmarks } })])
+    if (reads.length) tasks.push(['reading history', api('/reads/sync', { method: 'POST', body: { items: reads } })])
+    if (results.length) tasks.push(['quiz history', api('/quiz-results/sync', { method: 'POST', body: { results } })])
+    const outcomes = await Promise.allSettled(tasks.map(([, promise]) => promise))
+    return outcomes.flatMap((outcome, index) => outcome.status === 'rejected' ? [tasks[index][0]] : [])
   }
   function signOut() {
     memory.token = null; memory.user = null; memory.remoteBookmarks = null
@@ -594,6 +706,10 @@
       return
     }
     if (action === 'toggle-theme') { memory.theme = memory.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('contexta-theme', memory.theme); renderPage(); return }
+    if (action === 'auth-create-account') { memory.authMode = 'register'; return navigate('auth') }
+    if (action === 'auth-mode-toggle') { const mode = document.querySelector('#auth-mode'); if (mode) { mode.value = mode.value === 'login' ? 'register' : 'login'; mode.dispatchEvent(new Event('change', { bubbles: true })) }; return }
+    if (action === 'auth-password-toggle') { const input = document.querySelector('#auth-password'); if (input) { input.type = input.type === 'password' ? 'text' : 'password'; control.setAttribute('aria-label', input.type === 'password' ? 'Show password' : 'Hide password'); control.innerHTML = icon(input.type === 'password' ? 'eye' : 'eyeOff') }; return }
+    if (action === 'auth-social') { notify(`${control.dataset.provider} sign-in is not available in the current backend.`, 'info'); return }
     if (action === 'feature-next' || action === 'feature-prev') { const count = memory.knapps.length; if (count > 0) memory.featureIndex = ((memory.featureIndex || 0) + (action === 'feature-next' ? 1 : count - 1)) % count; return renderPage() }
     if (action === 'forgot-password') { notify('Password recovery is unavailable because the backend has no reset endpoint.', 'info'); return }
     if (action === 'edit-note') { memory.editNoteIndex = Number(control.dataset.index); return renderPage() }
@@ -620,18 +736,22 @@
       catch (error) { notify(error.message, 'error'); return }
     }
     if (action === 'revision-reload') return navigate('revision')
-    if (action === 'revision-answer') { memory.revisionAnswers ||= {}; memory.revisionAnswers[id] = Number(control.dataset.index); control.classList.add('selected'); return }
+    if (action === 'revision-answer') { memory.revisionAnswers ||= {}; memory.revisionAnswers[id] = { selectedIndex: Number(control.dataset.index) }; return renderPage() }
+    if (action === 'revision-self-assess') { memory.revisionAnswers ||= {}; memory.revisionAnswers[id] = { remembered: control.dataset.remembered === 'true' }; return renderPage() }
     if (action === 'revision-submit') {
-      const item = recordsFrom(memory.revision).find((entry) => String(entry.id || entry.reviewId) === id)
-      try { await api('/revision/review', { method: 'POST', body: { reviewId: item?.reviewId || item?.id, remembered: Boolean(item?.correctIndex === memory.revisionAnswers?.[id]), selectedIndex: memory.revisionAnswers?.[id] ?? -1 } }); notify('Revision response submitted.'); return navigate('revision') }
+      const item = recordsFrom(memory.revision).find((entry) => String(entry.reviewId) === id)
+      const answer = memory.revisionAnswers?.[id]
+      if (!item || !answer || (item.itemType === 'question' && answer.selectedIndex === undefined) || (item.itemType !== 'question' && answer.remembered === undefined)) return notify('Choose your answer before submitting.', 'error')
+      const body = item.itemType === 'question' ? { reviewId: item.reviewId, selectedIndex: answer.selectedIndex } : { reviewId: item.reviewId, remembered: answer.remembered }
+      try { await api('/revision/review', { method: 'POST', body }); memory.revisionAnswers = {}; notify('Revision response submitted.'); return navigate('revision') }
       catch (error) { notify(error.message, 'error'); return }
     }
     if (action === 'exam-feed') {
-      try { memory.examFeed = await api('/exam-mode/feed'); memory.examError = null } catch (error) { memory.examError = error }
+      try { memory.examFeed = await api('/exam-mode/feed'); memory.examError = null } catch (error) { memory.examFeed = error.status === 409 ? null : memory.examFeed; memory.examError = error.status === 409 ? null : error }
       return renderPage()
     }
     if (action === 'exam-reset') {
-      try { await api('/exam-mode', { method: 'DELETE' }); memory.examPreferences = null; memory.examFeed = []; notify('Exam preferences reset.'); return navigate('exam-mode') }
+      try { await api('/exam-mode', { method: 'DELETE' }); memory.examPreferences = null; memory.examFeed = null; notify('Exam preferences reset.'); return navigate('exam-mode') }
       catch (error) { notify(error.message, 'error'); return }
     }
     if (action === 'views-reload') return navigate('views-360')
@@ -676,8 +796,8 @@
     if (action === 'reader-tab') { memory.readerTab = control.dataset.tab; saveReadingProgress(); return renderPage() }
     if (action === 'reader-next' || action === 'reader-prev') { const sections = ['what', 'why', 'when', 'where', 'who', 'how']; const next = sections.indexOf(memory.readerTab) + (action === 'reader-next' ? 1 : -1); if (sections[next]) memory.readerTab = sections[next]; saveReadingProgress(); return renderPage() }
     if (action === 'finish-reading') { memory.completedKnappId = memory.currentKnapp.id; memory.progress = null; localStorage.removeItem('contexta-progress'); if (memory.token) api('/reading-progress', { method: 'PUT', body: { itemType: 'knapp', itemId: memory.currentKnapp.id, tab: memory.readerTab, scrollPercent: 100, completed: true } }).catch(() => {}); return renderPage() }
-    if (action === 'linked-quiz') { try { memory.quizzes = await api(`/quizzes?knappId=${encodeURIComponent(memory.currentKnapp.id)}`); if (!memory.quizzes.length) throw new Error('No quiz has been published for this topic yet.'); memory.page = 'quiz'; return startQuiz(memory.quizzes[0].id) } catch (error) { notify(error.message, 'error') } }
-    if (action === 'quiz') { memory.quiz = null; memory.page = 'quiz'; memory.quizzes = await api('/quizzes').catch(() => []); return renderPage() }
+    if (action === 'linked-quiz') { try { memory.quizzes = contentItems(await api(`/quizzes?knappId=${encodeURIComponent(memory.currentKnapp.id)}`)); if (!memory.quizzes.length) throw new Error('No quiz has been published for this topic yet.'); memory.page = 'quiz'; return startQuiz(memory.quizzes[0].id) } catch (error) { notify(error.message, 'error') } }
+    if (action === 'quiz') { memory.quiz = null; memory.page = 'quiz'; memory.quizzes = contentItems(await api('/quizzes').catch(() => [])); return renderPage() }
     if (action === 'quiz-daily') return startQuiz('daily')
     if (action === 'quiz-open') return startQuiz(id)
     if (action === 'answer') return answerQuestion(Number(control.dataset.index))
@@ -686,12 +806,18 @@
     if (action === 'quiz-retry-load') return startQuiz('daily')
     if (action === 'quiz-reset') { memory.quiz = null; return renderPage() }
     if (action === 'resume') { const p = memory.progress; return p?.itemType === 'knapp' ? navigate('knapp', p.itemId) : p?.itemId ? navigate('affair-detail', p.itemId) : navigate('explore') }
-    if (action === 'more-knapps') { try { const page = Math.ceil(memory.knapps.length / 20) + 1; const next = await api(`/knapps?page=${page}&limit=20`); memory.knapps.push(...next); memory.knappsHasNext = next.length === 20; renderPage() } catch (error) { notify(error.message, 'error') } }
-    if (action === 'more-news') { try { const page = Math.ceil(memory.news.length / 12) + 1; const next = await api(`/news?language=${newsLanguage()}&page=${page}&limit=12`); memory.news.push(...next); memory.newsHasNext = next.length === 12; renderPage() } catch (error) { notify(error.message, 'error') } }
+    if (action === 'more-knapps') { try { const page = Math.ceil(memory.knapps.length / 20) + 1; const next = contentItems(await api(`/knapps?page=${page}&limit=20`)); memory.knapps.push(...next); memory.knappsHasNext = next.length === 20; renderPage() } catch (error) { notify(error.message, 'error') } }
+    if (action === 'more-news') { try { const page = Math.ceil(memory.news.length / 12) + 1; const next = contentItems(await api(`/news?language=${newsLanguage()}&page=${page}&limit=12`)); memory.news.push(...next); memory.newsHasNext = next.length === 12; renderPage() } catch (error) { notify(error.message, 'error') } }
     if (action === 'more-affairs') { await loadAffairs((memory.affairPage || 1) + 1); return renderPage() }
     if (action === 'save-note') return saveNote()
     if (action === 'delete-note') { const notes = readLocal('contexta-notes'); notes.splice(Number(control.dataset.index), 1); writeLocal('contexta-notes', notes); notify('Note deleted.'); return renderPage() }
-    if (action === 'sync') { try { await refreshAccountData(); notify('Account data refreshed.') } catch (error) { notify(error.message, 'error') }; return renderPage() }
+    if (action === 'sync') {
+      const failures = await syncGuestData()
+      try { await refreshAccountData() } catch (error) { return notify(error.message, 'error') }
+      renderPage()
+      notify(failures.length ? `${failures.join(', ')} could not be synced. Try again later.` : 'Account data refreshed.')
+      return
+    }
     if (action === 'signout') return signOut()
     if (action === 'delete-account') {
       if (!window.confirm('Permanently delete your Contexta account? This cannot be undone.')) return
@@ -700,7 +826,18 @@
     }
   })
   document.addEventListener('change', (event) => {
-    if (event.target.id === 'auth-mode') document.querySelector('#name-field').hidden = event.target.value !== 'register'
+    if (event.target.id === 'auth-mode') {
+      const registering = event.target.value === 'register'
+      memory.authMode = registering ? 'register' : 'login'
+      const nameField = document.querySelector('#name-field')
+      const nameInput = document.querySelector('#auth-name')
+      const submit = document.querySelector('.auth-submit')
+      const createPrompt = document.querySelector('.auth-create')
+      if (nameField) nameField.hidden = !registering
+      if (nameInput) nameInput.required = registering
+      if (submit) submit.textContent = registering ? 'Create account' : 'Sign in'
+      if (createPrompt) createPrompt.innerHTML = registering ? `Already have an account? <button type="button" data-action="auth-mode-toggle">Sign in</button>` : `Don’t have an account? <button type="button" data-action="auth-mode-toggle">Create an account</button>`
+    }
     if (event.target.id === 'topic-sort') { memory.topicSort = event.target.value; renderPage() }
     if (event.target.id === 'setting-font-size' || event.target.id === 'setting-depth') {
       const prefs = readLocal('contexta-preferences', {})
@@ -718,7 +855,7 @@
       event.preventDefault()
       const data = new FormData(event.target)
       const preferences = { goal: String(data.get('goal')), stage: String(data.get('stage')), subjects: String(data.get('subjects') || '').split(',').map((item) => item.trim()).filter(Boolean) }
-      api('/exam-mode', { method: 'PUT', body: preferences }).then((result) => { memory.examPreferences = result || preferences; notify('Exam preferences saved.'); return navigate('exam-mode') }).catch((error) => { memory.examError = error; notify(error.message, 'error'); renderPage() })
+      api('/exam-mode', { method: 'PUT', body: preferences }).then((result) => { memory.examPreferences = result?.profile || preferences; notify('Exam preferences saved.'); return navigate('exam-mode') }).catch((error) => { memory.examError = error; notify(error.message, 'error'); renderPage() })
     }
     if (event.target.id === 'global-search-form') {
       event.preventDefault()
@@ -735,7 +872,6 @@
   window.addEventListener('hashchange', () => { if (location.hash === '#news') navigate('news'); if (location.hash === '#learn') navigate('explore') })
 
   memory.knowledgeTab = 'bookmarks'
-  if (!localStorage.getItem('contexta-onboarded')) memory.page = 'onboarding'
   renderPage()
   loadBase()
 })()
