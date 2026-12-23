@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import '../styles.css'
+import '../theme.css'
+import './motion.js'
 
 function ContextaWebsite() {
   const [markup, setMarkup] = useState('<div class="boot"><span class="brand-mark">C</span><p>Opening Contexta…</p></div>')
